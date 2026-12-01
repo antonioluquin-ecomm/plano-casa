@@ -65,6 +65,7 @@ for (const r of rules) if (!has(r.f, r.ok)) fail(r.f, r.msg);
 const prohibidos = [
   [/instructivo\.html#fachada-norte/, 'link viejo a la fachada (ahora es instructivo-fachada-norte.html)'],
   [/tortuga|arbotante/i, 'quedó la luz de la puerta como tortuga o arbotante (ahora es un spot bajo la visera)'],
+  [/chapa trapezoidal/i, 'la chapa es acanalada, no trapezoidal'],
   [/condensadora afuera, del lado (del patio|norte)/i, 'condensadora en el frente (ahora va en el muro este)'],
 ];
 for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(f, msg);

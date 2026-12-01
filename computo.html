@@ -100,7 +100,7 @@ h2{scroll-margin-top:12px}
 
 <div class="sheet">
 <h2>Techo — casa <span class="badge badge-live">parámetros editables</span></h2>
-<p>La cubierta no tiene un faldón dibujado como geometría en el plano (a diferencia de los muros), así que este cómputo parte de la superficie cubierta y las medidas ya fijadas en el <a href="plano-general.html">plano general</a> y los criterios del <a href="instructivo.html">instructivo</a> (chapa trapezoidal, tirantería que cruza la luz de 7,70 m de pared a pared, correas C80, pendiente 10–15% dada por los muros). Cambiá cualquier parámetro y los totales se recalculan solos. Cubre solo la <b>casa</b> — la <b>Galería</b> es una etapa futura (se computa aparte cuando se encare) y el <b>Garage</b> ya está construido, no entra en este cómputo.</p>
+<p>La cubierta no tiene un faldón dibujado como geometría en el plano (a diferencia de los muros), así que este cómputo parte de la superficie cubierta y las medidas ya fijadas en el <a href="plano-general.html">plano general</a> y los criterios del <a href="instructivo.html">instructivo</a> (chapa acanalada, tirantería que cruza la luz de 7,70 m de pared a pared, correas C80, pendiente 10–15% dada por los muros). Cambiá cualquier parámetro y los totales se recalculan solos. Cubre solo la <b>casa</b> — la <b>Galería</b> es una etapa futura (se computa aparte cuando se encare) y el <b>Garage</b> ya está construido, no entra en este cómputo.</p>
 
 <div class="params">
   <label>Superficie cubierta — horizontal (m²)<input type="number" id="techoFootprint" value="82.00" step="0.1" min="1"></label>
@@ -641,7 +641,7 @@ function renderTecho() {
   const mlCanaleta = ancho;
 
   const rows = [
-    ['Chapa trapezoidal', 'Superficie cubierta + alero, llevada a superficie inclinada (÷cos pendiente) + desperdicio', chapaTotal.toFixed(2) + ' m²'],
+    ['Chapa acanalada', 'Superficie cubierta + alero, llevada a superficie inclinada (÷cos pendiente) + desperdicio', chapaTotal.toFixed(2) + ' m²'],
     ['Correas C80', numCorreas + ' líneas × ' + largoCorrea.toFixed(2) + ' m', mlCorreas.toFixed(1) + ' ml (≈' + perfilesCorrea6m + ' perfiles de 6 m)'],
     ['Tirantes (cruzan la luz de 7,70 m)', numCerchas + ' tirantes × ' + largoCerchaInclinada.toFixed(2) + ' m × factor ' + factorCercha, mlPerfilCercha.toFixed(1) + ' ml de perfil'],
     ['Tornillería autoperforante', chapaTotal.toFixed(2) + ' m² × ' + tornillosPorM2 + ' un/m²', tornillos.toLocaleString('es-AR') + ' un.'],
