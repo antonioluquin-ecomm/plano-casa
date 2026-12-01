@@ -47,8 +47,18 @@ p{font-size:13px;line-height:1.65}
 .toc a{color:#6a6a63;text-decoration:none}
 .toc a:hover{text-decoration:underline}
 @media print{.nav,.totop,.toolbar,.toc{display:none!important}body{background:#fff;padding:12px}.sheet{box-shadow:none;overflow:visible}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
 </style></head><body><div class="wrap">
-<div class="nav"><a href="index.html">Inicio</a> &nbsp;·&nbsp; <a href="plano-general.html">Plano general</a> &nbsp;·&nbsp; <span class="here">Instructivo</span> &nbsp;·&nbsp; <a href="plomeria.html">Plomería</a> &nbsp;·&nbsp; <a href="electricidad.html">Electricidad</a> &nbsp;·&nbsp; <a href="computo.html">Cómputo</a> &nbsp;·&nbsp; <a href="gastos.html">Gastos</a></div>
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo.html#fachada-norte">Fachada norte</a><a class="here" href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <h1>Instructivo y criterios técnicos</h1>
 <div class="sub">Las decisiones de cómo se construye la casa y el porqué de cada una — para que el albañil, la familia y los profesionales que firmen la obra estén mirando lo mismo.</div>
 
@@ -179,9 +189,9 @@ p{font-size:13px;line-height:1.65}
 <p>Todas de ladrillo común, 0,15 m. Qué es cada pared del perímetro y qué hay que <b>dejar previsto</b> al levantarla.</p>
 <div class="tablewrap"><table>
 <tr><th>Pared</th><th>Altura</th><th>Dejar previsto</th></tr>
-<tr><td><b>Norte</b><br>(frente, da al patio y al garage)</td><td>3,00 m — encadenado principal, apoyo de tirantes</td><td>Vanos: P 1.00 (Living → patio) y V 1.50 de Living, Habitación 2 y Habitación 3 — alféizar 0,90. Sin agua ni desagües. Arriba de la V 1.50 de Living: caja y pase del A/C de Living-Comedor, con la condensadora por fuera. Tablero eléctrico embutido en el tramo macizo de 0,50 m entre el rincón noreste y esa ventana.</td></tr>
+<tr><td><b>Norte</b><br>(frente, da al patio y al garage)</td><td>3,00 m — encadenado principal, apoyo de tirantes</td><td>Vanos: P 1.00 (Living → patio) y V 1.50 de Living, Habitación 2 y Habitación 3 — alféizar 0,90. Sin agua ni desagües. Arriba de la V 1.50 de Living: caja y pase del A/C del Living-Comedor; la línea frigorífica va embutida hasta el rincón noreste y sale por el muro este, así que la condensadora no queda en el frente. Entre las ventanas de Hab. 2 y Hab. 3 sube una columna de hormigón: no se calan cajas en ella (ver Fachada norte). Tablero eléctrico embutido en el tramo macizo de 0,50 m entre el rincón noreste y esa ventana.</td></tr>
 <tr><td><b>Sur</b><br>(da a la galería)</td><td>3,00 m + 0,85 m de remonte → 3,85 m a la viga de remate</td><td>Vanos: P 2.00 corrediza (ingreso al Comedor), V 0.70 de Cocina y V 1.00 de Habitación 1 — mismo alféizar (0,90) pero ya no del mismo tamaño (se intercambió con el Lavadero, ver "Ventanas de reúso"). Agua y desagüe de la bacha de Cocina bajo esa ventana. Pase de la campana de Cocina (0,65 m de muro a un lado de esa ventana). En el remonte: anclaje + babeta para el techo futuro de la galería.</td></tr>
-<tr><td><b>Este</b><br>(retiro 4,50 m)</td><td>Diagonal: 3,00 m en la esquina norte → 3,85 m en la sur. Encadenado inclinado + hierros verticales</td><td>Vanos: V 1.50 de Comedor y V 1.50 de Living — alféizar 0,90.</td></tr>
+<tr><td><b>Este</b><br>(retiro 4,50 m)</td><td>Diagonal: 3,00 m en la esquina norte → 3,85 m en la sur. Encadenado inclinado + hierros verticales</td><td>Vanos: V 1.50 de Comedor y V 1.50 de Living — alféizar 0,90. Condensadora del Living, por fuera, cerca del rincón noreste.</td></tr>
 <tr><td><b>Oeste</b><br>(retiro 1,50 m)</td><td>Ídem este: 3,00 → 3,85 en diagonal, encadenado inclinado + hierros verticales</td><td>Vanos: ventiluz VL 0.40 del Baño (corrediza, alféizar 1,80) y V 1.00 del Lavadero (alféizar 1,10, top 2,10 — se intercambió con la Cocina). Habitación 3 va ciega de este lado. En el tramo Baño–Antebaño–Lavadero: agua fría y caliente + desagües. Entrada de agua de red. Apoyo del tanque (bastidor propio, no sobre la chapa). Condensadoras del A/C de Habitación 3 (y de Habitación 2, futura).</td></tr>
 </table></div>
 
@@ -364,7 +374,7 @@ p{font-size:13px;line-height:1.65}
 
 <h3>Ubicación de los equipos</h3>
 <ul style="margin:8px 0 0;padding-left:20px">
-<li><b>Living-Comedor:</b> en el muro norte, centrado arriba de la ventana del Living (el dintel está a 2,10 m y el cielorraso a 2,60: entra un split de pared, confirmarlo con el instalador). Sopla a lo largo del ambiente, de norte a sur, hacia el Comedor. Si en el futuro se prefiere mejor distribución, la alternativa es dos equipos más chicos (uno por ambiente) en vez de uno solo de 6000 frigorías.</li>
+<li><b>Living-Comedor:</b> en el muro norte, centrado arriba de la ventana del Living (el dintel está a 2,10 m y el cielorraso a 2,60: entra un split de pared, confirmarlo con el instalador). Sopla a lo largo del ambiente, de norte a sur, hacia el Comedor. Si en el futuro se prefiere mejor distribución, la alternativa es dos equipos más chicos (uno por ambiente) en vez de uno solo de 6000 frigorías. <b>La condensadora no va en el frente:</b> se monta en el muro este, por fuera, cerca del rincón noreste (retiro de 4,50 m). Desde el pase de arriba de la ventana, la línea frigorífica va embutida en el muro hasta el rincón y sale por la pared este. Con una línea de menos de 5 m no hace falta cargar gas extra; que el instalador confirme el largo.</li>
 <li><b>Habitación 3:</b> unidad interior en el muro oeste (exterior, pared ciega), montada en alto — deja todo el muro del pasillo libre para el ropero de punta a punta. La cabecera de la cama también va contra el muro oeste, pero el equipo queda al costado (del lado sur, a ~1,10 m del muro del pasillo), no encima de quien duerme. La condensadora exterior va sujeta a ese mismo muro por afuera, dentro del retiro lateral oeste (1,50 m libres) — instalación y mantenimiento directos, sin cruzar a otro ambiente.</li>
 <li><b>Habitación 2 (previsto):</b> cuando se instale, la unidad va centrada en alto sobre la ventana del muro del fondo (único muro exterior del ambiente, mismo criterio que Hab. 3). El punto de cableado se deja marcado ahora en el muro del pasillo (recorrido más simple desde el tablero).</li>
 </ul>
@@ -373,7 +383,7 @@ p{font-size:13px;line-height:1.65}
 <p>Los splits necesitan dos cosas que no se resuelven solas con la ubicación del equipo interior: un lugar para la <b>unidad condensadora exterior</b> y una salida para el <b>agua de condensado</b> (desagote). Acá el criterio para cada equipo:</p>
 <table>
 <tr><th>Ambiente</th><th>Unidad externa</th><th>Desagote</th></tr>
-<tr><td>Living-Comedor</td><td>Muro norte, por fuera, del lado del patio — el equipo interior está sobre ese mismo muro (arriba de la ventana), así que el cruce es corto y directo. Ubicarla al costado de la ventana y de la puerta al patio, donde no moleste el paso.</td><td>Por goteo a nivel de piso, sobre el patio norte (grava o similar), lejos de la puerta — no hace falta conectarlo al desagüe pluvial ni cloacal.</td></tr>
+<tr><td>Living-Comedor</td><td>Muro este, por fuera, cerca del rincón noreste (retiro de 4,50 m), para que no quede en el frente. El equipo interior sigue arriba de la ventana del Living; la línea frigorífica va embutida hasta el rincón y sale por la pared este. Dejar ~30 cm libres a los lados y ~60 cm adelante.</td><td>Por goteo a nivel de piso, sobre el retiro este (grava o similar) — no hace falta conectarlo al desagüe pluvial ni cloacal.</td></tr>
 <tr><td>Habitación 3</td><td>El equipo interior va sobre el muro oeste de la habitación (exterior, pared ciega), que da al mismo retiro lateral de 1,50 m que usan Baño/Antebaño/Lavadero — no hace falta cañería larga por el entretecho, es un cruce corto directo por ese mismo muro. La unidad externa va ahí, en el retiro.</td><td>Por goteo a nivel de piso, en ese mismo retiro de 1,50 m.</td></tr>
 <tr><td>Habitación 2 (previsto)</td><td>Cuando se instale, el equipo interior va centrado arriba de la ventana del muro del fondo (único muro exterior propio de la habitación) — la unidad externa se monta ahí mismo, por afuera.</td><td>Por goteo a nivel de piso, junto a ese muro (a confirmar según cómo quede resuelto el entorno exterior de ese lado).</td></tr>
 </table>
@@ -483,6 +493,31 @@ Las 11 bocas son las de la tabla de arriba (artefactos + rejillas de piso). El t
 <li><b>Garrafa y campana de la Cocina:</b> ver Instalación de gas.</li>
 </ul>
 
+<h2 id="fachada-norte">Fachada norte (frente)</h2>
+<p class="capnote">Diseño del frente que da al patio y al garage, definido sobre las fotos de obra del 30/11/2026. Es un criterio de terminación: lo que ya está construido no cambia, solo lo que se le pone encima.</p>
+<a href="renders/fachada-norte/render-final.webp" target="_blank"><img src="renders/fachada-norte/render-final.webp" alt="Render de la fachada norte" loading="lazy" style="width:100%;height:auto;border-radius:6px;border:1px solid #e3e0d7"></a>
+<p style="font-size:12.5px;color:#8a877e;margin-top:6px">Render de referencia (imagen generada, no es un plano). Estado actual: <a href="renders/fachada-norte/obra-2026-11-30-noche.jpg" target="_blank">frente de noche</a> · <a href="renders/fachada-norte/obra-2026-11-30-aerea.jpg" target="_blank">vista aérea</a>.</p>
+
+<h3>Qué lleva el frente</h3>
+<div class="tablewrap"><table>
+<tr><th>Elemento</th><th>Criterio</th></tr>
+<tr><td>Paredes</td><td>Revoque fino en un tono arena-gris cálido, liso.</td></tr>
+<tr><td>Puerta</td><td>La de aluminio blanco que ya está colocada. Se deja blanca.</td></tr>
+<tr><td>Marco de piedra de la puerta</td><td>Un panel de ~0,60 m de ancho a cada lado, del piso hasta el borde inferior de la visera. El del lado de Hab. 2 tapa la columna de hormigón que está pegada a la puerta.</td></tr>
+<tr><td>Panel de piedra del aplique</td><td>~0,70 m de ancho, centrado entre las ventanas de Hab. 2 y Hab. 3, de la canaleta al zócalo. Tapa la columna de hormigón que sube ahí.</td></tr>
+<tr><td>Zócalo de piedra</td><td>De 0,40–0,45 m, corrido en todo el frente y unido a los paneles de la puerta. Apoya por encima de la capa aisladora, sin puentearla: el revoque hidrófugo sigue continuo detrás. Sellador para exteriores en la piedra.</td></tr>
+<tr><td>Tipo de piedra</td><td>Una sola en todo el frente: laja gris oscuro irregular. Pedir muestra y probarla de noche con la luz del aplique, porque la luz rasante marca sombras en la textura.</td></tr>
+<tr><td>Visera</td><td>Acero negro fino (borde de 8–10 cm), ~0,70 m de salida, ~2,00 m de ancho (un poco más que el marco de piedra), a la altura del dintel. Lleva <b>un solo spot</b> embutido, centrado en la puerta.</td></tr>
+<tr><td>Escalón</td><td>Umbral o escalón único de hormigón frente a la puerta: el piso de la casa está unos 0,15 m sobre la platea exterior.</td></tr>
+<tr><td>Canaleta y bajada</td><td>Canaleta vista, de chapa galvanizada pintada en gris oscuro o negro mate, de ~13 cm, a lo largo del alero. Bajada en el extremo oeste, pintada oscura como la canaleta. Ver el recorrido en la solapa «Techo y canaletas» del plano general.</td></tr>
+<tr><td>Luces</td><td>El spot bajo la visera y un aplique bidireccional negro en el panel de piedra, a 1,50 m (mitad de la ventana). Ver <a href="electricidad.html#frente">Electricidad · Frente norte</a>.</td></tr>
+<tr><td>Maceta</td><td>Opcional: una sola, junto a la puerta del lado del Living, sin angostar el paso de 1,00 m.</td></tr>
+<tr><td>Número de la casa</td><td>Chico, en metal oscuro, sobre el revoque entre el marco de piedra y la ventana de Hab. 2, a ~1,60 m.</td></tr>
+<tr><td>Tablero eléctrico</td><td>La puerta de la caja va gris o blanca, o pintada del color de la pared: queda en el tramo macizo del rincón noreste y se ve desde el frente.</td></tr>
+<tr><td>Condensadora del Living</td><td>No va en el frente: se monta en el muro este (ver Aire acondicionado).</td></tr>
+</table></div>
+<div class="warn"><b>La columna entre Hab. 2 y Hab. 3 no se cala.</b> Según las fotos de obra, ahí sube una columna de hormigón justo en el medio de las dos ventanas. El aplique va de superficie sobre el panel de piedra, con la caja a la vista y el caño por el costado, sin romper la columna ni cortar su armadura. Si se prefiere una caja embutida, se mueve unos 30 cm hacia una ventana, sobre el ladrillo.</div>
+
 <h2>Puntos a verificar en obra</h2>
 <p>Todo lo que este instructivo deja marcado para confirmar en obra o con un profesional matriculado, en un solo lugar.</p>
 <div class="tablewrap"><table>
@@ -494,6 +529,9 @@ Las 11 bocas son las de la tabla de arriba (artefactos + rejillas de piso). El t
 <tr><td>Galería futura</td><td>Dejar en la pared sur el encadenado/anclaje, la babeta y la altura de apoyo del techo de la galería</td><td>Obra gruesa</td></tr>
 <tr><td>Demanda eléctrica</td><td>Demanda total para dimensionar el interruptor general y confirmar la categoría de suministro con la distribuidora — firma del electricista matriculado</td><td>Instalación eléctrica</td></tr>
 <tr><td>Presión de agua / bomba</td><td>Si la presión de red no alcanza: cisterna + bomba elevadora + su circuito TUE dedicado</td><td>Eléctrica y Sanitaria</td></tr>
+<tr><td>Columna entre Hab. 2 y Hab. 3</td><td>No calar cajas en la columna: aplique de superficie con caja a la vista, o correr la caja 30 cm sobre el ladrillo</td><td>Fachada norte</td></tr>
+<tr><td>Piedra del frente</td><td>Elegir la laja con muestra, probarla de noche con la luz y sellarla; revoque hidrófugo continuo detrás del zócalo</td><td>Fachada norte</td></tr>
+<tr><td>Condensadora del Living</td><td>Largo de la línea frigorífica hasta el muro este (menos de 5 m), embutida; espacio libre y desagote</td><td>Aire acondicionado</td></tr>
 <tr><td>A/C Habitación 2</td><td>Dejar el caño camisa embutido ahora, no solo el punto marcado en el plano</td><td>Aire acondicionado</td></tr>
 <tr><td>Tanque de agua</td><td>Que no apoye sobre la chapa: bastidor propio bajando la carga a un muro o columna</td><td>Instalación sanitaria</td></tr>
 <tr><td>Desagües bajo el contrapiso</td><td><b>Urgente:</b> todos los desagües que van bajo el piso (Baño, Antebaño, Lavadero, tramo de la Cocina) colocados y con prueba hidráulica <b>antes de colar el contrapiso</b> — ver orden de trabajo en la <a href="plomeria.html">hoja del plomero</a></td><td>Instalación sanitaria</td></tr>

@@ -40,8 +40,18 @@ p{font-size:13px;line-height:1.65}
 .toc a{color:#55534c}
 @media (max-width:600px){body{padding:14px}.sheet{padding:14px}}
 @media print{.nav,.toolbar,.toc{display:none!important}body{background:#fff;padding:12px}.sheet{box-shadow:none;border:none;padding:0}h2{break-after:avoid}tr{break-inside:avoid}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
 </style></head><body><div class="wrap">
-<div class="nav"><a href="index.html">Inicio</a> &nbsp;·&nbsp; <a href="plano-general.html">Plano general</a> &nbsp;·&nbsp; <a href="instructivo.html">Instructivo</a> &nbsp;·&nbsp; <a href="plomeria.html">Plomería</a> &nbsp;·&nbsp; <span class="here">Electricidad</span> &nbsp;·&nbsp; <a href="computo.html">Cómputo</a> &nbsp;·&nbsp; <a href="gastos.html">Gastos</a></div>
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo.html#fachada-norte">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <h1>Electricidad — hoja para el electricista (Daniel)</h1>
 <div class="sub">Dónde va cada luz, llave, toma y caja de aire, ambiente por ambiente, con medidas para marcar en obra. Para imprimir y llevar.</div>
 
@@ -66,7 +76,7 @@ p{font-size:13px;line-height:1.65}
 
 <div class="ok"><b>Circuitos:</b> el <a href="circuitos.html">plano de circuitos</a> muestra el recorrido de cada uno desde el tablero hasta cada boca, con un color por circuito, y el esquema unifilar del tablero.</div>
 
-<div class="toc">Ir a: <a href="#orden">Orden</a> · <a href="#tablero">Tablero</a> · <a href="#living">Living-Comedor</a> · <a href="#cocina">Cocina</a> · <a href="#hab1">Hab. 1</a> · <a href="#hab2">Hab. 2</a> · <a href="#hab3">Hab. 3</a> · <a href="#pasillo">Pasillo</a> · <a href="#humedo">Baño, Antebaño, Lavadero</a> · <a href="#galeria">Galería</a> · <a href="#tapia">Tapia este</a> · <a href="#totales">Totales</a></div>
+<div class="toc">Ir a: <a href="#orden">Orden</a> · <a href="#tablero">Tablero</a> · <a href="#living">Living-Comedor</a> · <a href="#cocina">Cocina</a> · <a href="#hab1">Hab. 1</a> · <a href="#hab2">Hab. 2</a> · <a href="#hab3">Hab. 3</a> · <a href="#pasillo">Pasillo</a> · <a href="#humedo">Baño, Antebaño, Lavadero</a> · <a href="#galeria">Galería</a> · <a href="#tapia">Tapia este</a> · <a href="#frente">Frente norte</a> · <a href="#totales">Totales</a></div>
 
 <h2 id="orden">Orden para marcar</h2>
 <ol class="pasos">
@@ -75,6 +85,7 @@ p{font-size:13px;line-height:1.65}
 <li><b>Cocina</b>: los tomas sobre mesada y la llave de la tira LED dependen de la altura de la mesada y del salpicadero.</li>
 <li><b>Dormitorios, Living-Comedor y Pasillo.</b></li>
 <li><b>Bajadas desde el cielorraso:</b> cada llave necesita su caño que sube hasta el entretecho, donde se reparte a los spots.</li>
+<li><b>Frente norte</b> (2 apliques): marcar las dos cajas y el recorrido de los caños en el muro, por el lado de afuera, hasta el pase del aire del Living. Antes del revoque exterior.</li>
 <li><b>Galería</b> al final: todo va por fuera de la pared. El garage queda aparte: ya tiene su instalación propia.</li>
 </ol>
 
@@ -112,13 +123,13 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Luz central</td><td class="num">1</td><td>A 1,75 m del muro este y ~3,55 m del muro sur (entre la mesa y el sillón, frente al paso a la Cocina y al pasillo)</td><td class="c">techo</td><td>IUG 1</td></tr>
 <tr class="grp"><td colspan="6">Living</td></tr>
 <tr><td class="ck"></td><td>Luz del Living</td><td class="num">1</td><td>A 1,75 m del muro este y ~5,55 m del muro sur (sobre la mesa ratona, frente al sillón)</td><td class="c">techo</td><td>IUG 1</td></tr>
-<tr><td class="ck"></td><td>Caja del aire acondicionado (6000 fg)</td><td class="num">1</td><td>Muro norte, centrada arriba de la ventana (a ~1,25 m del muro este). El dintel está a 2,10 m: el equipo entra entre el dintel y el cielorraso de 2,60 — confirmarlo con el instalador. Condensadora afuera, del lado norte</td><td class="c">~2,25</td><td>TUE</td></tr>
+<tr><td class="ck"></td><td>Caja del aire acondicionado (6000 fg)</td><td class="num">1</td><td>Muro norte, centrada arriba de la ventana (a ~1,25 m del muro este). El dintel está a 2,10 m: el equipo entra entre el dintel y el cielorraso de 2,60 — confirmarlo con el instalador. Condensadora afuera, en el muro este cerca del rincón noreste (no en el frente): la línea frigorífica va embutida</td><td class="c">~2,25</td><td>TUE</td></tr>
 <tr><td class="ck"></td><td>Toma TV / audio</td><td class="num">1</td><td>Muro oeste, a ~5,55 m del muro sur, detrás del mueble. Conviene doble + caja para TV/internet</td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr><td class="ck"></td><td>Tomas del sillón</td><td class="num">2</td><td>Muro este, a ~4,30 m y a ~6,75 m del muro sur (uno a cada lado del sillón)</td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr><td class="ck"></td><td>Toma de reserva</td><td class="num">1</td><td>Muro oeste, a ~3,70 m del muro sur</td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr class="grp"><td colspan="6">Llaves <span class="tag">propuesta</span></td></tr>
 <tr><td class="ck"></td><td>Llave triple — entrada</td><td class="num">1</td><td>Junto a la corrediza, en el tramo de muro que no tapa la hoja al abrir. Prende: luz del Comedor (dimmer) · luz del medio · luz del Living</td><td class="c">1,10</td><td>IUG 1</td></tr>
-<tr><td class="ck"></td><td>Llave doble — puerta norte</td><td class="num">1</td><td>Muro norte, tramo de 0,50 m entre la ventana y la puerta (a ~2,25 m del muro este). Botón 1: luz del Living · botón 2: focos de la tapia este</td><td class="c">1,10</td><td>IUG 1 + IUG 3</td></tr>
+<tr><td class="ck"></td><td>Llave doble — puerta norte</td><td class="num">1</td><td>Muro norte, tramo de 0,50 m entre la ventana y la puerta (a ~2,25 m del muro este). Botón 1: luz del Living · botón 2: focos de la tapia este y los 2 apliques del frente (ver 10. Frente norte)</td><td class="c">1,10</td><td>IUG 1 + IUG 3</td></tr>
 </table></div>
 <p class="capnote">Tres luces en todo el ambiente: Comedor, medio y Living. La del Living conviene hacerla de combinación (se prende y apaga desde las dos puertas). El tablero general también va en este ambiente, en el rincón noreste (ver 0. Tablero).</p>
 
@@ -225,6 +236,18 @@ p{font-size:13px;line-height:1.65}
 </table></div>
 <p class="capnote">Van en IUG 3 con la galería: son pocos watts y la térmica sobra. Si el electricista los prefiere separados, la caja de 24 tiene lugar. Opcional: una fotocélula en el circuito para que se prendan solos de noche.</p>
 
+<h2 id="frente">10. Frente norte (2 apliques exteriores)</h2>
+<p class="capnote">Dos luces en la fachada que da al patio y al garage. Dos luces IP65: un aplique bidireccional entre las ventanas (el mismo de la tapia este) y un spot embutido bajo la visera de la puerta. Los cables van embutidos en el muro, por el lado de afuera (bajo el revoque exterior), y entran a la casa por el mismo pase del aire del Living (arriba de la ventana del Living, sobre el muro norte).</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
+<tr><td class="ck"></td><td>Spot embutido IP65 bajo la visera</td><td class="num">1</td><td>En la cara de abajo de la visera, centrado en la puerta, para ver la cerradura y el escalón. Un solo spot</td><td class="c">bajo la visera (~2,30 m)</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Aplique bidireccional entre ventanas (IP65)</td><td class="num">1</td><td>Muro norte, centrado entre las ventanas de Hab. 2 y Hab. 3, sobre el panel de piedra. Ahí sube una columna de hormigón: <b>aplique de superficie, caja a la vista, caño por el costado; no calar la columna</b></td><td class="c">1,50 m (mitad de la ventana: alféizar 0,90 + 0,60)</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Llave</td><td class="num">—</td><td>Botón 2 de la llave doble de la puerta norte del Living: prende los 2 apliques junto con los focos de la tapia este. No lleva llave nueva</td><td class="c">1,10</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Cables y caños</td><td class="num">—</td><td>Caño embutido en el muro, del lado exterior (se tapa con el revoque), desde el pase del aire del Living hasta cada caja. Entra a la casa por ese pase y sigue al tablero. Marcar el recorrido y dejar los caños antes del revoque exterior</td><td class="c">—</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Caño que ya salió sobre el dintel</td><td class="num">1</td><td>Es el caño de las luces exteriores del frente: se usa, no se sella. Sale sobre el dintel, entre la puerta y la ventana de Hab. 2. Que Daniel confirme por dónde llega y desde ahí reparta a la luz de la puerta y al aplique del medio</td><td class="c">—</td><td>IUG 3</td></tr>
+</table></div>
+<p class="capnote">Suman 2 bocas a IUG 3 (queda en 8 con la galería y la tapia). Opcional: fotocélula o sensor de movimiento en el aplique de la puerta, para que se prenda solo de noche.</p>
+
 <div class="ok"><b>Garage:</b> ya está construido y tiene su instalación eléctrica propia. No se cuenta en esta hoja ni sale de este tablero.</div>
 
 <h2 id="totales">Totales para comprar cajas</h2>
@@ -240,6 +263,7 @@ p{font-size:13px;line-height:1.65}
 <tr><td>Antebaño</td><td class="c">2</td><td class="c">1</td><td class="c">1</td><td>—</td></tr>
 <tr><td>Baño</td><td class="c">3</td><td class="c">1</td><td class="c">1</td><td>Extractor</td></tr>
 <tr><td>Galería</td><td class="c">franja + 2 + faroles</td><td class="c">1</td><td class="c">3</td><td>—</td></tr>
+<tr><td>Frente norte</td><td class="c">2 apliques exteriores</td><td class="c">(botón 2 de la llave doble)</td><td class="c">0</td><td>—</td></tr>
 <tr><td>Tapia este</td><td class="c">4 focos bidireccionales</td><td class="c">(botones de las llaves dobles)</td><td class="c">0</td><td>—</td></tr>
 <tr><th>Total embutido (sin Galería)</th><th class="c">—</th><th class="c">12</th><th class="c">26</th><th>3 cajas de aire + extractor</th></tr>
 </table></div>

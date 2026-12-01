@@ -1,0 +1,115 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cómo va la obra — vivienda</title><style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;margin:0;padding:26px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:21px;font-weight:600;margin:0 0 2px}
+.sub{color:#6a6a63;font-size:13px;margin-bottom:22px}
+h2{font-size:15px;margin:26px 0 8px}
+.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow-x:auto;margin-bottom:18px}
+.sheet h2:first-child{margin-top:0}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{border:1px solid #e3e0d7;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f2ec;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.steps i{display:block;height:9px;border-radius:5px;background:#d6d2c6}
+.steps i.ok{background:#4f8a2b}
+.steps i.now{background:#d99a1a}
+.stepnames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:12px;color:#6a6a63}
+.stepnames b{display:block;color:#23231f;font-weight:600}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;font-weight:600}
+.tag.ok{background:#e6f0da;color:#27500a}
+.tag.now{background:#fbeccd;color:#633806}
+.tag.no{background:#ece9df;color:#5f5e5a}
+.tag.q{background:#e3ecf6;color:#0c447c}
+.photos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.photos a{display:block;text-decoration:none;color:#6a6a63;font-size:12px}
+.photos img{width:100%;height:auto;border-radius:8px;border:1px solid #dedbd1;display:block;margin-bottom:4px}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:18px}
+ul.lista{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6}
+.foot{font-size:11.5px;color:#6a6a63;margin-top:22px;line-height:1.6;border-top:1px solid #e6e3da;padding-top:12px}
+@media (max-width:640px){.steps,.stepnames{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
+</style></head><body><div class="wrap">
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a class="here" href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo.html#fachada-norte">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<h1>Cómo va la obra</h1>
+<div class="sub">Etapa 3 — Casa · actualizado el 30/11/2026, según las fotos del frente norte y del lado este</div>
+
+<div class="sheet">
+<h2>Resumen</h2>
+<p style="margin:0 0 10px;font-size:15px"><b>La casa tiene muros, techo y aberturas. Faltan los revoques.</b></p>
+<div class="steps"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i></div>
+<div class="stepnames">
+<span><b>Cimientos y contrapiso</b>Hecho</span>
+<span><b>Muros y columnas</b>Hecho</span>
+<span><b>Techo y aberturas</b>Hecho (norte y este)</span>
+<span><b>Revoques</b>Por empezar</span>
+<span><b>Terminaciones</b>Pendiente</span>
+</div>
+</div>
+
+<div class="sheet">
+<h2>Fotos del 30/11/2026</h2>
+<div class="photos">
+<a href="renders/fachada-norte/obra-2026-11-30-noche.jpg" target="_blank"><img src="renders/fachada-norte/obra-2026-11-30-noche.jpg" alt="Frente norte de noche" loading="lazy">Frente norte, de noche</a>
+<a href="renders/fachada-norte/obra-2026-11-30-aerea.jpg" target="_blank"><img src="renders/fachada-norte/obra-2026-11-30-aerea.jpg" alt="Vista aérea de la casa" loading="lazy">Vista aérea con el techo puesto</a>
+<a href="renders/fachada-norte/render-final.webp" target="_blank"><img src="renders/fachada-norte/render-final.webp" alt="Render del frente terminado" loading="lazy">Cómo va a quedar el frente (render de referencia)</a>
+</div>
+</div>
+
+<div class="sheet">
+<h2>Estado por rubro</h2>
+<p style="margin:0 0 8px;font-size:13px;color:#6a6a63">Lo que no se ve en las fotos (lado sur y oeste, interior, instalaciones) figura como "sin verificar".</p>
+<table>
+<tr><th>Rubro</th><th>Estado</th><th>Lo que se ve</th></tr>
+<tr><td>Cimientos, relleno y contrapiso</td><td><span class="tag ok">Hecho</span></td><td>Contrapiso en el interior, visto por la puerta abierta</td></tr>
+<tr><td>Capa aisladora</td><td><span class="tag ok">Hecho</span></td><td>Franja negra de pintura asfáltica al pie de los muros</td></tr>
+<tr><td>Mampostería</td><td><span class="tag ok">Hecho</span></td><td>Muros norte y este levantados hasta el techo, con columnas y encadenado a la vista</td></tr>
+<tr><td>Techo (chapa)</td><td><span class="tag ok">Colocada</span></td><td>Chapa galvanizada puesta. Sin canaletas ni bajada todavía</td></tr>
+<tr><td>Aberturas</td><td><span class="tag ok">Colocadas (norte y este)</span></td><td>Puerta de ingreso y 3 ventanas al norte, 2 ventanas al este; todas con vidrio y reja</td></tr>
+<tr><td>Escalones y platea de hormigón al frente</td><td><span class="tag ok">Hecho</span></td><td>3 escalones y platea frente a la puerta</td></tr>
+<tr><td>Revoques (grueso y fino)</td><td><span class="tag now">Por empezar</span></td><td>Ladrillo a la vista, afuera y adentro</td></tr>
+<tr><td>Canaletas y bajada</td><td><span class="tag no">Pendiente</span></td><td>Ver la solapa «Techo y canaletas» del <a href="plano-general.html">plano general</a></td></tr>
+<tr><td>Plomería y electricidad</td><td><span class="tag q">Sin verificar</span></td><td>No se ve en las fotos. Ver <a href="plomeria.html">plomería</a> y <a href="electricidad.html">electricidad</a></td></tr>
+<tr><td>Cielorraso, pisos y pintura</td><td><span class="tag no">Pendiente</span></td><td>Los pisos ya están comprados (11/11 y 13/11)</td></tr>
+<tr><td>Frente: piedra, visera y luces</td><td><span class="tag no">Pendiente</span></td><td>Diseño definido en la <a href="instructivo.html#fachada-norte">Fachada norte</a></td></tr>
+</table>
+</div>
+
+<div class="cols">
+<div class="sheet">
+<h2>Falta decidir</h2>
+<ul class="lista">
+<li><b>Tipo de piedra del frente:</b> pedir muestra y probarla de noche con la luz.</li>
+<li><b>Caño que salió sobre el dintel:</b> es el de las luces exteriores; que Daniel confirme por dónde llega.</li>
+<li><b>Condensadora del Living:</b> va en el muro este; el instalador confirma el largo de la línea (menos de 5 m).</li>
+<li><b>Número de la casa y maceta:</b> opcionales.</li>
+</ul>
+</div>
+<div class="sheet">
+<h2>A confirmar en obra</h2>
+<ul class="lista">
+<li><b>Tipo de chapa:</b> en las fotos parece acanalada; el <a href="instructivo.html">instructivo</a> dice trapezoidal.</li>
+<li><b>Encadenado superior:</b> verificar con Silvio la viga que recibe los tirantes (el plano pide 3,00 m).</li>
+<li><b>Agujeros en el ladrillo bajo el techo del frente:</b> saber si son de tirantes o de andamio, y sellar los que no sirvan.</li>
+<li><b>Platea y capa aisladora:</b> que la platea quede por debajo de la franja negra y no la puentee.</li>
+<li><b>Columna entre Hab. 2 y Hab. 3:</b> no calar cajas ahí.</li>
+</ul>
+</div>
+</div>
+
+<div class="sheet">
+<h2>Plata de la obra</h2>
+<p style="margin:0;font-size:13px">El último gasto de la Casa cargado en el <a href="gastos.html">registro de gastos</a> son los pisos del 11/11 y el cambio del 13/11. Las compras y la mano de obra de mampostería, techo y aberturas posteriores a septiembre todavía no están cargadas.</p>
+</div>
+
+<div class="foot">Estado armado a partir de las fotos de obra. No reemplaza una inspección: lo que figura como "sin verificar" hay que mirarlo en el lugar.</div>
+</div></body></html>

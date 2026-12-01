@@ -84,8 +84,18 @@ details.acc .acc-body{padding:0 16px 16px}
 .toolbar button{padding:6px 12px;border:1px solid #d8d5cb;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#55534c;font-family:inherit}
 .toolbar button:hover{background:#f4f2ec}
 @media print{.nav,.tabs,.tabbtn,.totop,.toolbar,.filtros{display:none!important}body{background:#fff;padding:12px}.sheet{box-shadow:none;overflow:visible}.tabpanel{display:block!important}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
 </style></head><body><div class="wrap">
-<div class="nav"><a href="index.html">Inicio</a> &nbsp;·&nbsp; <a href="plano-general.html">Plano general</a> &nbsp;·&nbsp; <a href="instructivo.html">Instructivo</a> &nbsp;·&nbsp; <a href="plomeria.html">Plomería</a> &nbsp;·&nbsp; <a href="electricidad.html">Electricidad</a> &nbsp;·&nbsp; <a href="computo.html">Cómputo</a> &nbsp;·&nbsp; <span class="here">Gastos</span></div>
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo.html#fachada-norte">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a class="here" href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <h1>Gastos reales</h1>
 <div class="sub">Registro de lo efectivamente comprado y pagado, organizado por etapa de obra. Distinto del <a href="computo.html">cómputo de materiales</a>, que son cantidades estimadas para presupuestar, no compras reales.</div>
 
@@ -162,6 +172,9 @@ details.acc .acc-body{padding:0 16px 16px}
 <tr><td><b>Etapa 3 — En obra</b></td><td>Casa</td><td>En curso</td></tr>
 <tr><td><b>Etapa 4 — A definir</b></td><td>Probablemente Galería, Tapia Oeste, Tapia Sur</td><td>Sin empezar</td></tr>
 </table>
+
+<p>Qué está hecho y qué falta en la Casa, con fotos, está en <a href="obra.html">Obra</a>.</p>
+<p class="pendiente">Las compras y la mano de obra de mampostería, techo y aberturas posteriores a septiembre todavía no están cargadas en este registro: el último gasto de la Casa son los pisos del 11/11 y el cambio del 13/11.</p>
 
 <details class="acc">
 <summary>Detalle de tareas — Frente y Garage (Etapa 1)</summary>

@@ -4,86 +4,114 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;ma
 .wrap{max-width:1080px;margin:0 auto}
 h1{font-size:21px;font-weight:600;margin:0 0 2px}
 .sub{color:#6a6a63;font-size:13px;margin-bottom:22px}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin-bottom:26px}
-.card{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.05);text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
+h2{font-size:15px;margin:26px 0 8px}
+.gt{font-size:12.5px;font-weight:600;color:#6a6a63;margin:22px 0 8px}
+.status{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:20px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.status .when{font-size:12.5px;color:#6a6a63;margin:0 0 2px}
+.status .head{font-size:18px;font-weight:600;margin:0 0 12px}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:6px 0 4px}
+.steps i{display:block;height:9px;border-radius:5px;background:#d6d2c6}
+.steps i.ok{background:#4f8a2b}
+.steps i.now{background:#d99a1a}
+.stepnames{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;font-size:12px;color:#6a6a63}
+.stepnames b{display:block;color:#23231f;font-weight:600}
+.srow{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:14px;margin-top:16px}
+.srow img{width:100%;height:auto;border-radius:8px;border:1px solid #dedbd1;display:block}
+.srow .todo{border:1px solid #e6e3da;border-radius:8px;padding:12px 14px;font-size:13px}
+.srow .todo b{display:block;margin-bottom:4px}
+.srow .todo ul{margin:0;padding-left:18px;line-height:1.6;color:#4a4a44}
+.more{display:inline-block;margin-top:12px;font-size:13px;color:#23231f;font-weight:600;text-decoration:none}
+.more:hover{text-decoration:underline}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.card{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.05);text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
 .card:hover{box-shadow:0 3px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
-.card h3{margin:0 0 6px;font-size:15px;font-weight:600;color:#23231f}
+.card h3{margin:0 0 4px;font-size:14.5px;font-weight:600;color:#23231f}
 .card p{margin:0;font-size:12.5px;color:#6a6a63;line-height:1.5}
-.card .arrow{font-size:12px;color:#8a877e;margin-top:10px}
-.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:26px}
+.rooms{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin-bottom:10px}
 .room{background:#fff;border:1px solid #dedbd1;border-radius:8px;padding:14px 16px;text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
 .room:hover{box-shadow:0 3px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
 .room h4{margin:0 0 3px;font-size:13.5px;font-weight:600;color:#23231f}
 .room span{font-size:12px;color:#8a877e}
-h2{font-size:15px;margin:26px 0 6px}
-.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05);overflow-x:auto}
 table{border-collapse:collapse;width:100%;font-size:13px}
 th,td{border:1px solid #e3e0d7;padding:6px 9px;text-align:left}
 th{background:#f4f2ec;font-weight:600}
 td.n{text-align:right;font-variant-numeric:tabular-nums}
 tr.tot td{background:#f8f6f0;font-weight:700}
 .foot{font-size:11.5px;color:#6a6a63;margin-top:22px;line-height:1.6;border-top:1px solid #e6e3da;padding-top:12px}
-.sheet{overflow-x:auto}
-@media print{body{background:#fff;padding:12px}.card,.room{box-shadow:none}.sheet{box-shadow:none;overflow:visible}}
+@media (max-width:640px){.steps,.stepnames{grid-template-columns:repeat(2,minmax(0,1fr))}.srow{grid-template-columns:1fr}}
+@media print{body{background:#fff;padding:12px}.card,.room,.status,.sheet{box-shadow:none}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
 </style></head><body><div class="wrap">
-<h1>Plano de vivienda — anteproyecto</h1>
-<div class="sub">Lote de 16,00 x 30,00 m · vivienda de una planta con galería, garage y pileta</div>
+<nav class="gnav" aria-label="Menú principal"><a class="here" href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo.html#fachada-norte">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<h1>Casa del lote de 16 × 30 m</h1>
+<div class="sub">Vivienda de una planta con galería, garage y pileta · en obra</div>
 
+<div class="status">
+<p class="when">Etapa 3 — Casa · actualizado el 30/11/2026</p>
+<p class="head">La casa tiene muros, techo y aberturas. Faltan los revoques.</p>
+<div class="steps"><i class="ok"></i><i class="ok"></i><i class="ok"></i><i class="now"></i><i></i></div>
+<div class="stepnames">
+<span><b>Cimientos</b>Hecho</span>
+<span><b>Muros</b>Hecho</span>
+<span><b>Techo y aberturas</b>Hecho</span>
+<span><b>Revoques</b>Por empezar</span>
+<span><b>Terminaciones</b>Pendiente</span>
+</div>
+<div class="srow">
+<a href="obra.html"><img src="renders/fachada-norte/obra-2026-11-30-aerea.jpg" alt="Vista aérea de la casa con el techo puesto" loading="lazy"></a>
+<div class="todo"><b>Falta decidir</b>
+<ul>
+<li>Tipo de piedra del frente</li>
+<li>Caño sobre el dintel (Daniel)</li>
+<li>Ubicación de la condensadora</li>
+</ul></div>
+</div>
+<a class="more" href="obra.html">Ver el detalle de la obra →</a>
+</div>
+
+<div class="gt">Para el que trabaja en obra</div>
 <div class="cards">
-  <a class="card" href="plano-general.html">
-    <h3>Plano general</h3>
-    <p>Planta acotada completa, con muros, aberturas, cotas y cuadro de superficies.</p>
-    <div class="arrow">Ver plano →</div>
-  </a>
-  <a class="card" href="instructivo.html">
-    <h3>Instructivo y criterios técnicos</h3>
-    <p>Medidas mínimas y recomendadas de puertas y ventanas, y observaciones sobre el diseño actual.</p>
-    <div class="arrow">Ver instructivo →</div>
-  </a>
-  <a class="card" href="plomeria.html">
-    <h3>Plomería — hoja para el plomero</h3>
-    <p>Agua y desagües de toda la casa, boca por boca: alturas, orden de trabajo y quién hace qué. Para imprimir y llevar a obra.</p>
-    <div class="arrow">Ver hoja →</div>
-  </a>
-  <a class="card" href="electricidad.html">
-    <h3>Electricidad — hoja para el electricista</h3>
-    <p>Dónde va cada luz, llave, toma y caja de aire, ambiente por ambiente, con medidas para marcar en obra. Para imprimir y llevar.</p>
-    <div class="arrow">Ver hoja →</div>
-  </a>
-  <a class="card" href="circuitos.html">
-    <h3>Circuitos eléctricos</h3>
-    <p>Los 13 circuitos dibujados sobre la planta, desde el tablero hasta cada luz, llave y toma, con un color por circuito. Más el esquema unifilar del tablero.</p>
-    <div class="arrow">Ver circuitos →</div>
-  </a>
-  <a class="card" href="computo.html">
-    <h3>Cómputo de materiales</h3>
-    <p>Cantidades de ladrillo por tipo de muro, calculadas en vivo desde el plano. El resto de los rubros se va sumando a medida que avanza el proyecto.</p>
-    <div class="arrow">Ver cómputo →</div>
-  </a>
-  <a class="card" href="compras-pisos.html">
-    <h3>Compra de pisos y revestimientos</h3>
-    <p>Lista para llevar al local: pisos, paredes de Baño y Cocina, pegamentos y pastinas, con links, cantidades, precios y cuotas. Opción ideal cálida y alternativa gris.</p>
-    <div class="arrow">Ver lista →</div>
-  </a>
-  <a class="card" href="gastos.html">
-    <h3>Gastos reales</h3>
-    <p>Registro de lo efectivamente comprado y pagado: materiales y mano de obra, cargados a medida que avanza la obra.</p>
-    <div class="arrow">Ver gastos →</div>
-  </a>
+<a class="card" href="plomeria.html"><h3>Plomería</h3><p>Agua y desagües boca por boca, con alturas y orden de trabajo. Hoja para el plomero.</p></a>
+<a class="card" href="electricidad.html"><h3>Electricidad</h3><p>Dónde va cada luz, llave, toma y caja de aire, con medidas para marcar. Hoja para el electricista.</p></a>
+<a class="card" href="circuitos.html"><h3>Circuitos eléctricos</h3><p>Los circuitos dibujados sobre la planta y el esquema unifilar del tablero.</p></a>
 </div>
 
-<h2>Por ambiente</h2>
-<div class="rooms">
-  <a class="room" href="ambientes/living-comedor.html"><h4>Living-Comedor</h4><span>26.95 m²</span></a>
-  <a class="room" href="ambientes/cocina.html"><h4>Cocina</h4><span>6.00 m²</span></a>
-  <a class="room" href="ambientes/habitacion-1.html"><h4>Hab. 1 (visitas)</h4><span>6.00 m²</span></a>
-  <a class="room" href="ambientes/habitacion-2.html"><h4>Hab. 2 (secundaria)</h4><span>10.50 m²</span></a>
-  <a class="room" href="ambientes/habitacion-3.html"><h4>Hab. 3 (principal)</h4><span>12.25 m²</span></a>
-  <a class="room" href="ambientes/bano-lavadero.html"><h4>Baño, Antebaño y Lavadero</h4><span>12.70 m²</span></a>
-  <a class="room" href="ambientes/galeria.html"><h4>Galería</h4><span>62.50 m²</span></a>
-  <a class="room" href="ambientes/garage.html"><h4>Garage</h4><span>48.00 m²</span></a>
+<div class="gt">Diseño y planos</div>
+<div class="cards">
+<a class="card" href="plano-general.html"><h3>Plano general</h3><p>Planta acotada con muros, aberturas, cotas y cuadro de superficies.</p></a>
+<a class="card" href="instructivo.html#fachada-norte"><h3>Fachada norte</h3><p>Cómo va a quedar el frente: render, materiales, luces y visera.</p></a>
+<a class="card" href="instructivo.html"><h3>Instructivo técnico</h3><p>Alturas, techo, aberturas, instalaciones y los puntos a verificar en obra.</p></a>
 </div>
-<p style="font-size:12px;color:#8a877e;margin:-16px 0 26px">Pasillo, Pileta y Asador no tienen ficha propia — se documentan en el <a href="plano-general.html">plano general</a> y el <a href="instructivo.html">instructivo</a>.</p>
+
+<div class="gt" id="ambientes">Ambientes</div>
+<div class="rooms">
+<a class="room" href="ambientes/living-comedor.html"><h4>Living-Comedor</h4><span>26.95 m²</span></a>
+<a class="room" href="ambientes/cocina.html"><h4>Cocina</h4><span>6.00 m²</span></a>
+<a class="room" href="ambientes/habitacion-1.html"><h4>Hab. 1 (visitas)</h4><span>6.00 m²</span></a>
+<a class="room" href="ambientes/habitacion-2.html"><h4>Hab. 2 (secundaria)</h4><span>10.50 m²</span></a>
+<a class="room" href="ambientes/habitacion-3.html"><h4>Hab. 3 (principal)</h4><span>12.25 m²</span></a>
+<a class="room" href="ambientes/bano-lavadero.html"><h4>Baño, Antebaño y Lavadero</h4><span>12.70 m²</span></a>
+<a class="room" href="ambientes/galeria.html"><h4>Galería</h4><span>62.50 m²</span></a>
+<a class="room" href="ambientes/garage.html"><h4>Garage</h4><span>48.00 m²</span></a>
+</div>
+<p style="font-size:12px;color:#8a877e;margin:0">Pasillo, Pileta y Asador no tienen ficha propia — se documentan en el <a href="plano-general.html">plano general</a> y el <a href="instructivo.html">instructivo</a>.</p>
+
+<div class="gt">Plata</div>
+<div class="cards">
+<a class="card" href="gastos.html"><h3>Gastos reales</h3><p>Lo que ya se compró y pagó: materiales y mano de obra por etapa.</p></a>
+<a class="card" href="computo.html"><h3>Cómputo de materiales</h3><p>Lo estimado: cantidades de ladrillo, pisos, cielorraso y más, calculadas desde el plano.</p></a>
+<a class="card" href="compras-pisos.html"><h3>Compra de pisos y revestimientos</h3><p>Lista para llevar al local, con cantidades, precios y cuotas.</p></a>
+</div>
 
 <h2>Resumen de superficies</h2>
 <div class="sheet">
