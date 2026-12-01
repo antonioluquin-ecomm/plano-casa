@@ -17,3 +17,16 @@ Anteproyecto de una vivienda de una planta con galería, garage y pileta, en un 
 ## Estado
 
 Anteproyecto elaborado a partir de un diseño en planilla, sin amoblamiento, cotas a eje de muro. No constituye documentación de obra: faltan planos de instalación sanitaria y eléctrica, planilla de carpintería, cortes, vistas y cálculo estructural, a cargo de un profesional matriculado.
+
+## Dónde vive cada dato
+
+Cada decisión se escribe en un solo lugar y las otras hojas la enlazan o la repiten en resumen. Si cambia, se cambia en la fuente y se revisan las demás. El mapa completo está al final del [índice del instructivo](instructivo.html).
+
+- Alturas, niveles, muros y techo: `instructivo-obra-gruesa.html`
+- Aberturas: tabla del `plano-general.html`
+- Electricidad: criterios en `instructivo-electrica.html`, posiciones en `electricidad.html`, esquema en `circuitos.html`
+- Agua y desagües: `plomeria.html`
+- Aire acondicionado: `instructivo-aire.html`
+- Frente: `instructivo-fachada-norte.html`
+- Estado de obra: `obra.html`
+- Gastos reales: `gastos.html`; estimado: `computo.html`
