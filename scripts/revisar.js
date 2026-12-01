@@ -1,0 +1,78 @@
+// Chequeo del sitio: links rotos, menú igual en todas las páginas y datos clave entre hojas.
+// Uso: node scripts/revisar.js   (desde la carpeta del proyecto)
+const fs = require('fs');
+const path = require('path');
+
+const root = path.resolve(__dirname, '..');
+const read = (f) => fs.readFileSync(path.join(root, f), 'utf8');
+
+const pages = [
+  ...fs.readdirSync(root).filter((f) => f.endsWith('.html')),
+  ...fs.readdirSync(path.join(root, 'ambientes')).filter((f) => f.endsWith('.html')).map((f) => 'ambientes/' + f),
+];
+
+const problems = [];
+const fail = (where, msg) => problems.push(`${where}: ${msg}`);
+
+// ---------- 1. links e imágenes ----------
+const idsCache = {};
+function idsOf(file) {
+  if (!idsCache[file]) idsCache[file] = new Set([...read(file).matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]));
+  return idsCache[file];
+}
+for (const f of pages) {
+  const html = read(f);
+  const dir = path.dirname(f);
+  for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
+    const url = m[1];
+    if (/^(https?:|mailto:|data:|javascript:)/.test(url) || url === '#' || /['+]/.test(url)) continue; // los armados por script no se revisan
+    const [file, anchor] = url.split('#');
+    const target = file ? path.normalize(path.join(dir, file)).replace(/\\/g, '/') : f;
+    if (file && !fs.existsSync(path.join(root, target))) {
+      fail(f, `link roto → ${url}`);
+      continue;
+    }
+    if (anchor && target.endsWith('.html') && !/^(cap|sec)-/.test(anchor) && !idsOf(target).has(anchor)) {
+      fail(f, `ancla que no existe → ${url}`);
+    }
+  }
+}
+
+// ---------- 2. menú igual en todas las páginas ----------
+const norm = (f) => {
+  const nav = (read(f).match(/<nav class="gnav"[\s\S]*?<\/nav>/) || [''])[0];
+  return nav.replace(/ class="here"/g, '').replace(/href="\.\.\//g, 'href="');
+};
+const base = norm('index.html');
+for (const f of pages) {
+  const n = norm(f);
+  if (!n) fail(f, 'no tiene el menú principal');
+  else if (n !== base) fail(f, 'el menú no es igual al de la portada');
+}
+
+// ---------- 3. datos clave entre hojas ----------
+const has = (f, re) => re.test(read(f).replace(/<[^>]*>/g, ""));
+const rules = [
+  ...['plano-general.html', 'electricidad.html', 'instructivo-aire.html', 'instructivo-obra-gruesa.html'].map((f) => ({
+    f, ok: /condensadora[^<]{0,160}muro este|muro este[^<]{0,160}condensadora/i, msg: 'debe decir que la condensadora del Living va en el muro este',
+  })),
+  { f: 'circuitos.html', ok: /8 luces, 3 llaves/, msg: 'IUG 3 debe figurar con 8 luces' },
+  { f: 'instructivo-electrica.html', ok: /frente norte/i, msg: 'IUG 3 debe incluir el frente norte' },
+  { f: 'electricidad.html', ok: /10. Frente norte/, msg: 'falta la sección del frente norte' },
+];
+for (const r of rules) if (!has(r.f, r.ok)) fail(r.f, r.msg);
+
+const prohibidos = [
+  [/instructivo\.html#fachada-norte/, 'link viejo a la fachada (ahora es instructivo-fachada-norte.html)'],
+  [/tortuga|arbotante/i, 'quedó la luz de la puerta como tortuga o arbotante (ahora es un spot bajo la visera)'],
+  [/condensadora afuera, del lado (del patio|norte)/i, 'condensadora en el frente (ahora va en el muro este)'],
+];
+for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(f, msg);
+
+// ---------- resultado ----------
+if (problems.length) {
+  console.log(`Se encontraron ${problems.length} problemas en ${pages.length} páginas:\n`);
+  problems.forEach((p) => console.log('- ' + p));
+  process.exit(1);
+}
+console.log(`Todo en orden: ${pages.length} páginas revisadas (links, menú y datos clave).`);

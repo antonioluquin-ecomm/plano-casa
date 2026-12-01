@@ -30,3 +30,13 @@ Cada decisión se escribe en un solo lugar y las otras hojas la enlazan o la rep
 - Frente: `instructivo-fachada-norte.html`
 - Estado de obra: `obra.html`
 - Gastos reales: `gastos.html`; estimado: `computo.html`
+
+## Chequeo del sitio
+
+Antes de hacer un commit conviene correr:
+
+```
+node scripts/revisar.js
+```
+
+Revisa que no haya links ni imágenes rotas, que el menú sea el mismo en todas las páginas y que los datos clave coincidan entre hojas (por ejemplo, dónde va la condensadora del Living o qué lleva el circuito IUG 3). Si se agrega una decisión nueva que aparece en varias hojas, se suma una regla al final de `scripts/revisar.js`.
