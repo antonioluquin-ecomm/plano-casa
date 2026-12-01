@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Obra gruesa — Instructivo — vivienda</title><style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;margin:0;padding:26px}
+.wrap{max-width:1080px;margin:0 auto}
+.nav{font-size:13px;margin-bottom:14px}
+.nav a{color:#6a6a63;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.nav .here{color:#23231f;font-weight:600}
+h1{font-size:21px;font-weight:600;margin:0 0 2px}
+.sub{color:#6a6a63;font-size:13px;margin-bottom:18px}
+h2{font-size:16px;font-weight:700;margin:32px 0 8px;border-top:2px solid #e6e3da;padding-top:16px;scroll-margin-top:12px}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:6px}
+h3{font-size:13.5px;font-weight:700;margin:18px 0 4px;color:#3a3a36;scroll-margin-top:12px}
+h4{font-size:12.5px;font-weight:700;margin:12px 0 3px;color:#55534c;scroll-margin-top:12px}
+.capnote{color:#6a6a63;font-size:12.5px;margin:2px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+th,td{border:1px solid #e3e0d7;padding:6px 9px;text-align:left}
+th{background:#f4f2ec;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{background:#f8f6f0;font-weight:700}
+.warn{background:#fff8e9;border-left:3px solid #d8a93c;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.warn b{color:#8a6410}
+.ok{background:#eef7ec;border-left:3px solid #6f9a51;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.ok b{color:#4e7638}
+.porque{margin:6px 0 15px;font-size:12px;color:#6a6a63;line-height:1.62;border-left:2px solid #e6e3da;padding:3px 0 3px 12px}
+.porque b{color:#55534c;font-weight:600}
+.lead{background:#f8f6f0;border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin-top:12px}
+.lead ul{margin:6px 0 0;padding-left:20px}.lead li{margin:3px 0;font-size:13px}
+.foot{font-size:11.5px;color:#6a6a63;margin-top:22px;line-height:1.6;border-top:1px solid #e6e3da;padding-top:12px}
+.foot a{color:#8a877e}
+.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+p{font-size:13px;line-height:1.65}
+.tablewrap{overflow-x:auto}
+.sheet{overflow-x:auto}
+.totop{position:fixed;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:#2e2e2b;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.82;z-index:9}
+.totop:hover{opacity:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:#6a6a63}
+.toolbar button{padding:6px 12px;border:1px solid #d8d5cb;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#55534c;font-family:inherit}
+.toolbar button:hover{background:#f4f2ec}
+.toc{border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin:0 0 18px;font-size:13px;background:#faf9f5}
+.toc b{display:block;margin-bottom:6px;color:#3a3a36}
+.toc ul{margin:0;padding:0;list-style:none}
+.toc li{margin:2px 0}
+.toc .cap{margin-top:7px;font-weight:600}
+.toc .cap:first-child{margin-top:0}
+.toc .sec{font-size:12px;padding-left:16px}
+.toc a{color:#6a6a63;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media print{.nav,.totop,.toolbar,.toc{display:none!important}body{background:#fff;padding:12px}.sheet{box-shadow:none;overflow:visible}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.chap a{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05);text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
+.chap a:hover{box-shadow:0 3px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
+.chap h3{margin:0 0 4px;font-size:14.5px;font-weight:600;color:#23231f;border:0;padding:0}
+.chap p{margin:0;font-size:12.5px;color:#6a6a63;line-height:1.5}
+.chap .who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:#5f5e5a;background:#ece9df;border-radius:10px;padding:1px 8px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 0;font-size:13px}
+.pager a{color:#23231f;text-decoration:none;font-weight:600;border:1px solid #dedbd1;border-radius:8px;padding:8px 14px;background:#fff}
+.pager a:hover{background:#f4f2ec}
+@media print{.pager{display:none!important}}
+</style></head><body><div class="wrap">
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a class="here" href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<div class="crumb"><a href="instructivo.html">Instructivo</a> › Obra gruesa</div>
+<h1>Obra gruesa</h1>
+<div class="sub">Números de obra, replanteo y niveles, muros, techo y estructura, aberturas. · Capítulo 2 de 9 · Para: albañil</div>
+
+<div class="toolbar">
+  <button type="button" id="btnImprimir">Imprimir / Guardar PDF</button>
+</div>
+
+<div class="sheet">
+<p class="capnote">Movimiento de suelo y relleno, muros, techo y aberturas.</p>
+
+<h3>Números de obra</h3>
+<p>Todo lo que se mide para replantear, en un solo lugar. Cada valor está explicado en su sección más abajo. El diseño de circuitos, artefactos y cañerías va en los capítulos de cada oficio.</p>
+<div class="tablewrap"><table>
+<tr><th>Qué</th><th>Medida</th></tr>
+<tr><td>Nivel de referencia (±0,00)</td><td>Piso terminado de la casa (contrapiso + carpeta)</td></tr>
+<tr><td>Relleno bajo la casa</td><td>+0,70 sobre terreno natural (queda −0,40 respecto de la calle)</td></tr>
+<tr><td>Relleno galería / pasillo oeste / espacio garage-casa</td><td>+0,55 (−0,15 respecto del piso de la casa)</td></tr>
+<tr class="tot"><td>Altura libre interior (piso a cielorraso)</td><td>2,60 m</td></tr>
+<tr class="tot"><td>Encadenado principal (perímetro)</td><td>3,00 m — nivelado, corrido en las 4 paredes</td></tr>
+<tr class="tot"><td>Pared sur — remate superior</td><td>3,85 m (3,00 + 0,85 m de remonte de ladrillo)</td></tr>
+<tr class="tot"><td>Muros interiores</td><td>2,70 m (no llegan a la chapa)</td></tr>
+<tr><td>Muros</td><td>Ladrillo común, 0,15 m — único tipo en toda la casa</td></tr>
+<tr><td>Alféizar — ventanas de dormitorios, Living-Comedor y Cocina</td><td>0,90 m del piso</td></tr>
+<tr><td>Alféizar — ventana del Lavadero</td><td>1,10 m del piso (bajó de 1,40 m al pasar a la unidad de reúso de 1,00×1,00 — se mantiene el mismo remate de 2,10 m para no perder la alineación de dintel con el ventiluz del Baño. Vidrio transparente — se mantiene así aunque comparte el mismo retiro caminado que el ventiluz del Baño, porque el Lavadero no es una zona íntima)</td></tr>
+<tr><td>Alféizar — ventiluz del Baño</td><td>1,80 m del piso — más alto que el resto: el retiro oeste se camina (agua de red, condensadoras, tanque) y a esa distancia tan corta el esmerilado no alcanza para tapar la altura de ojos de una persona parada</td></tr>
+<tr><td>Altura de llaves de luz</td><td>1,10 m del piso</td></tr>
+<tr><td>Altura de tomacorrientes — generales / sobre mesada</td><td>0,30 m / 1,10 m del piso</td></tr>
+<tr><td>Pendiente del techo</td><td>11% hacia el norte</td></tr>
+<tr><td>Garage → casa (desnivel 0,40 m)</td><td>Rampa 4,00 m (10%) + 3 escalones de 0,133 m</td></tr>
+<tr><td>Casa → galería / pasillo oeste (desnivel 0,15 m)</td><td>1 escalón</td></tr>
+<tr><td>Galería → pasillo este (desnivel 0,55 m)</td><td>Escalera de 3 escalones de 0,18 m (o 4 de 0,14 m)</td></tr>
+<tr><td>Medidas del plano</td><td>Tomadas a eje de muro (por el centro de la pared)</td></tr>
+</table></div>
+
+<h3>Replanteo y niveles</h3>
+<p><b>Todas las alturas se miden desde el piso terminado de la casa</b> (contrapiso + carpeta) = <b>±0,00</b>. Es el nivel que se marca en obra y desde el que se mide todo hacia arriba.</p>
+<p>El lote está <b>1,10 m más bajo que la calle</b>. Los vecinos de ambos lados y la vereda están a nivel calle: el lote es un pozo respecto de casi todo su entorno. La única salida a esa cota baja es el <b>fondo (sur)</b>, que linda con otro lote propio con salida a otra calle — por ahí drena el agua de superficie por gravedad.</p>
+
+<div class="tablewrap"><table>
+<tr><th>Sector</th><th style="text-align:right">Relleno sobre terreno natural</th><th style="text-align:right">Nivel vs. piso de la casa</th><th style="text-align:right">Nivel vs. calle</th></tr>
+<tr><td>Terreno natural del lote</td><td class="n">—</td><td class="n">−0,70</td><td class="n">−1,10</td></tr>
+<tr><td>Calle / vereda / Garage</td><td class="n">—</td><td class="n">+0,40</td><td class="n">±0,00</td></tr>
+<tr class="tot"><td>Casa — piso terminado</td><td class="n">+0,70</td><td class="n">±0,00</td><td class="n">−0,40</td></tr>
+<tr><td>Espacio entre Garage y casa</td><td class="n">+0,55</td><td class="n">−0,15</td><td class="n">−0,55</td></tr>
+<tr><td>Galería</td><td class="n">+0,55</td><td class="n">−0,15</td><td class="n">−0,55</td></tr>
+<tr><td>Pasillo lateral oeste (retiro 1,50 m)</td><td class="n">+0,55</td><td class="n">−0,15</td><td class="n">−0,55</td></tr>
+<tr><td>Pasillo lateral este (retiro 4,50 m)</td><td class="n">sin relleno</td><td class="n">−0,70</td><td class="n">−1,10</td></tr>
+<tr><td>Fondo / Pileta</td><td class="n">sin relleno</td><td class="n">−0,70</td><td class="n">−1,10</td></tr>
+</table></div>
+<p><b>Resumen del relleno:</b> la casa entera a +0,70; la galería, el pasillo oeste y el espacio garage-casa a +0,55 (0,15 m más bajo que la casa, para que el agua escurra hacia afuera y no entre); el pasillo este y el fondo sin relleno, para juntar el agua y llevarla al fondo.</p>
+
+<h4>Escalones y rampas</h4>
+<table>
+<tr><th>Paso</th><th style="text-align:right">Desnivel</th><th>Solución</th></tr>
+<tr><td>Garage → casa</td><td class="n">0,40 m</td><td>Rampa de 4,00 m = <b>10%</b> (dentro del rango peatonal 8–12%) + escalera de 3 escalones de 0,133 m. Ambas quedan dentro del Garage, sin invadir la separación de 3,00 m hacia la casa</td></tr>
+<tr><td>Casa → Galería / pasillo oeste / espacio Garage-casa</td><td class="n">0,15 m</td><td>Un escalón de 0,15 m o un umbral rampado corto — prácticamente al mismo nivel</td></tr>
+<tr><td>Galería (o espacio Garage-casa) → pasillo este</td><td class="n">0,55 m</td><td>Escalera de 3 escalones de 0,18 m o 4 de 0,14 m. <b>Sin rampa fija:</b> con 4,50 m de retiro, una rampa al 12% necesitaría 4,60 m y no dejaría paso al costado</td></tr>
+</table>
+
+<h4>Escurrimiento del agua de superficie</h4>
+<p>El agua que cae sobre el terreno (la del techo va aparte — ver Techo y estructura) escurre <b>al sur por gravedad</b>: el espacio garage-casa y el pasillo oeste, 0,15 m más bajos que la casa, drenan al pasillo este y al fondo; de ahí sale por el lote de atrás. <b>No hace falta bomba ni pozo pluvial.</b></p>
+
+<div class="ok"><b>Pasillo oeste — a +0,55, mismo nivel que la galería.</b> Se entra solo desde la galería (esquina suroeste). A ese nivel se pasa caminando, sin escalón, a mantener el <b>tanque de agua, la entrada de agua de red y las condensadoras de A/C</b> de ese lado. No recibe agua de techo (todo va al norte); la lluvia directa sobre 1,50 m de ancho se devuelve a la galería con una pendiente muy suave.</div>
+
+<div class="warn"><b>Contención en las medianeras este y oeste.</b> Los vecinos, a nivel calle, quedan más altos: la medianera oeste retiene tierra ~0,55 m más alta que el pasillo oeste; la este, ~1,10 m más que el pasillo este. Trabajan como <b>muro de contención</b> — verificar que aguanten ese empuje y que tengan <b>drenaje detrás</b> (barbacanas o manto drenante). El relleno propio se contiene contra la propia línea, sin empujar la medianera.</div>
+
+<div class="warn"><b>A verificar con el nivel real de vereda:</b> la cota exacta de la calle y la pendiente del lote del fondo hacia la otra calle, para confirmar que el agua sale por gravedad.</div>
+
+<h3>Muros</h3>
+<p>Toda la casa en <b>ladrillo común, 0,15 m</b> de espesor — un solo tipo de muro. Las medidas del plano son <b>a eje de muro</b>; el ambiente terminado queda ~0,15 m más chico por lado. La única diferencia entre paredes es que por algunas corren cañerías (ver <i>Muros divisorios</i>).</p>
+<div class="porque"><b>Por qué ladrillo común:</b> es macizo, previsible para asentar marcos y anclar sin refuerzos, tiene buena masa térmica y se canalea sin problema donde corren cañerías. No se usa ladrillo hueco.</div>
+
+<h4>Esquema de alturas</h4>
+<p>La pendiente del techo <b>la dan los muros</b> (modelo tradicional, sin cerchas): se levantan a distinta altura y entre ellos cruzan los tirantes.</p>
+<div class="tablewrap"><table>
+<tr><th>Elemento</th><th>Altura</th></tr>
+<tr class="tot"><td>Encadenado principal (perímetro)</td><td>Nivelado y corrido a <b>3,00 m</b> en las 4 paredes — el anillo que ata la casa</td></tr>
+<tr><td>Pared norte (alero)</td><td>Termina en el encadenado principal, 3,00 m</td></tr>
+<tr class="tot"><td>Pared sur (cumbrera)</td><td><b>3,85 m</b> al remate: encadenado principal a 3,00 + 0,85 m de remonte de ladrillo, coronado por la viga de remate</td></tr>
+<tr><td>Paredes este y oeste</td><td>Rectas hasta 3,00 m; por encima, remonte de ladrillo en diagonal de 0 (esquina norte) a 0,85 m (esquina sur), con viga de remate inclinada</td></tr>
+<tr class="tot"><td>Muros interiores</td><td><b>2,70 m</b> con viga de atado arriba — no llegan a la chapa</td></tr>
+<tr><td>Cielorraso</td><td>Plano a 2,60 m, colgado de la estructura del techo</td></tr>
+</table></div>
+<div class="porque"><b>Por qué así:</b> el remonte de ladrillo se arma con <b>hierros verticales</b> anclados al encadenado principal cada 1,00–1,50 m y la <b>viga de remate</b> que lo corona; sin esa traba, el empuje del techo y el viento lo rajan. Los muros interiores llegan 0,10 m por encima del cielorraso (2,60) para que la placa cierre contra algo firme; ese sobrante queda oculto en el entretecho. Como no tocan la chapa, los movimientos del techo no los rajan. Por encima de los 2,70 m el entretecho de un ambiente se comunica con el del otro: para aislar acústicamente un dormitorio hay que subir ese muro hasta la chapa.</div>
+
+<h4>Perímetro — por pared</h4>
+<p>Todas de ladrillo común, 0,15 m. Qué es cada pared del perímetro y qué hay que <b>dejar previsto</b> al levantarla.</p>
+<div class="tablewrap"><table>
+<tr><th>Pared</th><th>Altura</th><th>Dejar previsto</th></tr>
+<tr><td><b>Norte</b><br>(frente, da al patio y al garage)</td><td>3,00 m — encadenado principal, apoyo de tirantes</td><td>Vanos: P 1.00 (Living → patio) y V 1.50 de Living, Habitación 2 y Habitación 3 — alféizar 0,90. Sin agua ni desagües. Arriba de la V 1.50 de Living: caja y pase del A/C del Living-Comedor; la línea frigorífica va embutida hasta el rincón noreste y sale por el muro este, así que la condensadora no queda en el frente. Entre las ventanas de Hab. 2 y Hab. 3 sube una columna de hormigón: no se calan cajas en ella (ver Fachada norte). Tablero eléctrico embutido en el tramo macizo de 0,50 m entre el rincón noreste y esa ventana.</td></tr>
+<tr><td><b>Sur</b><br>(da a la galería)</td><td>3,00 m + 0,85 m de remonte → 3,85 m a la viga de remate</td><td>Vanos: P 2.00 corrediza (ingreso al Comedor), V 0.70 de Cocina y V 1.00 de Habitación 1 — mismo alféizar (0,90) pero ya no del mismo tamaño (se intercambió con el Lavadero, ver "Ventanas de reúso"). Agua y desagüe de la bacha de Cocina bajo esa ventana. Pase de la campana de Cocina (0,65 m de muro a un lado de esa ventana). En el remonte: anclaje + babeta para el techo futuro de la galería.</td></tr>
+<tr><td><b>Este</b><br>(retiro 4,50 m)</td><td>Diagonal: 3,00 m en la esquina norte → 3,85 m en la sur. Encadenado inclinado + hierros verticales</td><td>Vanos: V 1.50 de Comedor y V 1.50 de Living — alféizar 0,90. Condensadora del Living, por fuera, cerca del rincón noreste.</td></tr>
+<tr><td><b>Oeste</b><br>(retiro 1,50 m)</td><td>Ídem este: 3,00 → 3,85 en diagonal, encadenado inclinado + hierros verticales</td><td>Vanos: ventiluz VL 0.40 del Baño (corrediza, alféizar 1,80) y V 1.00 del Lavadero (alféizar 1,10, top 2,10 — se intercambió con la Cocina). Habitación 3 va ciega de este lado. En el tramo Baño–Antebaño–Lavadero: agua fría y caliente + desagües. Entrada de agua de red. Apoyo del tanque (bastidor propio, no sobre la chapa). Condensadoras del A/C de Habitación 3 (y de Habitación 2, futura).</td></tr>
+</table></div>
+
+<h4>Muros divisorios</h4>
+<p>Mismo ladrillo común 0,15 m; se distinguen solo por lo que llevan adentro.</p>
+<div class="tablewrap"><table>
+<tr><th>Muro</th><th>Qué lleva</th></tr>
+<tr><td>Cocina ↔ Habitación 1</td><td>Cañería de gas hasta el anafe (ver Instalación de gas). Coordinar la misma canaleta con los tomacorrientes de ese sector.</td></tr>
+<tr><td>Muro corrido Lavadero ↔ Antebaño ↔ Baño</td><td>Bajadas de agua fría y caliente + desagües de los tres ambientes. Canaletas verticales.</td></tr>
+<tr><td>Todos los demás (entre dormitorios, contra el pasillo, Hab. 1 ↔ Antebaño, Antebaño ↔ Lavadero)</td><td>Sin cañerías. Suben a 2,70 m y no llegan a la chapa.</td></tr>
+</table></div>
+<p class="capnote">La clasificación de muros es de anteproyecto; el recorrido exacto de las cañerías lo define cada proyecto de instalación firmado.</p>
+
+<h3>Techo y estructura</h3>
+<p>Cubierta liviana de <b>chapa trapezoidal</b>, a un agua, con pendiente al norte. Apoya sobre los muros (ver <i>Esquema de alturas</i>). La galería lleva su propio faldón, aparte.</p>
+<div class="tablewrap"><table>
+<tr><th>Dato</th><th>Valor</th></tr>
+<tr><td>Material de cubierta</td><td>Chapa trapezoidal</td></tr>
+<tr><td>Estructura</td><td>Tirantes o vigas metálicas que cruzan de la pared norte a la sur (luz 7,70 m), apoyados en el encadenado principal (norte) y en la viga de remate (sur). Sección y separación: cálculo estructural firmado.</td></tr>
+<tr><td>Correas</td><td>Perfil C80 ("del 8"), perpendiculares a los tirantes, cada 1,10–1,40 m según ficha de la chapa</td></tr>
+<tr><td>Aislación</td><td>Manta de lana de vidrio o de roca con foil aluminizado, entre correas, cara reflectante hacia la chapa</td></tr>
+<tr><td>Cielorraso</td><td>Durlock plano a 2,60 m — placa estándar en general, placa verde en Baño, Antebaño y Lavadero</td></tr>
+<tr><td>Cumbrera / Alero</td><td>Cumbrera al sur (galería); alero al norte (garage / calle), por donde cae el agua</td></tr>
+<tr class="tot"><td>Pendiente</td><td><b>11%</b> hacia el norte (0,85 m en 7,70 m). Rango aceptable 10–15%.</td></tr>
+</table></div>
+<div class="porque"><b>Por qué chapa trapezoidal:</b> evacúa mejor con pendientes bajas y se limpia más fácil que la sinusoidal. <b>Altura del techo por fuera:</b> ≈ 0,10 m por encima del muro (correa + chapa) → chapa a ≈ 3,10 m en el alero y ≈ 3,95 m en la cumbrera. Entre el cielorraso (2,60) y la pared norte (3,00) quedan ≈ 0,40 m para la estructura: verificar con el calculista que la sección de los tirantes entre ahí; si no, el cielorraso puede terminar apenas más bajo del lado norte.</div>
+
+<div class="warn"><b>El C80 no cruza solo los 7,70 m.</b> Sirve de correa (recibe la chapa), pero la luz entre la pared norte y la sur necesita <b>tirantes o vigas de mayor sección</b>. La sección, la separación y el tipo de perfil los define el <b>cálculo estructural firmado por el calculista</b>, según la zona eólica — este instructivo define el esquema, no ese cálculo.</div>
+
+<h4>Agua de lluvia del techo</h4>
+<p>Todo el techo de la casa vierte al <b>alero norte</b> (frente), con un único recorrido de canaleta y bajadas hasta el desagüe pluvial de la calle — separado del agua de superficie, que va al fondo. La galería resuelve su propia agua aparte.</p>
+<table>
+<tr><th>Sector</th><th>Canaleta</th><th>Bajadas</th></tr>
+<tr><td>Casa (techo principal)</td><td>Corrida este-oeste sobre el alero norte, recolectando toda la pendiente de la casa (~10 m de recorrido). Cae 0,5–1% hacia el oeste.</td><td>Una (B1), en el extremo oeste. Con 10 m de recorrido, vigilar la sección de la canaleta para que no desborde en lluvia fuerte.</td></tr>
+<tr><td>Galería</td><td>Independiente, en el borde sur del faldón (lado opuesto a la casa)</td><td>Bajada B2 al oeste, caño aparte a la vista sobre el muro oeste hasta la calle — no descargar a nivel de piso junto a la pileta (riesgo de piso resbaladizo)</td></tr>
+<tr><td>Garage <span style="font-weight:400;color:#8a877e">(ya construido, independiente de la casa)</span></td><td>Pendiente y caída hacia el norte (frente), mismo lado que la casa</td><td>Canaleta propia descarga a un caño a nivel de piso del garage, lado oeste, que sale enterrado hasta la calle — resuelto así porque el lote está más bajo que la calle y no puede escurrir a nivel de piso hacia el frente sin encauzarlo</td></tr>
+</table>
+<p><b>Recorrido del agua de lluvia</b> (dibujado en el <a href="plano-general.html">plano general</a>, solapa «Techo y canaletas»). Todo sale a la calle (norte) por <b>caños a la vista, fijados al muro oeste</b> (el muro del límite del lote). No hay caño enterrado ni bomba:</p>
+<ol>
+<li><b>Casa:</b> el techo cae 11 % al norte y la canaleta del alero (~10 m) cae hacia el oeste. La <b>bajada B1</b> está en ese extremo y baja hasta unos 0,50 m sobre el piso del garage.</li>
+<li><b>Caño común, Ø125:</b> desde B1 corre horizontal sobre el muro oeste, con 1 % de caída. Cruza los 3 m entre casa y garage, sigue junto al muro del garage (abierto al sur, con barandas) y llega a la calle. Lleva una <b>tapa de limpieza</b> cerca de B1.</li>
+<li><b>Galería trasera</b> (etapa futura): su canaleta cae al oeste y su <b>bajada B2</b> (caño Ø110, a la vista sobre el mismo muro, ~15 m) se une al caño común en una <b>T con tapón dejada en B1</b>. Así la casa funciona sola ahora y la galería se suma después sin tocar lo hecho.</li>
+<li><b>Garage:</b> su bajada <b>B3</b> ya sale por su cuenta. No se junta con el caño de la casa.</li>
+</ol>
+<p style="font-size:12.5px;color:#6a6a63"><b>Por qué Ø125:</b> casa + galería suman unos 145 m² de techo, ≈ 7 L/s con una lluvia fuerte (supuesto de ~180 mm/h, a confirmar con el calculista o el municipio). Un Ø110 con 1 % conduce 6–7 L/s, justo al límite; el Ø125 llega a ~10 L/s y da margen. El costo de juntarlos: si el caño se tapa, rebalsan las dos canaletas a la vez — por eso la tapa de limpieza.</p>
+<div class="ok"><b>Por qué no hace falta bomba.</b> La canaleta de la casa queda a unos 2,7 m sobre el piso del garage (3,10 m sobre el piso de la casa, que está 0,40 m más abajo que la calle). Si el caño no baja de la altura de la calle, escurre solo. La bomba haría falta únicamente con un caño enterrado por debajo del nivel de la calle.</div>
+<p style="font-size:12.5px;color:#6a6a63">Esquemático: confirmar en obra la altura de fijación al muro, el tramo final bajo la vereda hasta el cordón cuneta y el espacio libre del muro oeste, que ya tiene agua de red y cloacal. Si los caños de la casa y la galería quedan cerca, usar abrazaderas con separación para que se puedan limpiar.</p>
+<div class="warn"><b>Verificar pendiente del caño enterrado del garage.</b> Al desaguar a nivel de piso y salir enterrado hasta la calle, ese tramo necesita fall suficiente (mínimo ~1%) para escurrir por gravedad — si el nivel de la calle no da esa pendiente desde el piso del garage, hace falta una cámara de bombeo en el punto de entrada al caño, igual que se previó para el tanque de agua. Es un tema para validar en obra con el nivel real de vereda.</div>
+
+<div class="ok"><b>Construcción en etapas: casa primero, galería después.</b> La cumbrera está en la pared sur (donde va la galería), así que de ese lado no hay alero largo que estorbe. La galería lleva su propio techo (un faldón más bajo, apoyado contra esa pared, inclinado al sur), así que sumarla después no obliga a tocar lo construido. Al levantar la casa, en la pared sur dejar: <b>anclajes / viga de encadenado</b> a la altura donde apoyará el techo de la galería; una <b>babeta impermeable</b> en el borde de arriba mientras no esté la galería (ese lado queda sin alero); y <b>definida de antemano esa altura de apoyo</b>, para que el encuentro no filtre.</div>
+
+<h3>Aberturas</h3>
+
+<h4>Anchos de paso de puertas</h4>
+<p>Medida de <b>paso libre</b> (marco a marco), no ancho de hoja ni de marco exterior.</p>
+<table>
+<tr><th>Uso</th><th style="text-align:right">Mínimo</th><th style="text-align:right">Recomendado</th></tr>
+<tr><td>Puerta principal / ingreso</td><td class="n">0.90 m</td><td class="n">1.00 m</td></tr>
+<tr><td>Dormitorios</td><td class="n">0.70 m</td><td class="n">0.80 m</td></tr>
+<tr><td>Baño</td><td class="n">0.60 m</td><td class="n">0.70–0.80 m (accesible)</td></tr>
+<tr><td>Placares / lavadero</td><td class="n">0.60 m</td><td class="n">0.60–0.70 m</td></tr>
+<tr><td>Cocina / paso interno</td><td class="n">0.70 m</td><td class="n">0.80–0.90 m</td></tr>
+</table>
+
+<h4>Criterio de ventanas</h4>
+<p><b>Altura del alféizar</b> (borde inferior, desde el piso): 0,90 m en dormitorios, Living-Comedor y Cocina; 1,20–1,40 m en Baño y Lavadero. La medida por ventana está en la <a href="plano-general.html">planilla de aberturas</a>.</p>
+<div class="porque"><b>Por qué:</b> la superficie de cada ventana debe ser <b>≥ 1/6 a 1/8 de la superficie del piso</b> del ambiente (criterio de código), con la parte que abre ≥ la mitad de esa área. No alcanza con el ancho: hay que revisar la altura contra ese cálculo (un ambiente de 9 m² pide 1,10–1,50 m² de ventana). El alféizar más alto en Baño y Lavadero es por privacidad y para no chocar con artefactos o muebles contra esa pared.</div>
+<div class="ok"><b>Ventanas de reúso — 3 unidades ya disponibles (2 de 1,00 x 1,00 m y 1 de 0,70 x 0,70 m).</b> Alcanzan para todo, no hay que comprar ninguna:
+<ul style="margin:8px 0 0;padding-left:20px">
+<li><b>Habitación 1, ventana sur:</b> una de 1,00 x 1,00 — el vano bajó de 1,20 a 1,00 m de alto (mismo ancho de 1,00 m, no cambia en planta); sigue cumpliendo el criterio de superficie (1,00 m² sobre un mínimo de 0,75–1,00 m² para sus 6 m²).</li>
+<li><b>Cocina, ventana sur:</b> la de 0,70 x 0,70 — intercambiada con el Lavadero (ver abajo). Se achicó de 1,00 a 0,70 m porque con esa medida no entraba la mesada — deja 0,65 m de pared libre a cada lado (antes 0,50 m). No lleva alacena — la pared sur se queda solo con la ventana y los tramos macizos libres; el guardado colgado de la Cocina va únicamente en la pared oeste (ver Amoblamiento en la ficha de Cocina). Mismo alféizar que Hab. 1 (0,90 m) pero ya no el mismo tamaño, así que los vanos dejan de alinearse vistos desde la Galería (antes sí lo hacían). Su superficie (0,49 m²) queda por debajo del mínimo de 0,75–1,00 m² para los 6 m² de la Cocina tomada sola — a diferencia del Lavadero, acá no hay puerta propia que compense. Se adopta el criterio de que la Cocina, al estar completamente abierta al Comedor (sin cerramiento), toma su superficie como espacio continuo — la ventana de 1,80 m² del Comedor cubre la diferencia. Es el criterio de este proyecto, sin verificación formal contra el código de edificación municipal.</li>
+<li><b>Lavadero, ventana oeste:</b> la de 1,00 x 1,00 que le sobraba a la Cocina, intercambiada por la de 0,70 x 0,70 que tenía el Lavadero — el vano vuelve a 1,00 m de ancho (antes se había angostado de 1,00 a 0,70 m para esa unidad). Con 1,00 m² deja de depender de la puerta vidriada para cubrir el mínimo de superficie de los 5 m² del Lavadero. Alféizar bajó de 1,40 a 1,10 m (la ventana creció y el remate se mantuvo en 2,10 m, alineado con el ventiluz del Baño).</li>
+</ul>
+</div>
+<div class="capnote">Habitación 3 va con una sola ventana (norte, 1,50 x 1,20): la pared oeste queda ciega porque da al retiro de 1,50 m contra una tapia alta, sin vista ni sol. La ventana norte sola cubre la iluminación de los 12,25 m².</div>
+
+
+</div>
+<div class="pager"><a href="instructivo-generalidades.html">← Generalidades</a><a href="instructivo.html">Índice del instructivo</a><a href="instructivo-electrica.html">Instalación eléctrica →</a></div>
+<div class="foot">
+Plano de anteproyecto elaborado a partir del diseño en planilla, verificado a escala 1 celda = 0,50 m.
+No constituye documentación de obra: faltan plano de instalación sanitaria y eléctrica, planilla de carpintería,
+cortes, vistas y cálculo estructural, que deben ser elaborados y firmados por un profesional matriculado.
+</div>
+</div>
+<a href="#" class="totop" aria-label="Volver arriba">↑</a>
+<script>
+document.getElementById('btnImprimir').addEventListener('click', function () { window.print(); });
+(function buildTOC() {
+  var sheet = document.querySelector('.wrap .sheet');
+  var hs = sheet.querySelectorAll('h3');
+  if (hs.length < 3) return;
+  var nav = document.createElement('nav');
+  nav.className = 'toc';
+  var items = '', sec = 0;
+  hs.forEach(function (h) {
+    sec++;
+    var label = h.textContent.replace(/\s+/g, ' ').trim();
+    if (!h.id) h.id = 'sec-' + sec;
+    items += '<li class="sec"><a href="#' + h.id + '">' + label + '</a></li>';
+  });
+  nav.innerHTML = '<b>En esta página</b><ul>' + items + '</ul>';
+  sheet.parentNode.insertBefore(nav, sheet);
+})();
+</script>
+</body></html>

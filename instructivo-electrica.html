@@ -1,0 +1,195 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalación eléctrica — Instructivo — vivienda</title><style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;margin:0;padding:26px}
+.wrap{max-width:1080px;margin:0 auto}
+.nav{font-size:13px;margin-bottom:14px}
+.nav a{color:#6a6a63;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.nav .here{color:#23231f;font-weight:600}
+h1{font-size:21px;font-weight:600;margin:0 0 2px}
+.sub{color:#6a6a63;font-size:13px;margin-bottom:18px}
+h2{font-size:16px;font-weight:700;margin:32px 0 8px;border-top:2px solid #e6e3da;padding-top:16px;scroll-margin-top:12px}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:6px}
+h3{font-size:13.5px;font-weight:700;margin:18px 0 4px;color:#3a3a36;scroll-margin-top:12px}
+h4{font-size:12.5px;font-weight:700;margin:12px 0 3px;color:#55534c;scroll-margin-top:12px}
+.capnote{color:#6a6a63;font-size:12.5px;margin:2px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+th,td{border:1px solid #e3e0d7;padding:6px 9px;text-align:left}
+th{background:#f4f2ec;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{background:#f8f6f0;font-weight:700}
+.warn{background:#fff8e9;border-left:3px solid #d8a93c;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.warn b{color:#8a6410}
+.ok{background:#eef7ec;border-left:3px solid #6f9a51;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.ok b{color:#4e7638}
+.porque{margin:6px 0 15px;font-size:12px;color:#6a6a63;line-height:1.62;border-left:2px solid #e6e3da;padding:3px 0 3px 12px}
+.porque b{color:#55534c;font-weight:600}
+.lead{background:#f8f6f0;border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin-top:12px}
+.lead ul{margin:6px 0 0;padding-left:20px}.lead li{margin:3px 0;font-size:13px}
+.foot{font-size:11.5px;color:#6a6a63;margin-top:22px;line-height:1.6;border-top:1px solid #e6e3da;padding-top:12px}
+.foot a{color:#8a877e}
+.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+p{font-size:13px;line-height:1.65}
+.tablewrap{overflow-x:auto}
+.sheet{overflow-x:auto}
+.totop{position:fixed;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:#2e2e2b;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.82;z-index:9}
+.totop:hover{opacity:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:#6a6a63}
+.toolbar button{padding:6px 12px;border:1px solid #d8d5cb;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#55534c;font-family:inherit}
+.toolbar button:hover{background:#f4f2ec}
+.toc{border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin:0 0 18px;font-size:13px;background:#faf9f5}
+.toc b{display:block;margin-bottom:6px;color:#3a3a36}
+.toc ul{margin:0;padding:0;list-style:none}
+.toc li{margin:2px 0}
+.toc .cap{margin-top:7px;font-weight:600}
+.toc .cap:first-child{margin-top:0}
+.toc .sec{font-size:12px;padding-left:16px}
+.toc a{color:#6a6a63;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media print{.nav,.totop,.toolbar,.toc{display:none!important}body{background:#fff;padding:12px}.sheet{box-shadow:none;overflow:visible}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.chap a{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05);text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
+.chap a:hover{box-shadow:0 3px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
+.chap h3{margin:0 0 4px;font-size:14.5px;font-weight:600;color:#23231f;border:0;padding:0}
+.chap p{margin:0;font-size:12.5px;color:#6a6a63;line-height:1.5}
+.chap .who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:#5f5e5a;background:#ece9df;border-radius:10px;padding:1px 8px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 0;font-size:13px}
+.pager a{color:#23231f;text-decoration:none;font-weight:600;border:1px solid #dedbd1;border-radius:8px;padding:8px 14px;background:#fff}
+.pager a:hover{background:#f4f2ec}
+@media print{.pager{display:none!important}}
+</style></head><body><div class="wrap">
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a class="here" href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<div class="crumb"><a href="instructivo.html">Instructivo</a> › Instalación eléctrica</div>
+<h1>Instalación eléctrica</h1>
+<div class="sub">Criterio general y tablero, alturas, circuitos, luces y tomas por ambiente. · Capítulo 3 de 9 · Para: electricista</div>
+
+<div class="toolbar">
+  <button type="button" id="btnImprimir">Imprimir / Guardar PDF</button>
+</div>
+
+<div class="sheet">
+<p class="capnote">Para el electricista. Todo lo eléctrico junto: criterio general, tablero, circuitos, luces y tomas por ambiente. Cada split lleva su propio circuito TUE, listado en Circuitos.</p>
+
+<h3>Criterio general y tablero</h3>
+<p>Vivienda <b>monofásica 220V</b>, sin gas para climatización (todo con splits). Circuitos <b>IUG/TUG/TUE separados</b> (ver Glosario), cada uno con su llave térmica, más un <b>disyuntor diferencial general</b> que corta ante una fuga de corriente. Criterio según la norma eléctrica argentina AEA 90364.</p>
+<div class="porque"><b>Por qué pesa el tablero:</b> las cargas especiales de esta casa son los 2 equipos de aire acondicionado instalados (más el de Hab. 2 previsto) y el termotanque eléctrico del Lavadero — de ahí que cada uno vaya en su propio circuito TUE.</div>
+<table>
+<tr><th>Ítem del tablero</th><th>Criterio</th></tr>
+<tr><td>Interruptor general</td><td>Termomagnético bipolar, capacidad según demanda total calculada por el electricista (orientativo: 3x36 o categoría similar para esta superficie y carga de A/C)</td></tr>
+<tr><td>Protección diferencial</td><td>Disyuntor diferencial 30 mA — al menos uno general; recomendable uno separado para el grupo de tomas de Baño/Lavadero (zonas húmedas) si el tablero admite doble diferencial</td></tr>
+<tr><td>Puesta a tierra</td><td>Jabalina + conductor de protección (PAT) a todos los circuitos — no solo a los tomas, también a la estructura metálica del techo si queda al alcance</td></tr>
+<tr><td>Ubicación del tablero</td><td>Living, rincón noreste: muro norte, en el tramo macizo de 0,50 m entre el rincón y la ventana del Living (la caja ya está embutida ahí), a ~1,50–1,80 m de altura. El tramo libre es de ~0,42 m y la caja de 24 módulos mide ~30 cm de ancho: entra con poca holgura. Queda del lado de la calle (por donde llega la acometida) y a mano desde la zona social. Los circuitos del sector húmedo (termotanque, eventual bomba elevadora) cruzan la casa por el entretecho</td></tr>
+<tr><td>Caja y caños</td><td>Caja embutida de <b>24 módulos</b>: general y diferenciales bipolares, térmicas de los circuitos unipolares (si se prefieren todas bipolares, la caja pasa a 36). Desde la caja salen <b>10 caños</b>: medidor, 3 aires (uno por cada uno, para que los cables no se calienten juntos), 4 hacia adentro por zonas (social, privada, sector húmedo y fondo/galería), 1 hacia la tapia este (focos exteriores) y 1 de reserva. Se dejan antes del fino de esa pared: después ya no se puede calar. El Garage tiene instalación propia y no cuelga de este tablero</td></tr>
+</table>
+
+<h3>Alturas de llaves y tomas</h3>
+<table>
+<tr><th>Elemento</th><th>Altura del piso</th></tr>
+<tr><td>Llaves de luz</td><td>1,10 m</td></tr>
+<tr><td>Llave de la tira LED sobre mesada (por ahora solo la Cocina)</td><td>~1,05 m, al lado de la mesada — se usa parado frente a ella, no al entrar. Ver ficha de <a href="ambientes/cocina.html">Cocina</a></td></tr>
+<tr><td>Tomacorrientes de uso general</td><td>~0,30 m</td></tr>
+<tr><td>Tomacorrientes sobre mesada (Cocina)</td><td>~1,10 m, arriba del salpicadero</td></tr>
+</table>
+<p class="capnote">Alturas de práctica habitual — el electricista matriculado confirma.</p>
+
+<h3>Circuitos</h3>
+<table>
+<tr><th>Circuito</th><th>Cubre</th><th style="text-align:right">Protección</th><th style="text-align:right">Sección mínima</th></tr>
+<tr><td>IUG 1 — Iluminación zona social</td><td>Living, Comedor, Cocina, Pasillo</td><td class="n">10 A</td><td class="n">1,5 mm²</td></tr>
+<tr><td>IUG 2 — Iluminación zona privada</td><td>Hab. 1, Hab. 2, Hab. 3, Baño, Antebaño, Lavadero</td><td class="n">10 A</td><td class="n">1,5 mm²</td></tr>
+<tr><td>IUG 3 — Iluminación exterior</td><td>Galería y tapia este (4 focos bidireccionales)</td><td class="n">10 A</td><td class="n">1,5 mm²</td></tr>
+<tr><td>TUG 1 — Tomas zona social</td><td>Living, Comedor, Cocina (tomas generales, no la heladera)</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUG 2 — Tomas zona privada</td><td>Hab. 1, Hab. 2, Hab. 3, Pasillo</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUG 3 — Tomas Baño/Antebaño/Lavadero</td><td>Baño (sin tomas), Antebaño, toma general del Lavadero (bajo diferencial reforzado)</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUE — Heladera</td><td>Cocina, toma dedicada (para no perderla si salta otro circuito)</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUE — Termotanque</td><td>Lavadero</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUE — Lavarropas</td><td>Lavadero</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUE — A/C Living-Comedor (6000 fg)</td><td>Living-Comedor</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUE — A/C Hab. 3 (3000 fg)</td><td>Habitación 3</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUE — A/C Hab. 2 (previsto, 3000 fg)</td><td>Habitación 2 — cableado y protección dejados listos, sin conectar equipo</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>TUE — Tomas exteriores</td><td>Galería (asador y mesa), IP44</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
+</table>
+<div class="warn"><b>Bomba elevadora — circuito condicional.</b> Si en obra la presión de la calle no alcanza y hace falta la cisterna + bomba (ver Instalación sanitaria · Tanque de agua), sumar un circuito TUE dedicado más — no está en la tabla porque todavía no está confirmado que haga falta.</div>
+
+<h3>Iluminación por ambiente</h3>
+<p>Iluminación con <b>spots LED empotrados en el cielorraso</b> de Durlock. Criterios:</p>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li><b>Lámpara reemplazable</b> (tipo GU10 / dicroica LED), no de chip fijo: si se quema, se cambia solo la lamparita, no todo el artefacto.</li>
+<li>Spots que <b>puedan tocar la aislación del techo</b> ("IC rated") o que lleven un collar aislante alrededor, para que cada punto no sea un lugar por donde se escapa el calor o el frío.</li>
+<li><b>Separación:</b> 1,20–1,50 m entre spots y 0,60–0,80 m desde las paredes, con el cielorraso a 2,60 m.</li>
+</ul>
+<table>
+<tr><th>Ambiente</th><th style="text-align:right">Superficie</th><th style="text-align:right">Puntos</th><th>Distribución</th><th>Observaciones</th></tr>
+<tr><td>Comedor</td><td class="n">10,50 m²</td><td class="n">1</td><td>Colgante centrado sobre la mesa</td><td>Con dimmer</td></tr>
+<tr><td>Medio (Comedor ↔ Living)</td><td class="n">—</td><td class="n">1</td><td>Centrada, entre la mesa y el sillón</td><td>Ilumina el paso a la Cocina y al pasillo</td></tr>
+<tr><td>Living</td><td class="n">16,45 m²</td><td class="n">1</td><td>Centrada sobre la mesa ratona</td><td>Tres luces en total para todo el Living-Comedor</td></tr>
+<tr><td>Cocina</td><td class="n">6,00 m²</td><td class="n">1 + 4</td><td>Luz central + 4 spots sobre la mesada en L</td><td>+ tira LED bajo alacena, solo en la pared oeste (la sur no lleva alacena), cortada sobre el anafe; IP44 por vapor/grasa. Spots a ~0,50 m de la pared, delante de la cabeza para no hacer sombra sobre la mesada. El anafe no lleva punto propio — lo cubre la luz incorporada de la campana</td></tr>
+<tr><td>Habitación 1 (visitas)</td><td class="n">6,00 m²</td><td class="n">2</td><td>Línea central</td><td>Llave simple, sin dimmer</td></tr>
+<tr><td>Habitación 2 (secundaria)</td><td class="n">10,50 m²</td><td class="n">1</td><td>Central, corrida hacia el norte (fuera del ropero)</td><td>Ropero contra la pared del pasillo (sur) come ~0,60 m</td></tr>
+<tr><td>Habitación 3 (principal)</td><td class="n">12,25 m²</td><td class="n">1</td><td>Central, corrida hacia el norte (fuera del ropero)</td><td>Mismo criterio que Hab. 2</td></tr>
+<tr><td>Baño</td><td class="n">4,20 m²</td><td class="n">3</td><td>Zona inodoro/bidet + zona ducha + sobre el espejo del lavamanos pequeño</td><td>IP44 en general, IP65 la de la ducha (va directo arriba)</td></tr>
+<tr><td>Antebaño</td><td class="n">3,50 m²</td><td class="n">2</td><td>Central + junto al espejo/vanitory</td><td>La del espejo, adelantada — no exacto sobre la cabeza</td></tr>
+<tr><td>Lavadero</td><td class="n">5,00 m²</td><td class="n">2</td><td>Línea central</td><td>IP44 por vapor; priorizar extracción de aire sobre sumar más luz</td></tr>
+<tr><td>Pasillo</td><td class="n">7,60 m²</td><td class="n">3</td><td>2 en el pasillo ancho (tramo largo, ~2,50 m entre sí) + 1 en el pasillo chico (recodo)</td><td>Candidato a sensor de movimiento en vez de llave, por ser ambiente de paso</td></tr>
+<tr><td>Galería</td><td class="n">62,50 m²</td><td class="n">—</td><td>Franja de artefactos cerca de la casa + faroles de pared/colgados de la estructura del techo en el resto</td><td>Sin cielorraso: todo de superficie, atornillado a la estructura del techo de la galería (no a la chapa). IP44 en todos por ser semicubierto. Punto propio de mayor potencia sobre el asador</td></tr>
+<tr><td>Tapia este</td><td class="n">—</td><td class="n">4</td><td>Focos bidireccionales repartidos a lo largo de la tapia</td><td>IP65, por fuera. Se prenden desde la puerta norte del Living (llave doble con la luz del Living) y, opcional, desde la galería en combinación. Circuito IUG 3</td></tr>
+</table>
+<p style="font-size:12.5px;color:#8a877e">Cantidades y distribución de anteproyecto. El Garage ya tiene su instalación eléctrica propia y no figura acá.</p>
+
+<h3>Tomacorrientes por ambiente</h3>
+<table>
+<tr><th>Ambiente</th><th style="text-align:right">Tomas</th><th>Criterio</th></tr>
+<tr><td>Living</td><td class="n">4</td><td>TV/equipo de audio, zona de sillones (2), una de reserva</td></tr>
+<tr><td>Comedor</td><td class="n">2</td><td>Aparador y una general</td></tr>
+<tr><td>Cocina</td><td class="n">5 + 1 dedicada</td><td>4-5 sobre la mesada (electrodomésticos, IP44 cerca de la bacha) + 1 dedicada para la heladera</td></tr>
+<tr><td>Habitación 1</td><td class="n">2</td><td>Ambos lados del arrimo de cama previsible</td></tr>
+<tr><td>Habitación 2</td><td class="n">3</td><td>Veladores (2) + escritorio/TV</td></tr>
+<tr><td>Habitación 3</td><td class="n">4</td><td>Veladores (2) + TV + escritorio</td></tr>
+<tr><td>Baño</td><td class="n">1</td><td>IP44, junto a la puerta — lejos de la ducha y del bidet. El vanitory con toma para secador sigue en el Antebaño</td></tr>
+<tr><td>Antebaño</td><td class="n">1</td><td>Junto al espejo/vanitory (secador de pelo), IP44</td></tr>
+<tr><td>Lavadero</td><td class="n">1 general + 2 dedicadas</td><td>1 general (plancha, etc.) + lavarropas + termotanque (ya contadas como TUE)</td></tr>
+<tr><td>Pasillo</td><td class="n">1</td><td>Uso ocasional (aspiradora)</td></tr>
+<tr><td>Galería</td><td class="n">3</td><td>IP44 — zona asador (heladerita, parrilla eléctrica opcional) y zona mesa</td></tr>
+</table>
+<p style="font-size:12.5px;color:#8a877e">Cantidades y circuitos de anteproyecto (el Garage tiene su instalación propia y no figura). La demanda total (para dimensionar el interruptor general y confirmar la categoría de suministro con la distribuidora), los recorridos de cañería/cable y la sección final de cada tramo quedan a cargo del electricista matriculado — acá se define qué necesita cada ambiente, no el tendido.</p>
+
+
+</div>
+<div class="pager"><a href="instructivo-obra-gruesa.html">← Obra gruesa</a><a href="instructivo.html">Índice del instructivo</a><a href="instructivo-aire.html">Aire acondicionado →</a></div>
+<div class="foot">
+Plano de anteproyecto elaborado a partir del diseño en planilla, verificado a escala 1 celda = 0,50 m.
+No constituye documentación de obra: faltan plano de instalación sanitaria y eléctrica, planilla de carpintería,
+cortes, vistas y cálculo estructural, que deben ser elaborados y firmados por un profesional matriculado.
+</div>
+</div>
+<a href="#" class="totop" aria-label="Volver arriba">↑</a>
+<script>
+document.getElementById('btnImprimir').addEventListener('click', function () { window.print(); });
+(function buildTOC() {
+  var sheet = document.querySelector('.wrap .sheet');
+  var hs = sheet.querySelectorAll('h3');
+  if (hs.length < 3) return;
+  var nav = document.createElement('nav');
+  nav.className = 'toc';
+  var items = '', sec = 0;
+  hs.forEach(function (h) {
+    sec++;
+    var label = h.textContent.replace(/\s+/g, ' ').trim();
+    if (!h.id) h.id = 'sec-' + sec;
+    items += '<li class="sec"><a href="#' + h.id + '">' + label + '</a></li>';
+  });
+  nav.innerHTML = '<b>En esta página</b><ul>' + items + '</ul>';
+  sheet.parentNode.insertBefore(nav, sheet);
+})();
+</script>
+</body></html>

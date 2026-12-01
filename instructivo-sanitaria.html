@@ -1,0 +1,173 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Instalación sanitaria — agua y desagües — Instructivo — vivienda</title><style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;margin:0;padding:26px}
+.wrap{max-width:1080px;margin:0 auto}
+.nav{font-size:13px;margin-bottom:14px}
+.nav a{color:#6a6a63;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.nav .here{color:#23231f;font-weight:600}
+h1{font-size:21px;font-weight:600;margin:0 0 2px}
+.sub{color:#6a6a63;font-size:13px;margin-bottom:18px}
+h2{font-size:16px;font-weight:700;margin:32px 0 8px;border-top:2px solid #e6e3da;padding-top:16px;scroll-margin-top:12px}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:6px}
+h3{font-size:13.5px;font-weight:700;margin:18px 0 4px;color:#3a3a36;scroll-margin-top:12px}
+h4{font-size:12.5px;font-weight:700;margin:12px 0 3px;color:#55534c;scroll-margin-top:12px}
+.capnote{color:#6a6a63;font-size:12.5px;margin:2px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+th,td{border:1px solid #e3e0d7;padding:6px 9px;text-align:left}
+th{background:#f4f2ec;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{background:#f8f6f0;font-weight:700}
+.warn{background:#fff8e9;border-left:3px solid #d8a93c;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.warn b{color:#8a6410}
+.ok{background:#eef7ec;border-left:3px solid #6f9a51;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.ok b{color:#4e7638}
+.porque{margin:6px 0 15px;font-size:12px;color:#6a6a63;line-height:1.62;border-left:2px solid #e6e3da;padding:3px 0 3px 12px}
+.porque b{color:#55534c;font-weight:600}
+.lead{background:#f8f6f0;border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin-top:12px}
+.lead ul{margin:6px 0 0;padding-left:20px}.lead li{margin:3px 0;font-size:13px}
+.foot{font-size:11.5px;color:#6a6a63;margin-top:22px;line-height:1.6;border-top:1px solid #e6e3da;padding-top:12px}
+.foot a{color:#8a877e}
+.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+p{font-size:13px;line-height:1.65}
+.tablewrap{overflow-x:auto}
+.sheet{overflow-x:auto}
+.totop{position:fixed;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:#2e2e2b;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.82;z-index:9}
+.totop:hover{opacity:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:#6a6a63}
+.toolbar button{padding:6px 12px;border:1px solid #d8d5cb;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#55534c;font-family:inherit}
+.toolbar button:hover{background:#f4f2ec}
+.toc{border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin:0 0 18px;font-size:13px;background:#faf9f5}
+.toc b{display:block;margin-bottom:6px;color:#3a3a36}
+.toc ul{margin:0;padding:0;list-style:none}
+.toc li{margin:2px 0}
+.toc .cap{margin-top:7px;font-weight:600}
+.toc .cap:first-child{margin-top:0}
+.toc .sec{font-size:12px;padding-left:16px}
+.toc a{color:#6a6a63;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media print{.nav,.totop,.toolbar,.toc{display:none!important}body{background:#fff;padding:12px}.sheet{box-shadow:none;overflow:visible}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.chap a{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05);text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
+.chap a:hover{box-shadow:0 3px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
+.chap h3{margin:0 0 4px;font-size:14.5px;font-weight:600;color:#23231f;border:0;padding:0}
+.chap p{margin:0;font-size:12.5px;color:#6a6a63;line-height:1.5}
+.chap .who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:#5f5e5a;background:#ece9df;border-radius:10px;padding:1px 8px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 0;font-size:13px}
+.pager a{color:#23231f;text-decoration:none;font-weight:600;border:1px solid #dedbd1;border-radius:8px;padding:8px 14px;background:#fff}
+.pager a:hover{background:#f4f2ec}
+@media print{.pager{display:none!important}}
+</style></head><body><div class="wrap">
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a class="here" href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<div class="crumb"><a href="instructivo.html">Instructivo</a> › Instalación sanitaria — agua y desagües</div>
+<h1>Instalación sanitaria — agua y desagües</h1>
+<div class="sub">Tanque, agua fría y caliente, artefactos, cámara séptica y pileta. · Capítulo 5 de 9 · Para: plomero</div>
+
+<div class="toolbar">
+  <button type="button" id="btnImprimir">Imprimir / Guardar PDF</button>
+</div>
+
+<div class="sheet">
+<p class="capnote">Hay agua de red; no hay cloaca (va a la cámara séptica que ya existe). El gas es un capítulo aparte. <b>Para pasarle al plomero:</b> la <a href="plomeria.html">hoja del plomero</a> junta todo lo de este capítulo y lo de cada ficha, boca por boca, con alturas y orden de trabajo.</p>
+
+<h3>Tanque de agua</h3>
+<div class="ok"><b>Sobre el Lavadero, esquina noroeste del sector de servicios.</b> El caño de agua entra desde la calle por el lateral oeste (retiro de 1,50 m, contra la tapia) y llega primero al Lavadero, que es además donde hay muro de ladrillo común preparado para cañerías. Poner el tanque ahí minimiza tanto el tramo de caño desde la vereda como la bajada hacia Baño y Cocina.
+<br><br><b>Ojo con el techo de chapa:</b> un tanque lleno pesa mucho (uno de 500–1000 L son 500–1000 kg más el peso propio) y la chapa y las correas del techo no están pensadas para soportar ese peso puntual — no apoyarlo directamente sobre la cubierta.
+<ul style="margin:8px 0 0;padding-left:20px">
+<li>Se necesita una estructura propia (bastidor de perfiles metálicos o pedestal de mampostería/hormigón) que baje la carga a un muro portante o columna — no a la chapa ni a las correas.</li>
+<li>Lo más directo: apoyar esa estructura sobre el muro del Lavadero (ya es portante y de ladrillo común), o agregar una columna si hace falta.</li>
+<li>Conviene que el bastidor quede <b>por fuera</b> del faldón de chapa (una torre que sobresale al lado, no que atraviesa el techo) para no tener que perforarlo. Si de todas formas hay que atravesarlo, cada pata necesita su babeta de zinguería para que no filtre.</li>
+<li>Dejar previsto el acceso para mantenimiento (escalera tipo marinero) y, si la presión de la calle no alcanza, sumar cisterna a nivel de piso junto al ingreso del caño (misma esquina noroeste) + bomba elevadora hacia el tanque (esa bomba lleva su propio circuito eléctrico — ver Instalación eléctrica · Circuitos).</li>
+</ul>
+</div>
+
+<h3>Agua fría y caliente</h3>
+<table>
+<tr><th>Fuente</th><th>Alimenta</th></tr>
+<tr><td>Tanque elevado (sobre Lavadero, agua fría)</td><td>Todos los artefactos de agua fría de la casa, por gravedad</td></tr>
+<tr><td>Termotanque eléctrico (Lavadero)</td><td>Agua caliente a Lavadero, Antebaño, Baño y Cocina</td></tr>
+</table>
+<p><b>Recorrido de las bajadas de agua:</b></p>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li><b>Lavadero, Antebaño y Baño:</b> ramal corto — los tres están contra el mismo muro de ladrillo común, al lado del tanque.</li>
+<li><b>Cocina:</b> ramal largo — sale del Lavadero, cruza por el entretecho de la Galería y baja por la pared sur de la Cocina, justo arriba de la bacha. No comparte recorrido con el gas (el gas cruza el otro muro, el que da a Hab. 1).</li>
+<li><b>Galería (mesada del asador):</b> sale también del Lavadero, que es el que tiene la puerta más cerca de la galería.</li>
+</ul>
+<p><b>Llaves de paso:</b> una <b>general</b> donde entra el agua de red (retiro oeste, a la vista), el <b>colector del tanque</b> con una llave por bajada, y un <b>par de llaves (fría y caliente) por ambiente</b>: termotanque (entrada y salida), Antebaño, Baño y Cocina (bajo la mesada). Así se corta un ambiente sin dejar sin agua al resto.</p>
+
+<h3>Artefactos — agua y desagüe</h3>
+<table>
+<tr><th>Ambiente</th><th>Artefacto</th><th style="text-align:right">Agua fría</th><th style="text-align:right">Agua caliente</th><th style="text-align:right">Desagüe</th></tr>
+<tr><td>Baño</td><td>Lavamanos pequeño</td><td class="n">Sí</td><td class="n">Sí</td><td class="n">Sí</td></tr>
+<tr><td>Baño</td><td>Inodoro</td><td class="n">Sí</td><td class="n">—</td><td class="n">Sí</td></tr>
+<tr><td>Baño</td><td>Bidet</td><td class="n">Sí</td><td class="n">Sí</td><td class="n">Sí</td></tr>
+<tr><td>Baño</td><td>Ducha</td><td class="n">Sí</td><td class="n">Sí</td><td class="n">Sí</td></tr>
+<tr><td>Baño</td><td>Rejilla de piso (general, fuera de la ducha)</td><td class="n">—</td><td class="n">—</td><td class="n">Sí</td></tr>
+<tr><td>Antebaño</td><td>Lavamanos</td><td class="n">Sí</td><td class="n">Sí</td><td class="n">Sí</td></tr>
+<tr><td>Lavadero</td><td>Pileta de lavado</td><td class="n">Sí</td><td class="n">Sí</td><td class="n">Sí</td></tr>
+<tr><td>Lavadero</td><td>Lavarropas — canilla propia + desagüe vertical con sifón</td><td class="n">Sí</td><td class="n">—</td><td class="n">Sí</td></tr>
+<tr><td>Lavadero</td><td>Rejilla de piso (pileta de patio) — recibe pileta, lavarropas y válvula del termotanque</td><td class="n">—</td><td class="n">—</td><td class="n">Sí</td></tr>
+<tr><td>Lavadero</td><td>Termotanque eléctrico</td><td class="n">Sí (entrada)</td><td class="n">Sí (salida)</td><td class="n">Válvula de seguridad — descarga a la rejilla del Lavadero</td></tr>
+<tr><td>Cocina</td><td>Bacha — desagüe al sur, por la galería, con interceptor de grasa</td><td class="n">Sí</td><td class="n">Sí</td><td class="n">Sí</td></tr>
+<tr><td>Galería</td><td>Mesada con bacha (asador)</td><td class="n">Sí</td><td class="n">—</td><td class="n">Sí</td></tr>
+</table>
+<p style="font-size:12.5px;color:#8a877e">La bacha del asador se resuelve solo con agua fría — alcanza para enjuagar platos/vasos en el uso exterior, sin necesidad de bajar agua caliente hasta la galería.</p>
+
+<h3>Cámara séptica y pozo absorbente</h3>
+<div class="ok"><b>Ya existen — esquina suroeste del lote.</b> El sistema completo (cámara séptica + pozo absorbente) ya está construido, en el extremo sur del lote (el más alejado de la calle) contra el límite oeste, cerca de la Pileta. La instalación nueva de la casa solo necesita empalmar su cañería cloacal hasta ahí — no hay que dimensionar ni construir un sistema nuevo.</div>
+<table>
+<tr><th>Dato</th><th>Valor</th></tr>
+<tr><td>Bocas con desagüe cloacal</td><td>11 (las de la tabla de arriba, sin contar el termotanque)</td></tr>
+<tr><td>Ubicación</td><td>Esquina suroeste del lote, existente</td></tr>
+</table>
+<div class="warn"><b>Dos cosas para verificar en el pozo existente antes de empalmar:</b>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li><b>Capacidad.</b> Que el sistema ya construido alcance para las 11 bocas con desagüe cloacal de esta casa. Si el pozo se hizo para una construcción anterior o más chica, puede haber que ampliarlo.</li>
+<li><b>Recorrido.</b> La cañería nueva es larga: sale del sector de servicios (Lavadero, contra el retiro oeste), cruza toda la Galería y el patio hasta el fondo del lote. En todo ese tramo hay que mantener pendiente (mínimo 1–2%) y poner cámaras de inspección cada ~15 m o en cada cambio de dirección.</li>
+</ul>
+Las 11 bocas son las de la tabla de arriba (artefactos + rejillas de piso). El termotanque no suma: su válvula de seguridad descarga a la rejilla del Lavadero.</div>
+<div class="warn"><b>Interceptor de grasa para la Cocina.</b> Con cámara séptica, la grasa de la bacha es lo que más rápido tapa el pozo. El desagüe de la Cocina sale al sur, a la galería, a un interceptor de grasa contra el muro de la Cocina, con tapa a la vista para limpiarlo, y sigue bajo el piso de la galería hasta la cañería principal. No cruza la casa.</div>
+
+<h3>Pileta</h3>
+<div class="warn"><b>El desagüe de la Pileta (rebase/backwash del filtro) no va al pozo absorbente.</b> El agua clorada mata la digestión biológica de la cámara séptica — tiene que ir a un desagüe pluvial o directamente a un sector de terreno absorbente alejado, nunca al sistema cloacal.</div>
+
+
+</div>
+<div class="pager"><a href="instructivo-aire.html">← Aire acondicionado</a><a href="instructivo.html">Índice del instructivo</a><a href="instructivo-gas.html">Instalación de gas →</a></div>
+<div class="foot">
+Plano de anteproyecto elaborado a partir del diseño en planilla, verificado a escala 1 celda = 0,50 m.
+No constituye documentación de obra: faltan plano de instalación sanitaria y eléctrica, planilla de carpintería,
+cortes, vistas y cálculo estructural, que deben ser elaborados y firmados por un profesional matriculado.
+</div>
+</div>
+<a href="#" class="totop" aria-label="Volver arriba">↑</a>
+<script>
+document.getElementById('btnImprimir').addEventListener('click', function () { window.print(); });
+(function buildTOC() {
+  var sheet = document.querySelector('.wrap .sheet');
+  var hs = sheet.querySelectorAll('h3');
+  if (hs.length < 3) return;
+  var nav = document.createElement('nav');
+  nav.className = 'toc';
+  var items = '', sec = 0;
+  hs.forEach(function (h) {
+    sec++;
+    var label = h.textContent.replace(/\s+/g, ' ').trim();
+    if (!h.id) h.id = 'sec-' + sec;
+    items += '<li class="sec"><a href="#' + h.id + '">' + label + '</a></li>';
+  });
+  nav.innerHTML = '<b>En esta página</b><ul>' + items + '</ul>';
+  sheet.parentNode.insertBefore(nav, sheet);
+})();
+</script>
+</body></html>

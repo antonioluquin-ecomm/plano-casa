@@ -1,0 +1,144 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aire acondicionado — Instructivo — vivienda</title><style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;margin:0;padding:26px}
+.wrap{max-width:1080px;margin:0 auto}
+.nav{font-size:13px;margin-bottom:14px}
+.nav a{color:#6a6a63;text-decoration:none}
+.nav a:hover{text-decoration:underline}
+.nav .here{color:#23231f;font-weight:600}
+h1{font-size:21px;font-weight:600;margin:0 0 2px}
+.sub{color:#6a6a63;font-size:13px;margin-bottom:18px}
+h2{font-size:16px;font-weight:700;margin:32px 0 8px;border-top:2px solid #e6e3da;padding-top:16px;scroll-margin-top:12px}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:6px}
+h3{font-size:13.5px;font-weight:700;margin:18px 0 4px;color:#3a3a36;scroll-margin-top:12px}
+h4{font-size:12.5px;font-weight:700;margin:12px 0 3px;color:#55534c;scroll-margin-top:12px}
+.capnote{color:#6a6a63;font-size:12.5px;margin:2px 0 12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+th,td{border:1px solid #e3e0d7;padding:6px 9px;text-align:left}
+th{background:#f4f2ec;font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.tot td{background:#f8f6f0;font-weight:700}
+.warn{background:#fff8e9;border-left:3px solid #d8a93c;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.warn b{color:#8a6410}
+.ok{background:#eef7ec;border-left:3px solid #6f9a51;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.ok b{color:#4e7638}
+.porque{margin:6px 0 15px;font-size:12px;color:#6a6a63;line-height:1.62;border-left:2px solid #e6e3da;padding:3px 0 3px 12px}
+.porque b{color:#55534c;font-weight:600}
+.lead{background:#f8f6f0;border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin-top:12px}
+.lead ul{margin:6px 0 0;padding-left:20px}.lead li{margin:3px 0;font-size:13px}
+.foot{font-size:11.5px;color:#6a6a63;margin-top:22px;line-height:1.6;border-top:1px solid #e6e3da;padding-top:12px}
+.foot a{color:#8a877e}
+.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+p{font-size:13px;line-height:1.65}
+.tablewrap{overflow-x:auto}
+.sheet{overflow-x:auto}
+.totop{position:fixed;right:14px;bottom:14px;width:38px;height:38px;border-radius:50%;background:#2e2e2b;color:#fff;display:flex;align-items:center;justify-content:center;text-decoration:none;font-size:17px;box-shadow:0 2px 8px rgba(0,0,0,.25);opacity:.82;z-index:9}
+.totop:hover{opacity:1}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:#6a6a63}
+.toolbar button{padding:6px 12px;border:1px solid #d8d5cb;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#55534c;font-family:inherit}
+.toolbar button:hover{background:#f4f2ec}
+.toc{border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin:0 0 18px;font-size:13px;background:#faf9f5}
+.toc b{display:block;margin-bottom:6px;color:#3a3a36}
+.toc ul{margin:0;padding:0;list-style:none}
+.toc li{margin:2px 0}
+.toc .cap{margin-top:7px;font-weight:600}
+.toc .cap:first-child{margin-top:0}
+.toc .sec{font-size:12px;padding-left:16px}
+.toc a{color:#6a6a63;text-decoration:none}
+.toc a:hover{text-decoration:underline}
+@media print{.nav,.totop,.toolbar,.toc{display:none!important}body{background:#fff;padding:12px}.sheet{box-shadow:none;overflow:visible}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
+.chap{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+.chap a{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.05);text-decoration:none;color:inherit;display:block;transition:box-shadow .15s,transform .15s}
+.chap a:hover{box-shadow:0 3px 10px rgba(0,0,0,.08);transform:translateY(-1px)}
+.chap h3{margin:0 0 4px;font-size:14.5px;font-weight:600;color:#23231f;border:0;padding:0}
+.chap p{margin:0;font-size:12.5px;color:#6a6a63;line-height:1.5}
+.chap .who{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:#5f5e5a;background:#ece9df;border-radius:10px;padding:1px 8px}
+.pager{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:18px 0 0;font-size:13px}
+.pager a{color:#23231f;text-decoration:none;font-weight:600;border:1px solid #dedbd1;border-radius:8px;padding:8px 14px;background:#fff}
+.pager a:hover{background:#f4f2ec}
+@media print{.pager{display:none!important}}
+</style></head><body><div class="wrap">
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a class="here" href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<div class="crumb"><a href="instructivo.html">Instructivo</a> › Aire acondicionado</div>
+<h1>Aire acondicionado</h1>
+<div class="sub">Equipos y cálculo, ubicación, unidad externa y desagote. · Capítulo 4 de 9 · Para: instalador de a/c</div>
+
+<div class="toolbar">
+  <button type="button" id="btnImprimir">Imprimir / Guardar PDF</button>
+</div>
+
+<div class="sheet">
+<p class="capnote">Para el instalador de A/C. El circuito eléctrico de cada split está en Instalación eléctrica · Circuitos.</p>
+
+<h3>Ambientes y cálculo</h3>
+<p>Climatización con <b>split frío/calor</b>: uno en el Living-Comedor y otro en la Habitación 3.</p>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li><b>Habitación 2 — prevista.</b> Se deja el espacio y el paso de caños, sin equipo por ahora.</li>
+<li><b>Habitación 1 — sin equipo.</b> Es la más chica y la de menos uso (visitas). Si más adelante hace falta, se le pone un split chico aparte — no hace falta dejar nada preparado.</li>
+</ul>
+<p><b>Cómo se calcula la capacidad:</b> unas <b>150 frigorías por hora y por m²</b> como base (techo de 2,60 m, exposición normal). Se suma 15–20% en ambientes con mucha ventana o bajo techo de chapa sin entrepiso —que es el caso de toda esta casa— y un poco más si la orientación recibe sol fuerte.</p>
+<table>
+<tr><th>Ambiente</th><th style="text-align:right">Superficie</th><th>Factores</th><th style="text-align:right">Cálculo</th><th style="text-align:right">Equipo sugerido</th></tr>
+<tr><td>Living-Comedor</td><td class="n">26,95 m²</td><td>Ambiente grande y abierto, mucho vidrio (3 ventanas de 1,50 m), bajo chapa</td><td class="n">≈ 4850 fg</td><td class="n">6000 frigorías</td></tr>
+<tr><td>Habitación 3 (principal)</td><td class="n">12,25 m²</td><td>Orientación norte, bajo chapa</td><td class="n">≈ 2100 fg</td><td class="n">3000 frigorías</td></tr>
+<tr><td>Habitación 2 (secundaria) — previsto</td><td class="n">10,50 m²</td><td>Orientación norte (sol directo buena parte del día), bajo chapa</td><td class="n">≈ 1810 fg</td><td class="n">3000 frigorías (a futuro)</td></tr>
+</table>
+<p style="font-size:12.5px;color:#8a877e">Guía de anteproyecto; la selección final del equipo (y el cálculo de carga térmica, si se quiere más precisión) queda a cargo del instalador.</p>
+
+<h3>Ubicación de los equipos</h3>
+<ul style="margin:8px 0 0;padding-left:20px">
+<li><b>Living-Comedor:</b> en el muro norte, centrado arriba de la ventana del Living (el dintel está a 2,10 m y el cielorraso a 2,60: entra un split de pared, confirmarlo con el instalador). Sopla a lo largo del ambiente, de norte a sur, hacia el Comedor. Si en el futuro se prefiere mejor distribución, la alternativa es dos equipos más chicos (uno por ambiente) en vez de uno solo de 6000 frigorías. <b>La condensadora no va en el frente:</b> se monta en el muro este, por fuera, cerca del rincón noreste (retiro de 4,50 m). Desde el pase de arriba de la ventana, la línea frigorífica va embutida en el muro hasta el rincón y sale por la pared este. Con una línea de menos de 5 m no hace falta cargar gas extra; que el instalador confirme el largo.</li>
+<li><b>Habitación 3:</b> unidad interior en el muro oeste (exterior, pared ciega), montada en alto — deja todo el muro del pasillo libre para el ropero de punta a punta. La cabecera de la cama también va contra el muro oeste, pero el equipo queda al costado (del lado sur, a ~1,10 m del muro del pasillo), no encima de quien duerme. La condensadora exterior va sujeta a ese mismo muro por afuera, dentro del retiro lateral oeste (1,50 m libres) — instalación y mantenimiento directos, sin cruzar a otro ambiente.</li>
+<li><b>Habitación 2 (previsto):</b> cuando se instale, la unidad va centrada en alto sobre la ventana del muro del fondo (único muro exterior del ambiente, mismo criterio que Hab. 3). El punto de cableado se deja marcado ahora en el muro del pasillo (recorrido más simple desde el tablero).</li>
+</ul>
+
+<h3>Unidad externa y desagote</h3>
+<p>Los splits necesitan dos cosas que no se resuelven solas con la ubicación del equipo interior: un lugar para la <b>unidad condensadora exterior</b> y una salida para el <b>agua de condensado</b> (desagote). Acá el criterio para cada equipo:</p>
+<table>
+<tr><th>Ambiente</th><th>Unidad externa</th><th>Desagote</th></tr>
+<tr><td>Living-Comedor</td><td>Muro este, por fuera, cerca del rincón noreste (retiro de 4,50 m), para que no quede en el frente. El equipo interior sigue arriba de la ventana del Living; la línea frigorífica va embutida hasta el rincón y sale por la pared este. Dejar ~30 cm libres a los lados y ~60 cm adelante.</td><td>Por goteo a nivel de piso, sobre el retiro este (grava o similar) — no hace falta conectarlo al desagüe pluvial ni cloacal.</td></tr>
+<tr><td>Habitación 3</td><td>El equipo interior va sobre el muro oeste de la habitación (exterior, pared ciega), que da al mismo retiro lateral de 1,50 m que usan Baño/Antebaño/Lavadero — no hace falta cañería larga por el entretecho, es un cruce corto directo por ese mismo muro. La unidad externa va ahí, en el retiro.</td><td>Por goteo a nivel de piso, en ese mismo retiro de 1,50 m.</td></tr>
+<tr><td>Habitación 2 (previsto)</td><td>Cuando se instale, el equipo interior va centrado arriba de la ventana del muro del fondo (único muro exterior propio de la habitación) — la unidad externa se monta ahí mismo, por afuera.</td><td>Por goteo a nivel de piso, junto a ese muro (a confirmar según cómo quede resuelto el entorno exterior de ese lado).</td></tr>
+</table>
+<div class="warn"><b>Previsión de Habitación 2: dejar un caño camisa embutido, no solo marcar el punto en el plano.</b> Para que "previsto" sirva de algo en obra, conviene embutir ahora un caño camisa (PVC, ∅ suficiente para línea frigorífica + desagote) desde el punto del equipo interior, por el entretecho, hasta el muro del fondo — así el día que se instale el split no hay que romper pared ni cielorraso.</div>
+
+
+</div>
+<div class="pager"><a href="instructivo-electrica.html">← Instalación eléctrica</a><a href="instructivo.html">Índice del instructivo</a><a href="instructivo-sanitaria.html">Instalación sanitaria — agua y desagües →</a></div>
+<div class="foot">
+Plano de anteproyecto elaborado a partir del diseño en planilla, verificado a escala 1 celda = 0,50 m.
+No constituye documentación de obra: faltan plano de instalación sanitaria y eléctrica, planilla de carpintería,
+cortes, vistas y cálculo estructural, que deben ser elaborados y firmados por un profesional matriculado.
+</div>
+</div>
+<a href="#" class="totop" aria-label="Volver arriba">↑</a>
+<script>
+document.getElementById('btnImprimir').addEventListener('click', function () { window.print(); });
+(function buildTOC() {
+  var sheet = document.querySelector('.wrap .sheet');
+  var hs = sheet.querySelectorAll('h3');
+  if (hs.length < 3) return;
+  var nav = document.createElement('nav');
+  nav.className = 'toc';
+  var items = '', sec = 0;
+  hs.forEach(function (h) {
+    sec++;
+    var label = h.textContent.replace(/\s+/g, ' ').trim();
+    if (!h.id) h.id = 'sec-' + sec;
+    items += '<li class="sec"><a href="#' + h.id + '">' + label + '</a></li>';
+  });
+  nav.innerHTML = '<b>En esta página</b><ul>' + items + '</ul>';
+  sheet.parentNode.insertBefore(nav, sheet);
+})();
+</script>
+</body></html>
