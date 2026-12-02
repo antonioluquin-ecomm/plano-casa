@@ -194,6 +194,15 @@ h2.acc .cnt{float:right;margin-right:6px}
 .secbody.abierta{display:block}
 body .sheet>.secbody:not(.abierta){display:none!important}
 @media print{h2.acc{border:0;background:none;padding:0}h2.acc:after{display:none}.secbody{display:block!important}}
+
+/* ---- estado "revisar" ---- */
+button.rev{display:block;margin:6px auto 0;width:28px;height:28px;padding:0;border:1px solid #d8d5cb;border-radius:50%;background:#fff;color:#a8a59a;font-size:15px;line-height:1;cursor:pointer}
+button.rev[aria-pressed=true]{background:#e8710a;border-color:#e8710a;color:#fff}
+table tr.revisar{background:#fff4e0}
+table tr.revisar td:not(.alt):not(.circ){background:transparent}
+table.cards tr.revisar{box-shadow:inset 0 0 0 2px #e8710a}
+#barraRev{color:#ffb866;font-weight:600;padding:16px 8px;cursor:pointer;display:none}
+@media print{button.rev,#barraRev{display:none!important}}
 </style></head><body><div class="wrap">
 <nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <a class="volver" href="index.html">← Volver al sitio</a>
@@ -783,6 +792,7 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
     cks.forEach(function (td) { var i = td.querySelector('input'); i.checked = false; td.parentNode.classList.remove('hecho'); });
     guardado = {};
     try { localStorage.removeItem('elec-marcas2'); } catch (e) {}
+    if (window.limpiarRev) window.limpiarRev();
     contar();
   });
   contar();
@@ -862,6 +872,16 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
       L.push((m[1] === m[2] ? '✅ ' : '⬜ ') + nom + ': ' + m[1] + '/' + m[2]);
     });
     L.splice(1, 0, 'Total: ' + hech + ' de ' + tot);
+    var rv = document.querySelectorAll('tr.revisar');
+    if (rv.length) {
+      L.push('', '*A revisar en obra (' + rv.length + '):*');
+      rv.forEach(function (r) {
+        var t = r.querySelector('td.ttl') || r.children[1]; var c = t.cloneNode(true);
+        c.querySelectorAll('.pin,.sym').forEach(function (x) { x.remove(); });
+        var sb = r.closest('.secbody'); var h = sb && sb.previousElementSibling; var nom = h ? h.textContent.replace(/\s*\d+\/\d+\s*$/, '').replace(/^\d+\.\s*/, '').replace(/\s*\(.*$/, '').trim() : '';
+        L.push('• ' + (nom ? nom + ': ' : '') + c.textContent.trim());
+      });
+    }
     var p = document.querySelectorAll('#pendientes li');
     L.push('', '*Pendientes por definir (' + p.length + '):*');
     p.forEach(function (li) { var t = li.querySelector('b'); L.push('• ' + (t ? t.textContent.replace(/:$/, '') : li.textContent.slice(0, 40))); });
@@ -980,6 +1000,48 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
   window.addEventListener('beforeprint', function () { prev = secs.map(function (x) { return x.c.classList.contains('abierta'); }); secs.forEach(function (x) { x.c.classList.add('abierta'); }); });
   window.addEventListener('afterprint', function () { secs.forEach(function (x, i) { x.c.classList.toggle('abierta', prev[i]); }); });
 })();
+
+(function () {
+  var cks = Array.prototype.slice.call(document.querySelectorAll('td.ck'));
+  var rev = {};
+  try { rev = JSON.parse(localStorage.getItem('elec-rev') || '{}') || {}; } catch (e) {}
+  var bar = document.getElementById('barra'), chip = document.createElement('a');
+  chip.id = 'barraRev'; chip.href = '#'; if (bar) bar.insertBefore(chip, document.getElementById('barraTop'));
+  function guardar() { try { localStorage.setItem('elec-rev', JSON.stringify(rev)); } catch (e) {} }
+  function pintar() {
+    var n = document.querySelectorAll('tr.revisar').length;
+    chip.style.display = n ? 'block' : 'none'; chip.textContent = '⚑ ' + n + ' a revisar';
+  }
+  cks.forEach(function (td) {
+    var id = td.getAttribute('data-id'); if (!id) return;
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'rev'; b.textContent = '⚑';
+    b.setAttribute('aria-label', 'Marcar para revisar'); b.title = 'Marcar para revisar';
+    function estado(on) { b.setAttribute('aria-pressed', on ? 'true' : 'false'); td.parentNode.classList.toggle('revisar', !!on); }
+    estado(!!rev[id]);
+    b.addEventListener('click', function () { var on = b.getAttribute('aria-pressed') !== 'true'; estado(on); if (on) rev[id] = 1; else delete rev[id]; guardar(); pintar(); });
+    td.appendChild(b);
+  });
+  window.limpiarRev = function () {
+    rev = {}; try { localStorage.removeItem('elec-rev'); } catch (e) {}
+    document.querySelectorAll('tr.revisar').forEach(function (r) { r.classList.remove('revisar'); });
+    document.querySelectorAll('button.rev').forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+    pintar();
+  };
+  var ult = -1;
+  chip.addEventListener('click', function (e) {
+    e.preventDefault();
+    var l = document.querySelectorAll('tr.revisar'); if (!l.length) return;
+    ult = (ult + 1) % l.length; var r = l[ult];
+    var sb = r.closest('.secbody');
+    if (sb && !sb.classList.contains('abierta') && sb.previousElementSibling) sb.previousElementSibling.click();
+    setTimeout(function () { r.scrollIntoView({ block: 'center' }); }, 0);
+  });
+  pintar();
+})();
+
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+  navigator.serviceWorker.register('sw.js').catch(function () {});
+}
 function todos(abrir) { document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d) { d.open = abrir; }); }
 document.getElementById('btnAbrir').addEventListener('click', function () { todos(true); });
 document.getElementById('btnCerrar').addEventListener('click', function () { todos(false); });
