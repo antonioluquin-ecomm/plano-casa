@@ -81,8 +81,22 @@ function dibujar(it) {
   if (it.t === 'aire') return `<rect class="elec-ext" x="${f1(x - 4.5)}" y="${f1(y - 3)}" width="9" height="6" rx="1" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</rect><text class="elec-sw-t" x="${x}" y="${f1(y + 1.5)}" style="font-size:4px">A/C</text>`;
   return `<circle class="elec-sw" cx="${x}" cy="${y}" r="3.4"${dash}>${tip}</circle><text class="elec-sw-t" x="${x}" y="${f1(y + 1.8)}">${it.n}</text>`;
 }
-function capa(a) {
-  return '<g class="layer" data-layer="electricidad">\n' + a.items.map(dibujar).join('\n') + '\n</g>';
+// Número de fila de la tabla de electricidad.html (sin contar encabezados ni subtítulos de grupo) para cada punto, en el orden de items.
+const FILAS = {
+  'habitacion-1': [1, 1, 2, 4, 3],
+  'habitacion-2': [1, 2, 3, 3, 4, 5],
+  'habitacion-3': [1, 2, 3, 3, 4, 5, 6],
+  'living-comedor': [1, 4, 5, 2, 3, 7, 8, 8, 9, 6, 10, 11],
+  'galeria': [2, 3, 5, 5, 6, 7],
+};
+function pin(it, r) {
+  if (!r) return '';
+  const [x, y] = (it.px || [14 + 50 * it.xe, 14 + 50 * it.ys]).map(f1);
+  return `<text class="elec-pin" data-r="${r}" x="${f1(x + 4.8)}" y="${f1(y - 3.6)}" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">${r}</text>`;
+}
+function capa(a, nombre) {
+  const filas = FILAS[nombre] || [];
+  return '<g class="layer" data-layer="electricidad">\n' + a.items.map(dibujar).join('\n') + '\n' + a.items.map((it, i) => pin(it, filas[i])).join('') + '\n</g>';
 }
 function leyenda(a) {
   const chips = [];
@@ -103,11 +117,13 @@ function construir(nombre, html) {
   let out = html;
   const re = /<g class="layer" data-layer="electricidad">[\s\S]*?<\/g>/;
   if (!re.test(out)) throw new Error('sin capa de electricidad: ' + nombre);
-  out = out.replace(re, () => capa(a));
+  out = out.replace(re, () => capa(a, nombre));
   const rl = /<div class="room-leg" data-layer="electricidad"[^>]*>[\s\S]*?<\/div>/;
   if (!rl.test(out)) throw new Error('sin leyenda de electricidad: ' + nombre);
   out = out.replace(rl, () => leyenda(a));
   if (!out.includes('.elec-sw{')) out = out.replace('.room-leg{', () => CSS + '.room-leg{');
+  // los números de fila solo tienen sentido en electricidad.html, donde está la lista
+  if (!out.includes('.elec-pin{')) out = out.replace('.room-leg{', () => '.elec-pin{display:none}\n.room-leg{');
   return out;
 }
 module.exports = { AMBIENTES, construir };
