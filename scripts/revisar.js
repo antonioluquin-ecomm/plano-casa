@@ -80,6 +80,12 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   const { construir } = require('./planos-electricidad');
   const actual = read('electricidad.html');
   if (construir(actual) !== actual) fail('electricidad.html', 'los planos quedaron desactualizados: correr node scripts/planos-electricidad.js');
+  // cada casilla de marcar lleva un identificador fijo y único (las marcas guardadas dependen de eso)
+  const celdas = actual.match(/<td class="ck"[^>]*>/g) || [];
+  const ids = celdas.map((c) => (c.match(/data-id="([^"]+)"/) || [])[1]);
+  if (ids.some((i) => !i)) fail('electricidad.html', 'hay casillas sin data-id: cada <td class="ck"> necesita un identificador fijo');
+  const rep = ids.filter((i, k) => i && ids.indexOf(i) !== k);
+  if (rep.length) fail('electricidad.html', 'identificadores de casilla repetidos: ' + [...new Set(rep)].join(', '));
 }
 
 // ---------- resultado ----------
