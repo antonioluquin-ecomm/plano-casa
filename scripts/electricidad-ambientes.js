@@ -86,6 +86,7 @@ const AMBIENTES = {
     { t: 'luz', px: [76.5, 149], c: 'IUG2', tip: 'Antebaño: luz central — IUG 2' },
     { t: 'luz', px: [125, 150], c: 'IUG2', tip: 'Antebaño: luz junto al espejo, adelantada — IUG 2' },
     { t: 'llave', px: [18, 180], n: 1, tip: 'Llave A (1,10 m), junto al paso al pasillo — IUG 2' },
+    { t: 'llave', px: [84, 119], n: 1, q: true, tip: 'Llave de combinación (1,10 m), pared sur frente a la puerta del Baño: luz del pasillo, desde el otro extremo del recodo — IUG 1' },
     { t: 'toma', px: [131, 163], c: 'TUG3', tip: 'Toma del secador (IP44, ~1,10 m), junto al espejo — TUG 3' },
     { t: 'luz', px: [101.5, 250], c: 'IUG2', tip: 'Baño: luz zona inodoro/bidet (IP44) — IUG 2' },
     { t: 'luz', px: [101.5, 304], c: 'IUG2', tip: 'Baño: luz arriba de la ducha (IP65) — IUG 2' },
@@ -98,9 +99,9 @@ const AMBIENTES = {
     { t: 'luz', xe: 1.25, ys: 2.2, c: 'IUG1', tip: 'Luz del pasillo ancho — IUG 1' },
     { t: 'luz', xe: 3.75, ys: 2.2, c: 'IUG1', tip: 'Luz del pasillo ancho — IUG 1' },
     { t: 'luz', xe: 4.5, ys: 0.8, c: 'IUG1', tip: 'Luz del recodo, centrada — IUG 1' },
-    { t: 'llave', xe: 0.3, ys: 2.8 - D, n: 2, q: true, tip: 'Llave doble (1,10 m), al entrar desde la zona social: 1 luz del pasillo · 2 luz del medio del Living (combinación) — IUG 1' },
-    { t: 'llave', xe: 5 - D, ys: 1.2, n: 1, q: true, tip: 'Llave simple (1,10 m) en el recodo: luz del pasillo (combinación) — IUG 1' },
-    { t: 'toma', xe: 3.3, ys: 1.6 + D, c: 'TUG2', q: true, tip: 'Toma a mitad del tramo largo, para la aspiradora (0,30 m) — TUG 2' },
+    { t: 'llave', xe: 0.3, ys: 1.6 + D, n: 2, q: true, tip: 'Llave doble (1,10 m), pared sur, al entrar desde la zona social: 1 luz del pasillo (combinación) · 2 luz del medio del Living — IUG 1' },
+    { t: 'toma', xe: 3.5, ys: 1.6 + D, c: 'TUG2', q: true, tip: 'Toma a mitad del tramo largo, para la aspiradora (0,30 m) — TUG 2' },
+    { t: 'llave', xe: 3.1, ys: 1.6 + D, n: 1, q: true, tip: 'Llave intermedia (1,10 m), en la misma caja que la toma: luz del pasillo, para prenderla al salir de una habitación — IUG 1' },
   ] },
   'galeria': { items: [
     { t: 'luz', px: [164, 108], c: 'IUG3', tip: 'Luz sobre la mesa — IUG 3' },
@@ -136,9 +137,9 @@ const FILAS = {
   'habitacion-3': [1, 2, 3, 3, 4, 5, 6],
   'living-comedor': [1, 4, 5, 2, 3, 7, 8, 8, 9, 6, 10, 11],
   'galeria': [2, 3, 5, 5, 6, 7],
-  'pasillo': [1, 1, 2, 3, 3, 4],
+  'pasillo': [1, 1, 2, 3, 4, 4],
   'cocina': [1, 2, 2, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8],
-  'bano-lavadero': [1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 9, 9, 10, 11, 12],
+  'bano-lavadero': [1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 10, 10, 11, 12, 13],
 };
 function pin(it, r) {
   if (!r) return '';
