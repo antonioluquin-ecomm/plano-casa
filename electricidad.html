@@ -172,9 +172,12 @@ tr.hecho td:nth-child(2){text-decoration:line-through}
   .tabs button:last-child{border-right:0}
   .tabs button[aria-selected=true]{background:#23231f;color:#fff}
   .sheet>[data-tab]{display:none}
-  body.t-marcar .sheet>[data-tab=marcar],body.t-comprar .sheet>[data-tab=comprar],body.t-pend .sheet>[data-tab=pend]{display:block}
+  body.t-marcar .sheet>[data-tab=marcar],body.t-comprar .sheet>[data-tab=comprar],body.t-pend .sheet>[data-tab=pend],body.t-guia .sheet>[data-tab=guia]{display:block}
   body.t-marcar .sheet>.toc{display:block}
-  body.t-comprar .sheet>.toc,body.t-pend .sheet>.toc{display:none}
+  body.t-comprar .sheet>.toc,body.t-pend .sheet>.toc,body.t-guia .sheet>.toc{display:none}
+  .sub,#barraPend{display:none}
+  body:not(.t-marcar) .sheet>.secbody{display:none!important}
+  .tabs button{font-size:13.5px;padding:12px 2px}
   body.t-pend details#pendientes>summary{display:none}
 }
 @media print{.tabs{display:none!important}.sheet>[data-tab]{display:revert!important}}
@@ -872,15 +875,16 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
 (function () {
   var sheet = document.querySelector('.sheet'); if (!sheet) return;
   var kids = Array.prototype.slice.call(sheet.children);
-  var tab = 'marcar';
+  var tab = 'guia';
   kids.forEach(function (e) {
     if (e.classList.contains('foot') || e.classList.contains('toc')) return;
-    if (e.id === 'pendientes') { e.setAttribute('data-tab', 'pend'); tab = 'marcar'; return; }
+    if (e.id === 'pendientes') { e.setAttribute('data-tab', 'pend'); return; }
+    if (e.id === 'tablero') tab = 'marcar';
     if (e.id === 'mecanismos') tab = 'comprar';
     e.setAttribute('data-tab', tab);
   });
   var bar = document.createElement('div'); bar.className = 'tabs'; bar.setAttribute('role', 'tablist');
-  var defs = [['marcar', 'Marcar'], ['comprar', 'Comprar'], ['pend', 'Pendientes (11)']];
+  var defs = [['marcar', 'Marcar'], ['comprar', 'Comprar'], ['pend', 'Pendientes 11'], ['guia', 'Guía']];
   defs.forEach(function (d) {
     var b = document.createElement('button'); b.type = 'button'; b.textContent = d[1]; b.setAttribute('role', 'tab'); b.setAttribute('data-t', d[0]);
     b.addEventListener('click', function () { poner(d[0]); window.scrollTo(0, 0); });
