@@ -6,7 +6,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
 
-const SECCIONES = { living: 'living-comedor', cocina: 'cocina', hab1: 'habitacion-1', hab2: 'habitacion-2', hab3: 'habitacion-3', humedo: 'bano-lavadero', galeria: 'galeria' };
+const SECCIONES = { living: 'living-comedor', cocina: 'cocina', hab1: 'habitacion-1', hab2: 'habitacion-2', hab3: 'habitacion-3', pasillo: 'pasillo', humedo: 'bano-lavadero', galeria: 'galeria' };
 
 function dibujo(ambiente) {
   const html = fs.readFileSync(path.join(root, 'ambientes', ambiente + '.html'), 'utf8');

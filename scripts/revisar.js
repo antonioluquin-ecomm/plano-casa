@@ -81,7 +81,7 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   const actual = read('electricidad.html');
   if (construir(actual) !== actual) fail('electricidad.html', 'los planos quedaron desactualizados: correr node scripts/planos-electricidad.js');
   // los números de los puntos del plano apuntan a filas que existen en la tabla del ambiente
-  const SEC = { 'living-comedor': 'living', 'habitacion-1': 'hab1', 'habitacion-2': 'hab2', 'habitacion-3': 'hab3', galeria: 'galeria' };
+  const SEC = { 'living-comedor': 'living', 'habitacion-1': 'hab1', 'habitacion-2': 'hab2', 'habitacion-3': 'hab3', galeria: 'galeria', cocina: 'cocina', pasillo: 'pasillo', 'bano-lavadero': 'humedo' };
   for (const n of Object.keys(amb.FILAS)) {
     const i = actual.indexOf('<h2 id="' + SEC[n] + '"');
     const j = actual.indexOf('<h2 ', i + 5);

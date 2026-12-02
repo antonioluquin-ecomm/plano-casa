@@ -17,6 +17,8 @@ const CIRC = {
   AC6: ['#6a1b9a', 'TUE · aire 6000 fg'],
   AC3: ['#ab47bc', 'TUE · aire 3000 fg'],
   AC2: ['#9575cd', 'TUE · aire Hab. 2 (previsto)'],
+  TUE: ['#6a1b9a', 'TUE · uso especial'],
+  TUG3: ['#00897b', 'TUG 3 · tomas zona húmeda'],
 };
 const D = 0.09; // separación de la pared para los puntos de pared
 // t: luz | toma | llave | aire ; c: circuito ; n: botones de la llave ; q: true = a definir / propuesto ; tip: texto al pasar el mouse
@@ -59,6 +61,47 @@ const AMBIENTES = {
     { t: 'llave', xe: 3.1, ys: D, n: 3, q: true, tip: 'Llave triple de entrada (1,10 m), del lado oeste de la corrediza, hacia la Cocina: 1 ventilador del Comedor · 2 luz del medio (combinación) · 3 ventilador del Living (combinación) — IUG 1' },
     { t: 'llave', xe: 2.25, ys: 7.7 - D, n: 3, q: true, tip: 'Llave triple, puerta norte (1,10 m): ventilador del Living (combinación) · luz del medio (combinación) · tapia y frente — IUG 1 + IUG 3' },
   ] },
+  'cocina': { items: [
+    { t: 'luz', px: [64, 89], c: 'IUG1', tip: 'Luz central — IUG 1' },
+    { t: 'luz', px: [44, 39], c: 'IUG1', tip: 'Spot sobre la mesada (tramo sur) — IUG 1' },
+    { t: 'luz', px: [84, 39], c: 'IUG1', tip: 'Spot sobre la mesada (tramo sur) — IUG 1' },
+    { t: 'luz', px: [86.5, 76.5], c: 'IUG1', tip: 'Spot sobre la mesada (tramo oeste) — IUG 1' },
+    { t: 'luz', px: [86.5, 116.5], c: 'IUG1', tip: 'Spot sobre la mesada (tramo oeste) — IUG 1' },
+    { t: 'tira', px: [[105, 47, 105, 73], [105, 105.5, 105, 130.5]], pin: [101, 80], c: 'IUG1', tip: 'Tira LED bajo la alacena, cortada sobre el anafe — IUG 1' },
+    { t: 'toma', px: [29, 19], c: 'TUG1', tip: 'Toma sobre mesada (~1,10 m), a un lado de la ventana — TUG 1' },
+    { t: 'toma', px: [100, 19], c: 'TUG1', tip: 'Toma sobre mesada (~1,10 m), al otro lado de la ventana — TUG 1' },
+    { t: 'toma', px: [111, 61], c: 'TUG1', tip: 'Toma sobre mesada (~1,10 m), antes del anafe — TUG 1' },
+    { t: 'toma', px: [111, 121], c: 'TUG1', tip: 'Toma sobre mesada (~1,10 m), después del anafe — TUG 1' },
+    { t: 'toma', px: [111, 140], c: 'TUE', tip: 'Toma de la heladera (0,30 m), circuito propio — TUE' },
+    { t: 'llave', px: [45, 161], n: 2, tip: 'Llave A doble (1,10 m): 1 luz central · 2 spots de la mesada — IUG 1' },
+    { t: 'llave', px: [111, 50], n: 1, tip: 'Llave B (~1,05 m): tira LED — IUG 1' },
+  ] },
+  'bano-lavadero': { items: [
+    { t: 'luz', px: [48, 90], c: 'IUG2', tip: 'Lavadero: luz — IUG 2' },
+    { t: 'luz', px: [112, 90], c: 'IUG2', tip: 'Lavadero: luz — IUG 2' },
+    { t: 'llave', px: [20, 60], n: 1, tip: 'Llave L (1,10 m), junto a la puerta a la galería — IUG 2' },
+    { t: 'toma', px: [45, 79], c: 'TUG3', tip: 'Toma general para la plancha (0,30 m) — TUG 3' },
+    { t: 'toma', px: [71, 53], c: 'TUE', tip: 'Toma del lavarropas (~1,10 m), junto a la pileta — TUE' },
+    { t: 'toma', px: [103, 83], c: 'TUE', tip: 'Toma del termotanque, a la altura del equipo — TUE' },
+    { t: 'luz', px: [76.5, 149], c: 'IUG2', tip: 'Antebaño: luz central — IUG 2' },
+    { t: 'luz', px: [125, 150], c: 'IUG2', tip: 'Antebaño: luz junto al espejo, adelantada — IUG 2' },
+    { t: 'llave', px: [18, 180], n: 1, tip: 'Llave A (1,10 m), junto al paso al pasillo — IUG 2' },
+    { t: 'toma', px: [131, 163], c: 'TUG3', tip: 'Toma del secador (IP44, ~1,10 m), junto al espejo — TUG 3' },
+    { t: 'luz', px: [101.5, 250], c: 'IUG2', tip: 'Baño: luz zona inodoro/bidet (IP44) — IUG 2' },
+    { t: 'luz', px: [101.5, 304], c: 'IUG2', tip: 'Baño: luz arriba de la ducha (IP65) — IUG 2' },
+    { t: 'luz', px: [129, 202], c: 'IUG2', tip: 'Baño: luz sobre el espejo, adelantada — IUG 2' },
+    { t: 'llave', px: [110, 190], pin: [93, 196], n: 1, tip: 'Llave B (1,10 m): luz y extractor — IUG 2' },
+    { t: 'toma', px: [115, 189], c: 'TUG3', tip: 'Toma del baño (IP44, ~1,10 m), lejos de la ducha — TUG 3' },
+    { t: 'ext', px: [136, 317], c: 'IUG2', tip: 'Extractor, muro oeste arriba sobre la ducha (sale directo afuera) — IUG 2' },
+  ] },
+  'pasillo': { items: [
+    { t: 'luz', xe: 1.25, ys: 2.2, c: 'IUG1', tip: 'Luz del pasillo ancho — IUG 1' },
+    { t: 'luz', xe: 3.75, ys: 2.2, c: 'IUG1', tip: 'Luz del pasillo ancho — IUG 1' },
+    { t: 'luz', xe: 4.5, ys: 0.8, c: 'IUG1', tip: 'Luz del recodo, centrada — IUG 1' },
+    { t: 'llave', xe: 0.3, ys: 2.8 - D, n: 2, q: true, tip: 'Llave doble (1,10 m), al entrar desde la zona social: 1 luz del pasillo · 2 luz del medio del Living (combinación) — IUG 1' },
+    { t: 'llave', xe: 5 - D, ys: 1.2, n: 1, q: true, tip: 'Llave simple (1,10 m) en el recodo: luz del pasillo (combinación) — IUG 1' },
+    { t: 'toma', xe: 3.3, ys: 1.6 + D, c: 'TUG2', q: true, tip: 'Toma a mitad del tramo largo, para la aspiradora (0,30 m) — TUG 2' },
+  ] },
   'galeria': { items: [
     { t: 'luz', px: [164, 108], c: 'IUG3', tip: 'Luz sobre la mesa — IUG 3' },
     { t: 'luz', px: [476, 108], c: 'IUG3', tip: 'Luz del asador (más potente) — IUG 3' },
@@ -71,6 +114,10 @@ const AMBIENTES = {
 
 const f1 = (n) => +n.toFixed(1);
 function dibujar(it) {
+  if (it.t === 'tira') {
+    const col = CIRC[it.c][0];
+    return it.px.map((p, i) => `<line class="elec-tira" x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" style="stroke:${col};stroke-width:2.6;stroke-linecap:round">${i === 0 ? '<title>' + it.tip + '</title>' : ''}</line>`).join('');
+  }
   const [x, y] = (it.px || [14 + 50 * it.xe, 14 + 50 * it.ys]).map(f1);
   const col = it.c ? CIRC[it.c][0] : '#5c5346';
   const dash = it.q ? ' stroke-dasharray="2 1.4"' : '';
@@ -78,6 +125,7 @@ function dibujar(it) {
   if (it.t === 'luz') return `<circle class="elec-luz" cx="${x}" cy="${y}" r="3" style="stroke:${col};stroke-width:1.4"${dash}>${tip}</circle>`;
   if (it.t === 'toma') return `<rect class="elec-toma" x="${f1(x - 3)}" y="${f1(y - 3)}" width="6" height="6" style="stroke:${col}"${dash}>${tip}</rect>`;
   if (it.t === 'vent') return `<circle class="elec-ext" cx="${x}" cy="${y}" r="7" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</circle><path d="M ${f1(x - 4.6)} ${f1(y - 4.6)} L ${f1(x + 4.6)} ${f1(y + 4.6)} M ${f1(x + 4.6)} ${f1(y - 4.6)} L ${f1(x - 4.6)} ${f1(y - 4.6 + 9.2)}" stroke="${col}" stroke-width="1.3" fill="none"/><circle cx="${x}" cy="${y}" r="1.6" fill="${col}"/>`;
+  if (it.t === 'ext') return `<rect class="elec-ext" x="${f1(x - 3.5)}" y="${f1(y - 3.5)}" width="7" height="7" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</rect><text class="elec-sw-t" x="${x}" y="${f1(y + 1.8)}" style="fill:${col}">E</text>`;
   if (it.t === 'aire') return `<rect class="elec-ext" x="${f1(x - 4.5)}" y="${f1(y - 3)}" width="9" height="6" rx="1" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</rect><text class="elec-sw-t" x="${x}" y="${f1(y + 1.5)}" style="font-size:4px">A/C</text>`;
   return `<circle class="elec-sw" cx="${x}" cy="${y}" r="3.4"${dash}>${tip}</circle><text class="elec-sw-t" x="${x}" y="${f1(y + 1.8)}">${it.n}</text>`;
 }
@@ -88,10 +136,13 @@ const FILAS = {
   'habitacion-3': [1, 2, 3, 3, 4, 5, 6],
   'living-comedor': [1, 4, 5, 2, 3, 7, 8, 8, 9, 6, 10, 11],
   'galeria': [2, 3, 5, 5, 6, 7],
+  'pasillo': [1, 1, 2, 3, 3, 4],
+  'cocina': [1, 2, 2, 2, 2, 3, 4, 4, 5, 5, 6, 7, 8],
+  'bano-lavadero': [1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 9, 9, 10, 11, 12],
 };
 function pin(it, r) {
   if (!r) return '';
-  const [x, y] = (it.px || [14 + 50 * it.xe, 14 + 50 * it.ys]).map(f1);
+  const [x, y] = (it.pin || it.px || [14 + 50 * it.xe, 14 + 50 * it.ys]).map(f1);
   return `<text class="elec-pin" data-r="${r}" x="${f1(x + 4.8)}" y="${f1(y - 3.6)}" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">${r}</text>`;
 }
 function capa(a, nombre) {
@@ -105,6 +156,8 @@ function leyenda(a) {
     const forma = /^IUG/.test(c) ? 'background:#f2c744;border-radius:50%' : /^AC/.test(c) ? 'background:#fff;border-radius:2px' : 'background:#fff';
     return `<span><i style="${forma};border:2px solid ${CIRC[c][0]};width:9px;height:9px"></i>${CIRC[c][1]}</span>`;
   });
+  if (a.items.some((i) => i.t === 'tira')) sp.push('<span><i style="background:#f2c744;border-radius:2px;height:3px;width:14px"></i>Tira LED</span>');
+  if (a.items.some((i) => i.t === 'ext')) sp.push('<span><i style="background:#fff;border:2px solid #e8710a;width:9px;height:9px"></i>Extractor (E)</span>');
   if (a.items.some((i) => i.t === 'vent')) sp.push('<span><i style="background:#fff;border:2px solid #c99700;border-radius:50%;width:11px;height:11px"></i>Ventilador de techo con luz</span>');
   sp.push('<span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span>');
   if (a.items.some((i) => i.q)) sp.push('<span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span>');
@@ -121,7 +174,10 @@ function construir(nombre, html) {
   const rl = /<div class="room-leg" data-layer="electricidad"[^>]*>[\s\S]*?<\/div>/;
   if (!rl.test(out)) throw new Error('sin leyenda de electricidad: ' + nombre);
   out = out.replace(rl, () => leyenda(a));
-  if (!out.includes('.elec-sw{')) out = out.replace('.room-leg{', () => CSS + '.room-leg{');
+  for (const linea of ['.elec-sw{fill:#fff;stroke:#5c5346;stroke-width:1.4}\n', '.elec-sw-t{font-size:5px;fill:#5c5346;text-anchor:middle;font-weight:700}\n', '.elec-ext{fill:#fff;stroke:#5c5346;stroke-width:1.3}\n', '.elec-tira{fill:none}\n']) {
+    const k = linea.slice(0, linea.indexOf('{') + 1);
+    if (!out.includes(k)) out = out.replace('.room-leg{', () => linea + '.room-leg{');
+  }
   // los números de fila solo tienen sentido en electricidad.html, donde está la lista
   if (!out.includes('.elec-pin{')) out = out.replace('.room-leg{', () => '.elec-pin{display:none}\n.room-leg{');
   return out;
