@@ -32,6 +32,26 @@ ol.pasos li{font-size:13px;line-height:1.6;margin:6px 0}
 .foot a{color:#8a877e}
 .sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
 p{font-size:13px;line-height:1.65}
+.pl{margin:10px 0 4px;border:1px solid #e3e0d7;border-radius:8px;background:#fdfcf9}
+.pl summary{cursor:pointer;padding:8px 12px;font-size:12.5px;font-weight:600;color:#55534c}
+.pl-in{padding:4px 12px 12px;text-align:center}
+.pl-in svg{width:100%;max-width:420px;height:auto;background:#fdfcf9;border:1px solid #e3e0d7;border-radius:6px}
+.pl .layer{display:inline}
+.pl [data-layer="cotas"]{display:none}
+.pl [data-layer="amoblamiento"]{opacity:.4}
+.elec-luz{fill:#f2c744;stroke:#8a6410;stroke-width:.8}
+.elec-toma{fill:#fff;stroke:#c9762a;stroke-width:1.3}
+.elec-sw{fill:#fff;stroke:#5c5346;stroke-width:1.4}
+.elec-sw-t{font-size:5px;fill:#5c5346;text-anchor:middle;font-weight:700}
+.elec-ext{fill:#fff;stroke:#5c5346;stroke-width:1.3}
+.pl .room-leg{display:flex;gap:6px 14px;flex-wrap:wrap;justify-content:center;font-size:11px;color:#6a6a63;margin-top:8px}
+.pl .room-leg i{display:inline-block;vertical-align:-1px;margin-right:5px;box-sizing:content-box}
+.pl-leg{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;font-size:11px;color:#6a6a63;margin-top:8px}
+.pl-leg i{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
+.pl-leg .l{background:#f2c744;border:1px solid #8a6410;border-radius:50%}
+.pl-leg .t{background:#fff;border:1.5px solid #c9762a}
+.pl-leg .m{background:#eae6da;border:1px solid #a39d87}
+@media print{.pl:not([open]) .pl-in{display:block}.pl summary{display:none}}
 .tablewrap{overflow-x:auto}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:#6a6a63}
 .toolbar button{padding:6px 12px;border:1px solid #d8d5cb;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#55534c;font-family:inherit}
@@ -52,7 +72,7 @@ p{font-size:13px;line-height:1.65}
 @media print{.gnav,.crumb{display:none!important}}
 </style></head><body><div class="wrap">
 <nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
-<h1>Electricidad — hoja para el electricista (Daniel)</h1>
+<h1>Electricidad — hoja para el electricista</h1>
 <div class="sub">Dónde va cada luz, llave, toma y caja de aire, ambiente por ambiente, con medidas para marcar en obra. Para imprimir y llevar.</div>
 
 <div class="toolbar">
@@ -131,6 +151,27 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Llave triple — entrada</td><td class="num">1</td><td>Junto a la corrediza, en el tramo de muro que no tapa la hoja al abrir. Prende: luz del Comedor (dimmer) · luz del medio · luz del Living</td><td class="c">1,10</td><td>IUG 1</td></tr>
 <tr><td class="ck"></td><td>Llave doble — puerta norte</td><td class="num">1</td><td>Muro norte, tramo de 0,50 m entre la ventana y la puerta (a ~2,25 m del muro este). Botón 1: luz del Living · botón 2: focos de la tapia este y los 2 apliques del frente (ver 10. Frente norte)</td><td class="c">1,10</td><td>IUG 1 + IUG 3</td></tr>
 </table></div>
+<!--PLANO:living-->
+<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 219 429" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="14.0" y2="64.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="139.0" x2="14.0" y2="239.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="314.0" x2="14.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="64.0" x2="14.0" y2="139.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="14.0" y1="239.0" x2="14.0" y2="314.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="14.0" y1="14.0" x2="51.5" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="151.5" y1="14.0" x2="189.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="51.5" y1="14.0" x2="151.5" y2="14.0" stroke="#1f7fae" stroke-width="2.2"/><line x1="189.0" y1="164.0" x2="189.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="399.0" x2="39.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="114.0" y1="399.0" x2="139.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="39.0" y1="399.0" x2="114.0" y2="399.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="189.0" y1="399.0" x2="189.0" y2="349.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 189.0 349.0 A 50.0 50.0 0 0 1 139.0 399.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><line x1="14.0" y1="164.0" x2="189.0" y2="164.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="101.5" y="42.1" font-size="10" fill="#6a6a63" text-anchor="middle">Comedor</text><text x="101.5" y="282.8" font-size="10" fill="#6a6a63" text-anchor="middle">Living</text><g class="layer active" data-layer="amoblamiento"><rect x="79.05" y="49.0" width="45.0" height="80.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="3.1"/><rect x="90.35" y="20.2" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="90.35" y="135.3" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="50.25" y="60.9" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="50.25" y="101.5" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="130.25" y="60.9" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="130.25" y="101.5" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="20.2" y="240.6" width="45.0" height="100.0" fill="#e3ecf2" stroke="#8fb0c4" stroke-width="1.3" rx="4.7"/><rect x="85.9" y="279.3" width="40.0" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="3.1"/><rect x="169.0" y="261.8" width="20.0" height="60.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="60.5" y="391.0" width="32.0" height="6.0" fill="#e3ecf2" stroke="#1f7fae" stroke-width="1.3"/><text x="76.5" y="386.0" font-size="8" fill="#1f7fae" font-weight="600" text-anchor="middle">A/C</text><rect x="21.0" y="391.0" width="15.0" height="6.0" fill="#2e2e2b"/><text x="21.0" y="387.0" font-size="7" fill="#2e2e2b" font-weight="600">TG</text></g><g class="layer" data-layer="cotas">
+<line class="dim" x1="14" y1="6" x2="189" y2="6"/><line class="dimt" x1="14" y1="3.5" x2="14" y2="8.5"/><line class="dimt" x1="51.5" y1="3.5" x2="51.5" y2="8.5"/><line class="dimt" x1="151.5" y1="3.5" x2="151.5" y2="8.5"/><line class="dimt" x1="189" y1="3.5" x2="189" y2="8.5"/><text class="dt" x="32.75" y="4.5">0.75</text><text class="dt" x="101.5" y="4.5">2.00</text><text class="dt" x="170.25" y="4.5">0.75</text>
+<line class="dim" x1="6" y1="14" x2="6" y2="399"/><line class="dimt" x1="3.5" y1="14" x2="8.5" y2="14"/><line class="dimt" x1="3.5" y1="64" x2="8.5" y2="64"/><line class="dimt" x1="3.5" y1="139" x2="8.5" y2="139"/><line class="dimt" x1="3.5" y1="239" x2="8.5" y2="239"/><line class="dimt" x1="3.5" y1="314" x2="8.5" y2="314"/><line class="dimt" x1="3.5" y1="399" x2="8.5" y2="399"/><text class="dt" x="5" y="39" transform="rotate(-90 5 39)">1.00</text><text class="dt" x="5" y="101.5" transform="rotate(-90 5 101.5)">1.50</text><text class="dt" x="5" y="189" transform="rotate(-90 5 189)">2.00</text><text class="dt" x="5" y="276.5" transform="rotate(-90 5 276.5)">1.50</text><text class="dt" x="5" y="356.5" transform="rotate(-90 5 356.5)">1.70</text>
+<line class="dim" x1="196" y1="164" x2="196" y2="399"/><line class="dimt" x1="193.5" y1="164" x2="198.5" y2="164"/><line class="dimt" x1="193.5" y1="349" x2="198.5" y2="349"/><line class="dimt" x1="193.5" y1="399" x2="198.5" y2="399"/><text class="dt" x="197" y="256.5" transform="rotate(-90 197 256.5)">3.70</text><text class="dt" x="197" y="374" transform="rotate(-90 197 374)">1.00</text>
+<line class="dim" x1="14" y1="406" x2="139" y2="406"/><line class="dimt" x1="14" y1="403.5" x2="14" y2="408.5"/><line class="dimt" x1="39" y1="403.5" x2="39" y2="408.5"/><line class="dimt" x1="114" y1="403.5" x2="114" y2="408.5"/><line class="dimt" x1="139" y1="403.5" x2="139" y2="408.5"/><text class="dt" x="26.5" y="404.5">0.50</text><text class="dt" x="76.5" y="404.5">1.50</text><text class="dt" x="126.5" y="404.5">0.50</text>
+</g><g class="layer" data-layer="electricidad">
+<circle class="elec-luz" cx="101.5" cy="89" r="3" style="stroke:#c99700;stroke-width:1.4"><title>Luz del Comedor, con dimmer — IUG 1</title></circle>
+<circle class="elec-luz" cx="101.5" cy="191.5" r="3" style="stroke:#c99700;stroke-width:1.4"><title>Luz central — IUG 1</title></circle>
+<circle class="elec-luz" cx="101.5" cy="291.5" r="3" style="stroke:#c99700;stroke-width:1.4"><title>Luz del Living — IUG 1</title></circle>
+<rect class="elec-toma" x="15.5" y="98.5" width="6" height="6" style="stroke:#1e88e5"><title>Toma del aparador (0,30 m) — TUG 1</title></rect>
+<rect class="elec-toma" x="31" y="15.5" width="6" height="6" style="stroke:#1e88e5"><title>Toma general (0,30 m) — TUG 1</title></rect>
+<rect class="elec-toma" x="181.5" y="288.5" width="6" height="6" style="stroke:#1e88e5"><title>Toma TV / audio (0,30 m) — TUG 1</title></rect>
+<rect class="elec-toma" x="15.5" y="226" width="6" height="6" style="stroke:#1e88e5"><title>Toma del sillón (0,30 m) — TUG 1</title></rect>
+<rect class="elec-toma" x="15.5" y="348.5" width="6" height="6" style="stroke:#1e88e5"><title>Toma del sillón (0,30 m) — TUG 1</title></rect>
+<rect class="elec-toma" x="181.5" y="196" width="6" height="6" style="stroke:#1e88e5"><title>Toma de reserva (0,30 m) — TUG 1</title></rect>
+<rect class="elec-ext" x="72" y="391" width="9" height="6" rx="1" style="stroke:#6a1b9a;stroke-width:1.5"><title>Caja del aire 6000 fg, arriba de la ventana — TUE</title></rect><text class="elec-sw-t" x="76.5" y="395.5" style="font-size:4px">A/C</text>
+<circle class="elec-sw" cx="45" cy="18.5" r="3.4" stroke-dasharray="2 1.4"><title>Llave triple de entrada (1,10 m): Comedor, medio, Living — IUG 1</title></circle><text class="elec-sw-t" x="45" y="20.3">3</text>
+<circle class="elec-sw" cx="126.5" cy="394.5" r="3.4" stroke-dasharray="2 1.4"><title>Llave doble, puerta norte (1,10 m): Living · tapia y frente — IUG 1 + IUG 3</title></circle><text class="elec-sw-t" x="126.5" y="396.3">2</text>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #c99700;width:9px;height:9px"></i>IUG 1 · luces zona social</span><span><i style="background:#fff;border:2px solid #1e88e5;width:9px;height:9px"></i>TUG 1 · tomas zona social</span><span><i style="background:#fff;border-radius:2px;border:2px solid #6a1b9a;width:9px;height:9px"></i>TUE · aire 6000 fg</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/living-comedor.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+<!--/PLANO-->
 <p class="capnote">Tres luces en todo el ambiente: Comedor, medio y Living. La del Living conviene hacerla de combinación (se prende y apaga desde las dos puertas). El tablero general también va en este ambiente, en el rincón noreste (ver 0. Tablero).</p>
 
 <h2 id="cocina">2. Cocina (2,00 × 3,00)</h2>
@@ -146,18 +187,75 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Llave A, doble (central · spots de la mesada)</td><td class="num">1</td><td>Muro norte, al este de la heladera</td><td class="c">1,10</td><td>IUG 1</td></tr>
 <tr><td class="ck"></td><td>Llave B (tira LED)</td><td class="num">1</td><td>Muro oeste, antes del anafe</td><td class="c">~1,05</td><td>IUG 1</td></tr>
 </table></div>
+<!--PLANO:cocina-->
+<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -36 144 222" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="46.5" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="81.5" y1="14.0" x2="114.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="46.5" y1="14.0" x2="81.5" y2="14.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="114.0" y1="14.0" x2="114.0" y2="164.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="164.0" x2="114.0" y2="164.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><text x="64.0" y="54" font-size="10" fill="#6a6a63" text-anchor="middle">Cocina</text><g class="layer active" data-layer="amoblamiento"><path d="M 14.0 16.0 L 112.0 16.0 L 112.0 132.8 L 80.8 132.8 L 80.8 46.0 L 14.0 46.0 Z" fill="#f4f2ea" stroke="#b0ab99" stroke-width="1.1" stroke-dasharray="3 2.5"/><rect x="96" y="16" width="16" height="146" fill="none" stroke="#b0ab99" stroke-width="1" stroke-dasharray="3 2.5"/><text x="104" y="45" font-size="4.1" fill="#6a6a63" text-anchor="middle" transform="rotate(-90 104 45)">alacena, corrida</text><rect x="48.4" y="22.2" width="31.2" height="17.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="3.1"/><rect x="81.4" y="74.4" width="30.0" height="30.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><circle cx="89.0" cy="83.0" r="3.4" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><circle cx="104.0" cy="83.0" r="3.4" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><circle cx="89.0" cy="96.4" r="3.4" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><circle cx="104.0" cy="96.4" r="3.4" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="81.5" y="131.5" width="32.5" height="32.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="2.0" y="14.0" width="24.0" height="75.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.1"/><text x="14.0" y="52.0" font-size="6" fill="#6a6a63" text-anchor="middle" transform="rotate(-90 14.0 52.0)">Barra 0.48 x 1.50 &#8594; Comedor</text><line x1="96.4" y1="74.4" x2="96.4" y2="14.0" stroke="#8a877e" stroke-width="1.1" stroke-dasharray="2.5 2"/><text x="96.4" y="10.0" font-size="6" fill="#6a6a63" text-anchor="middle">Campana (cielorraso)</text></g><g class="layer" data-layer="cotas">
+<line class="dim" x1="14" y1="6" x2="114" y2="6"/><line class="dimt" x1="14" y1="3.5" x2="14" y2="8.5"/><line class="dimt" x1="46.5" y1="3.5" x2="46.5" y2="8.5"/><line class="dimt" x1="81.5" y1="3.5" x2="81.5" y2="8.5"/><line class="dimt" x1="114" y1="3.5" x2="114" y2="8.5"/><text class="dt" x="30.25" y="4.5">0.65</text><text class="dt" x="64" y="4.5">0.70</text><text class="dt" x="97.75" y="4.5">0.65</text>
+<line class="dim" x1="121" y1="14" x2="121" y2="164"/><line class="dimt" x1="118.5" y1="14" x2="123.5" y2="14"/><line class="dimt" x1="118.5" y1="164" x2="123.5" y2="164"/><text class="dt" x="126.5" y="89" transform="rotate(-90 126.5 89)">3.00</text><line class="dim" x1="14" y1="171" x2="114" y2="171"/><line class="dimt" x1="14" y1="168.5" x2="14" y2="173.5"/><line class="dimt" x1="114" y1="168.5" x2="114" y2="173.5"/><text class="dt" x="64" y="175.5">2.00</text>
+</g><g class="layer" data-layer="electricidad">
+<circle class="elec-luz" cx="64" cy="89" r="3"/>
+<circle class="elec-luz" cx="44" cy="39" r="2.4"/><circle class="elec-luz" cx="84" cy="39" r="2.4"/><circle class="elec-luz" cx="86.5" cy="76.5" r="2.4"/><circle class="elec-luz" cx="86.5" cy="116.5" r="2.4"/>
+<text x="64" y="52" font-size="5.5" fill="#8a6410" text-anchor="middle">Spots sobre la mesada</text>
+<line x1="105" y1="47" x2="105" y2="73" stroke="#f2c744" stroke-width="2"/>
+<line x1="105" y1="105.5" x2="105" y2="130.5" stroke="#f2c744" stroke-width="2"/>
+<text x="105" y="9" font-size="5.5" fill="#8a6410" text-anchor="middle">Tira LED bajo alacena (pared oeste)</text>
+<rect class="elec-toma" x="26" y="16" width="6" height="6"/>
+<rect class="elec-toma" x="97" y="16" width="6" height="6"/>
+<rect class="elec-toma" x="108" y="58" width="6" height="6"/>
+<rect class="elec-toma" x="108" y="118" width="6" height="6"/>
+<rect class="elec-toma" x="108" y="137" width="6" height="6"/>
+<text x="108" y="150" font-size="5.5" fill="#6a6a63" text-anchor="middle">Dedicada heladera</text>
+<circle class="elec-sw" cx="45" cy="161" r="3.5"/><text class="elec-sw-t" x="45" y="163.2">A</text>
+<text x="45" y="174" font-size="5.5" fill="#6a6a63" text-anchor="middle">Llave A (central + spots)</text>
+<circle class="elec-sw" cx="111" cy="50" r="3"/><text class="elec-sw-t" x="111" y="52" font-size="5">B</text>
+</g><g class="layer" data-layer="plomeria">
+<rect x="-8" y="-36" width="144" height="48" fill="#f7efdc" opacity=".55"/>
+<text x="-4" y="-28" font-size="5.5" fill="#8a877e">Galería</text>
+<path class="pl-ln-af" d="M 96 14 L 96 19 L 55 19 L 55 27" fill="none"/>
+<path class="pl-ln-ac" d="M 103 14 L 103 24 L 71 24 L 71 27" fill="none"/>
+<path class="pl-ln-af" d="M 96 14 L 96 -4" fill="none"/><path class="pl-ln-ac" d="M 103 14 L 103 -4" fill="none"/>
+<text class="pl-lbl" x="107" y="-8" text-anchor="start">agua del</text><text class="pl-lbl" x="107" y="-2" text-anchor="start">Lavadero</text>
+<circle class="pl-mk-af" cx="96" cy="14" r="2.5"/><circle class="pl-mk-ac" cx="103" cy="14" r="2.5"/>
+<path class="pl-llave" d="M 86.6 17 L 91.4 21 L 91.4 17 L 86.6 21 Z"/><path class="pl-llave" d="M 86.6 22 L 91.4 26 L 91.4 22 L 86.6 26 Z"/>
+<circle class="pl-mk-af" cx="55" cy="27" r="3"/><circle class="pl-mk-ac" cx="71" cy="27" r="3"/><circle class="pl-mk-cl" cx="63" cy="36" r="3"/>
+<path d="M 63 33 L 63 -11" fill="none" stroke="#7a6a55" stroke-width="1.3"/>
+<rect x="54" y="-24" width="18" height="13" fill="#eee7da" stroke="#7a6a55" stroke-width="1.3"/>
+<text x="63" y="-15.5" font-size="5" fill="#5c5346" text-anchor="middle" font-weight="700">IG</text>
+<path d="M 72 -17.5 L 128 -17.5" fill="none" stroke="#7a6a55" stroke-width="1.3"/><path d="M 124 -20 L 128 -17.5 L 124 -15" fill="none" stroke="#7a6a55" stroke-width="1"/>
+<text class="pl-lbl" x="124" y="-21" text-anchor="end">al pozo</text>
+<text class="pl-lbl" x="63" y="84">Desagüe al sur, a la galería:</text>
+<text class="pl-lbl" x="63" y="92">interceptor de grasa (IG) afuera,</text>
+<text class="pl-lbl" x="63" y="100">con tapa para poder limpiarlo</text>
+<circle class="pl-num" cx="89" cy="33" r="4.3"/><text class="pl-num-t" x="89" y="34.8">17</text>
+<circle class="pl-num" cx="40" cy="31" r="4.3"/><text class="pl-num-t" x="40" y="32.8">18</text>
+<circle class="pl-num" cx="44" cy="-17.5" r="4.3"/><text class="pl-num-t" x="44" y="-15.7">19</text>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span><i style="background:#f2c744;border:1px solid #8a6410;border-radius:50%"></i>Punto de luz (esquemático)</span><span><i style="background:#fff;border:1.5px solid #c9762a"></i>Tomacorriente (esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346;border-radius:50%"></i>Llave (A/B, esquemático)</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/cocina.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+<!--/PLANO-->
 <p class="capnote">El caño de gas al anafe cruza el muro contra Hab. 1: coordinar con los tomas de ese sector (misma rotura).</p>
 
 <h2 id="hab1">3. Habitación 1 — visitas (2,00 × 3,00)</h2>
-<p class="capnote">Puerta en el muro norte, en el extremo oeste; abre contra la pared oeste. Cama contra la pared este con la cabecera al sur; mesa de luz en el rincón suroeste; ropero en el rincón noreste.</p>
+<p class="capnote">Puerta en el muro norte, en el extremo oeste; abre contra la pared oeste. Cama contra la pared oeste con la cabecera al sur; mesa de luz en el rincón sureste, al lado este de la cama; ropero en el rincón noreste.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck"></td><td>Spots</td><td class="num">2</td><td>En línea por el centro (a 1,00 m de cada pared lateral), a 0,75 y 2,25 m del muro sur</td><td class="c">techo</td><td>IUG 2</td></tr>
 <tr><td class="ck"></td><td>Llave simple</td><td class="num">1</td><td>Muro norte, a ~0,15 m del marco del lado este (≈1,05 m de la pared este)</td><td class="c">1,10</td><td>IUG 2</td></tr>
-<tr><td class="ck"></td><td>Toma mesa de luz</td><td class="num">1</td><td>Muro oeste, a ~0,60 m del muro sur</td><td class="c">0,30</td><td>TUG 2</td></tr>
-<tr><td class="ck"></td><td>Toma general</td><td class="num">1</td><td>Muro este, a ~2,20 m del muro sur (entre los pies de la cama y el ropero)</td><td class="c">0,30</td><td>TUG 2</td></tr>
+<tr><td class="ck"></td><td>Toma mesa de luz</td><td class="num">1</td><td>Muro sur, lado este, a ~0,25 m de la pared este (al lado de la mesa de luz, a la izquierda de la ventana)</td><td class="c">0,30</td><td>TUG 2</td></tr>
+<tr><td class="ck"></td><td>Toma general</td><td class="num">1</td><td>Muro norte, justo debajo de la llave (≈1,05 m de la pared este)</td><td class="c">0,30</td><td>TUG 2</td></tr>
 </table></div>
-<p class="capnote">La cama va contra la pared este, así que no entra un toma de cada lado de la cabecera.</p>
+<!--PLANO:hab1-->
+<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 144 194" xmlns="http://www.w3.org/2000/svg"><line x1="114.0" y1="14.0" x2="89.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="39.0" y1="14.0" x2="14.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="89.0" y1="14.0" x2="39.0" y2="14.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="114.0" y1="14.0" x2="114.0" y2="164.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="14.0" x2="14.0" y2="164.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="74.0" y1="164.0" x2="14.0" y2="164.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="114.0" y1="164.0" x2="114.0" y2="124.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 114.0 124.0 A 40.0 40.0 0 0 1 74.0 164.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><g class="layer active" data-layer="amoblamiento"><rect x="17.1" y="20.2" width="20.0" height="20.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="64.0" y="14.0" width="50.0" height="95.0" fill="#e3ecf2" stroke="#8fb0c4" stroke-width="1.3" rx="4.7"/><rect x="14.0" y="139.0" width="40.0" height="25.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/></g><g class="layer" data-layer="cotas">
+<line class="dim" x1="14" y1="6" x2="114" y2="6"/><line class="dimt" x1="14" y1="3.5" x2="14" y2="8.5"/><line class="dimt" x1="39" y1="3.5" x2="39" y2="8.5"/><line class="dimt" x1="89" y1="3.5" x2="89" y2="8.5"/><line class="dimt" x1="114" y1="3.5" x2="114" y2="8.5"/><text class="dt" x="26.5" y="4.5">0.50</text><text class="dt" x="64" y="4.5">1.00</text><text class="dt" x="101.5" y="4.5">0.50</text>
+<line class="dim" x1="6" y1="14" x2="6" y2="164"/><line class="dimt" x1="3.5" y1="14" x2="8.5" y2="14"/><line class="dimt" x1="3.5" y1="164" x2="8.5" y2="164"/><text class="dt" x="5" y="89" transform="rotate(-90 5 89)">3.00</text>
+<line class="dim" x1="121" y1="14" x2="121" y2="164"/><line class="dimt" x1="118.5" y1="14" x2="123.5" y2="14"/><line class="dimt" x1="118.5" y1="164" x2="123.5" y2="164"/><text class="dt" x="126.5" y="89" transform="rotate(-90 126.5 89)">3.00</text>
+<line class="dim" x1="14" y1="171" x2="114" y2="171"/><line class="dimt" x1="114" y1="168.5" x2="114" y2="173.5"/><line class="dimt" x1="74" y1="168.5" x2="74" y2="173.5"/><line class="dimt" x1="14" y1="168.5" x2="14" y2="173.5"/><text class="dt" x="94" y="169.5">0.80</text><text class="dt" x="44" y="169.5">1.20</text>
+</g><g class="layer" data-layer="electricidad">
+<circle class="elec-luz" cx="64" cy="51.5" r="3" style="stroke:#e8710a;stroke-width:1.4"><title>Spot — IUG 2</title></circle>
+<circle class="elec-luz" cx="64" cy="126.5" r="3" style="stroke:#e8710a;stroke-width:1.4"><title>Spot — IUG 2</title></circle>
+<circle class="elec-sw" cx="66.5" cy="159.5" r="3.4"><title>Llave simple (1,10 m) — IUG 2</title></circle><text class="elec-sw-t" x="66.5" y="161.3">1</text>
+<rect class="elec-toma" x="63.5" y="146" width="6" height="6" style="stroke:#3949ab"><title>Toma general, debajo de la llave (0,30 m) — TUG 2</title></rect>
+<rect class="elec-toma" x="23.5" y="15.5" width="6" height="6" style="stroke:#3949ab"><title>Toma de la mesa de luz (0,30 m) — TUG 2</title></rect>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/habitacion-1.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+<!--/PLANO-->
+<p class="capnote">La cama va contra la pared oeste: el toma de la mesa de luz queda del lado este de la cabecera, en el muro sur. La llave y el toma general van juntos en el muro norte, uno sobre el otro.</p>
 
 <h2 id="hab2">4. Habitación 2 — secundaria (3,00 × 3,50)</h2>
 <p class="capnote">Puerta en el muro sur (pasillo), a 1,85 m de la pared este; abre hacia el este. Ropero contra el muro sur, lado este. Cama con la cabecera contra la pared este, del lado norte; mesa de luz en el rincón noreste. TV contra la pared oeste.</p>
@@ -169,6 +267,21 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Toma TV / escritorio</td><td class="num">1</td><td>Muro oeste, a ~2,50 m del muro sur, detrás de la TV</td><td class="c">0,30</td><td>TUG 2</td></tr>
 <tr><td class="ck"></td><td>Caja del aire (previsto, 3000 fg)</td><td class="num">1</td><td>Centrada en alto sobre la ventana norte (a 1,50 m de la pared este). Caño embutido desde el muro del pasillo; cable y térmica listos, sin equipo</td><td class="c">~2,20</td><td>TUE</td></tr>
 </table></div>
+<!--PLANO:hab2-->
+<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 194 219" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="106.5" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="146.5" y1="14.0" x2="164.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="106.5" y1="14.0" x2="106.5" y2="54.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 106.5 54.0 A 40.0 40.0 0 0 1 146.5 14.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><line x1="14.0" y1="14.0" x2="14.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="164.0" y1="14.0" x2="164.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="189.0" x2="51.5" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="126.5" y1="189.0" x2="164.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="51.5" y1="189.0" x2="126.5" y2="189.0" stroke="#1f7fae" stroke-width="3.2"/><g class="layer active" data-layer="amoblamiento"><rect x="20.2" y="17.1" width="75.0" height="30.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="20.2" y="99.0" width="95.0" height="70.0" fill="#e3ecf2" stroke="#8fb0c4" stroke-width="1.3" rx="4.7"/><rect x="146.5" y="108.7" width="17.5" height="60.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="20.2" y="169.0" width="20.0" height="20.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/></g><g class="layer" data-layer="cotas">
+<line class="dim" x1="14" y1="6" x2="164" y2="6"/><line class="dimt" x1="14" y1="3.5" x2="14" y2="8.5"/><line class="dimt" x1="106.5" y1="3.5" x2="106.5" y2="8.5"/><line class="dimt" x1="146.5" y1="3.5" x2="146.5" y2="8.5"/><line class="dimt" x1="164" y1="3.5" x2="164" y2="8.5"/><text class="dt" x="60.25" y="4.5">1.85</text><text class="dt" x="126.5" y="4.5">0.80</text><text class="dt" x="155.25" y="4.5">0.35</text>
+<line class="dim" x1="6" y1="14" x2="6" y2="189"/><line class="dimt" x1="3.5" y1="14" x2="8.5" y2="14"/><line class="dimt" x1="3.5" y1="189" x2="8.5" y2="189"/><text class="dt" x="5" y="101.5" transform="rotate(-90 5 101.5)">3.50</text>
+<line class="dim" x1="171" y1="14" x2="171" y2="189"/><line class="dimt" x1="168.5" y1="14" x2="173.5" y2="14"/><line class="dimt" x1="168.5" y1="189" x2="173.5" y2="189"/><text class="dt" x="172.5" y="101.5" transform="rotate(-90 172.5 101.5)">3.50</text>
+<line class="dim" x1="14" y1="196" x2="164" y2="196"/><line class="dimt" x1="14" y1="193.5" x2="14" y2="198.5"/><line class="dimt" x1="51.5" y1="193.5" x2="51.5" y2="198.5"/><line class="dimt" x1="126.5" y1="193.5" x2="126.5" y2="198.5"/><line class="dimt" x1="164" y1="193.5" x2="164" y2="198.5"/><text class="dt" x="32.75" y="194.5">0.75</text><text class="dt" x="89" y="194.5">1.50</text><text class="dt" x="145.25" y="194.5">0.75</text>
+</g><g class="layer" data-layer="electricidad">
+<circle class="elec-luz" cx="89" cy="109" r="3" style="stroke:#e8710a;stroke-width:1.4"><title>Luz central — IUG 2</title></circle>
+<circle class="elec-sw" cx="154" cy="18.5" r="3.4"><title>Llave simple (1,10 m) — IUG 2</title></circle><text class="elec-sw-t" x="154" y="20.3">1</text>
+<rect class="elec-toma" x="15.5" y="88.5" width="6" height="6" style="stroke:#3949ab"><title>Toma de cabecera (0,30 m) — TUG 2</title></rect>
+<rect class="elec-toma" x="15.5" y="176" width="6" height="6" style="stroke:#3949ab"><title>Toma de cabecera (0,30 m) — TUG 2</title></rect>
+<rect class="elec-toma" x="156.5" y="136" width="6" height="6" style="stroke:#3949ab"><title>Toma TV / escritorio (0,30 m) — TUG 2</title></rect>
+<rect class="elec-ext" x="84.5" y="181" width="9" height="6" rx="1" style="stroke:#9575cd;stroke-width:1.5" stroke-dasharray="2 1.4"><title>Caja del aire (previsto, ~2,20 m) — TUE</title></rect><text class="elec-sw-t" x="89" y="185.5" style="font-size:4px">A/C</text>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border-radius:2px;border:2px solid #9575cd;width:9px;height:9px"></i>TUE · aire Hab. 2 (previsto)</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/habitacion-2.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+<!--/PLANO-->
 
 <h2 id="hab3">5. Habitación 3 — principal (3,50 × 3,50)</h2>
 <p class="capnote">Puerta en el muro sur (pasillo), a 0,35 m de la pared este; abre hacia el este. Ropero contra el muro sur, al oeste de la puerta. Cama con la cabecera contra la pared oeste, a 1,70–3,10 m del muro sur, con una mesa de luz a cada lado. TV contra la pared este, enfrentada a los pies de la cama.</p>
@@ -181,6 +294,21 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Toma escritorio <span class="tag">a definir</span></td><td class="num">1</td><td>Muro norte, tramo entre la ventana y la pared oeste (~3,00 m de la pared este)</td><td class="c">0,30</td><td>TUG 2</td></tr>
 <tr><td class="ck"></td><td>Caja del aire (3000 fg)</td><td class="num">1</td><td>Muro oeste, a ~1,10 m del muro sur — queda al costado de la cama (del lado sur), no encima de la cabecera. La condensadora va del otro lado, en el retiro oeste</td><td class="c">~2,20</td><td>TUE</td></tr>
 </table></div>
+<!--PLANO:hab3-->
+<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 232 219" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="31.5" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="71.5" y1="14.0" x2="189.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="31.5" y1="14.0" x2="31.5" y2="54.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 31.5 54.0 A 40.0 40.0 0 0 1 71.5 14.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><line x1="14.0" y1="14.0" x2="14.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="189.0" y1="14.0" x2="189.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="189.0" x2="64.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="139.0" y1="189.0" x2="189.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="64.0" y1="189.0" x2="139.0" y2="189.0" stroke="#1f7fae" stroke-width="3.2"/><g class="layer active" data-layer="amoblamiento"><rect x="74.9" y="17.1" width="110.1" height="30.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="14.0" y="109.0" width="20.0" height="50.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="89.0" y="99.0" width="100.0" height="70.0" fill="#e3ecf2" stroke="#8fb0c4" stroke-width="1.3" rx="4.7"/><rect x="169.0" y="79.0" width="20.0" height="20.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="169.0" y="169.0" width="20.0" height="20.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="179.0" y="49.9" width="10.0" height="36.0" fill="#e3ecf2" stroke="#1f7fae" stroke-width="1.3"/><text x="175.0" y="70.0" font-size="7" fill="#1f7fae" font-weight="600" text-anchor="end">A/C</text><line x1="189.0" y1="67.9" x2="205.0" y2="67.9" stroke="#1f7fae" stroke-width="1.1" stroke-dasharray="3 2"/><rect x="205.0" y="51.0" width="15.0" height="34.0" fill="#e3ecf2" stroke="#1f7fae" stroke-width="1.1" stroke-dasharray="3 2"/><text x="212.5" y="70.0" font-size="6" fill="#1f7fae" font-weight="600" text-anchor="middle" transform="rotate(-90 212.5 70.0)">Condensadora</text></g><g class="layer" data-layer="cotas">
+<line class="dim" x1="14" y1="6" x2="189" y2="6"/><line class="dimt" x1="14" y1="3.5" x2="14" y2="8.5"/><line class="dimt" x1="31.5" y1="3.5" x2="31.5" y2="8.5"/><line class="dimt" x1="71.5" y1="3.5" x2="71.5" y2="8.5"/><line class="dimt" x1="189" y1="3.5" x2="189" y2="8.5"/><text class="dt" x="22.75" y="4.5">0.35</text><text class="dt" x="51.5" y="4.5">0.80</text><text class="dt" x="130.25" y="4.5">2.35</text>
+<line class="dim" x1="6" y1="14" x2="6" y2="189"/><line class="dimt" x1="3.5" y1="14" x2="8.5" y2="14"/><line class="dimt" x1="3.5" y1="189" x2="8.5" y2="189"/><text class="dt" x="5" y="101.5" transform="rotate(-90 5 101.5)">3.50</text>
+<line class="dim" x1="14" y1="196" x2="189" y2="196"/><line class="dimt" x1="14" y1="193.5" x2="14" y2="198.5"/><line class="dimt" x1="64" y1="193.5" x2="64" y2="198.5"/><line class="dimt" x1="139" y1="193.5" x2="139" y2="198.5"/><line class="dimt" x1="189" y1="193.5" x2="189" y2="198.5"/><text class="dt" x="39" y="194.5">1.00</text><text class="dt" x="101.5" y="194.5">1.50</text><text class="dt" x="164" y="194.5">1.00</text>
+</g><g class="layer" data-layer="electricidad">
+<circle class="elec-luz" cx="101.5" cy="114" r="3" style="stroke:#e8710a;stroke-width:1.4"><title>Luz central — IUG 2</title></circle>
+<circle class="elec-sw" cx="74" cy="18.5" r="3.4" stroke-dasharray="2 1.4"><title>Llave simple (1,10 m), a definir por el ropero — IUG 2</title></circle><text class="elec-sw-t" x="74" y="20.3">1</text>
+<rect class="elec-toma" x="181.5" y="86" width="6" height="6" style="stroke:#3949ab"><title>Toma de mesa de luz (0,30 m) — TUG 2</title></rect>
+<rect class="elec-toma" x="181.5" y="176" width="6" height="6" style="stroke:#3949ab"><title>Toma de mesa de luz (0,30 m) — TUG 2</title></rect>
+<rect class="elec-toma" x="15.5" y="131" width="6" height="6" style="stroke:#3949ab"><title>Toma TV (0,30 m) — TUG 2</title></rect>
+<rect class="elec-toma" x="161" y="181.5" width="6" height="6" style="stroke:#3949ab" stroke-dasharray="2 1.4"><title>Toma escritorio (0,30 m), a definir — TUG 2</title></rect>
+<rect class="elec-ext" x="180" y="66" width="9" height="6" rx="1" style="stroke:#ab47bc;stroke-width:1.5"><title>Caja del aire 3000 fg (~2,20 m) — TUE</title></rect><text class="elec-sw-t" x="184.5" y="70.5" style="font-size:4px">A/C</text>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border-radius:2px;border:2px solid #ab47bc;width:9px;height:9px"></i>TUE · aire 3000 fg</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/habitacion-3.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+<!--/PLANO-->
 
 <h2 id="pasillo">6. Pasillo (1,20 de ancho)</h2>
 <div class="tablewrap"><table>
@@ -211,6 +339,120 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Toma (IP44)</td><td class="num">1</td><td>Junto a la puerta, lejos de la ducha y del bidet</td><td class="c">~1,10</td><td>TUG 3</td></tr>
 <tr><td class="ck"></td><td>Extractor</td><td class="num">1</td><td>Muro oeste (exterior), arriba, sobre la ducha. Sale directo afuera, sin conducto</td><td class="c">alto</td><td>IUG 2</td></tr>
 </table></div>
+<!--PLANO:humedo-->
+<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 169 354" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="139.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="14.0" x2="14.0" y2="40.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="80.0" x2="14.0" y2="114.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="40.0" x2="14.0" y2="80.0" stroke="#b4342c" stroke-width="2.2" stroke-dasharray="1 2"/><line x1="60.3" y1="114.0" x2="139.0" y2="114.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="114.0" x2="14.0" y2="184.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="139.0" y1="14.0" x2="139.0" y2="31.5" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="139.0" y1="81.5" x2="139.0" y2="254.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="139.0" y1="31.5" x2="139.0" y2="81.5" stroke="#1f7fae" stroke-width="3.2"/><line x1="139.0" y1="274.0" x2="139.0" y2="324.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="139.0" y1="254.0" x2="139.0" y2="274.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="104.0" y1="184.0" x2="139.0" y2="184.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="64.0" y1="184.0" x2="64.0" y2="224.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 64.0 224.0 A 40.0 40.0 0 0 1 104.0 184.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><line x1="64.0" y1="184.0" x2="64.0" y2="324.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="184.0" x2="14.0" y2="324.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><text x="39.0" y="254.0" font-size="8" fill="#6a6a63" text-anchor="middle" transform="rotate(-90 39.0 254.0)">Pasillo (1.00 m)</text><line x1="64.0" y1="324.0" x2="139.0" y2="324.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="184.0" x2="64.0" y2="184.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="14.0" y1="254.0" x2="64.0" y2="254.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="51.5" y="68.0" font-size="9.5" fill="#6a6a63" text-anchor="middle">Lavadero</text><text x="51.5" y="149.0" font-size="9.5" fill="#6a6a63" text-anchor="middle">Antebaño</text><text x="101.5" y="254.0" font-size="9.5" fill="#6a6a63" text-anchor="middle">Baño</text><g class="layer active" data-layer="amoblamiento"><rect x="109" y="16" width="30" height="30" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><text x="124" y="33" font-size="4.3" fill="#6a6a63" text-anchor="middle">Lavarr.</text><rect x="114" y="46" width="25" height="30" fill="#eef4f1" stroke="#8fb79f" stroke-width="1.3" rx="2"/><text x="126" y="63" font-size="4.3" fill="#6a6a63" text-anchor="middle">Pileta</text><circle cx="122" cy="97" r="9" fill="none" stroke="#b0ab99" stroke-width="1.1" stroke-dasharray="2 2"/><text x="122" y="98.5" font-size="4.1" fill="#6a6a63" text-anchor="middle">Term.</text><rect x="66" y="14" width="55" height="13" fill="none" stroke="#b0ab99" stroke-width="1" stroke-dasharray="3 2.5"/><text x="93" y="23" font-size="4.1" fill="#6a6a63" text-anchor="middle">alacena</text><rect x="20" y="52" width="56" height="56" fill="#faf7f0" stroke="#b0ab99" stroke-width="1" stroke-dasharray="4 3"/><text x="48" y="78" font-size="5" fill="#8a877e" text-anchor="middle">Zona</text><text x="48" y="86" font-size="5" fill="#8a877e" text-anchor="middle">plancha</text><rect x="116.5" y="136" width="22.5" height="28" fill="#eef4f1" stroke="#8fb79f" stroke-width="1.3" rx="3.1"/><line x1="139" y1="137" x2="139" y2="163" stroke="#1f7fae" stroke-width="2.5"/><text x="127" y="152" font-size="4.3" fill="#6a6a63" text-anchor="middle">Lavam.</text><rect x="118" y="118" width="21" height="16" fill="none" stroke="#b0ab99" stroke-width="1" stroke-dasharray="2 2"/><rect x="123" y="192" width="16" height="20" fill="#eef4f1" stroke="#8fb79f" stroke-width="1.3" rx="2"/><line x1="139" y1="193" x2="139" y2="211" stroke="#1f7fae" stroke-width="2.2"/><text x="121" y="204" font-size="4.1" fill="#6a6a63" text-anchor="end">Lavam.+esp.</text><rect x="106" y="222" width="33" height="20" fill="#eef4f1" stroke="#8fb79f" stroke-width="1.3" rx="3.1"/><text x="103" y="234" font-size="4.3" fill="#6a6a63" text-anchor="end">Inod.</text><circle cx="136" cy="228" r="2" fill="#fff" stroke="#7a6a55" stroke-width="1"/><text x="132" y="224" font-size="4" fill="#6a6a63" text-anchor="end">papel</text><circle cx="139" cy="246" r="2" fill="none" stroke="#a39d87" stroke-width="1.2"/><text x="145" y="248" font-size="4" fill="#6a6a63" text-anchor="start">aro</text><rect x="109" y="250" width="30" height="20" fill="#eef4f1" stroke="#8fb79f" stroke-width="1.3" rx="3.1"/><text x="124" y="263" font-size="4.3" fill="#6a6a63" text-anchor="middle">Bidet</text><rect x="64" y="284" width="75" height="40" fill="#eef4f1" stroke="#8fb79f" stroke-width="1.3"/><line x1="102" y1="284" x2="139" y2="284" stroke="#1f7fae" stroke-width="2.8"/><line x1="102" y1="284" x2="102" y2="293" stroke="#1f7fae" stroke-width="1.6"/><line x1="64" y1="284" x2="102" y2="284" stroke="#8fb79f" stroke-width="1" stroke-dasharray="3 2.5"/><path d="M 80 275 L 80 289 M 76.5 285 L 80 289 L 83.5 285" stroke="#6a6a63" stroke-width="1" fill="none"/><text x="80" y="272" font-size="4.5" fill="#6a6a63" text-anchor="middle">entrada</text><text x="101" y="292" font-size="4.2" fill="#6a6a63" text-anchor="middle">piso −0,05 m</text><text x="120" y="281" font-size="5.5" fill="#1f7fae" text-anchor="middle">Mampara</text><circle cx="98" cy="304" r="2.6" fill="none" stroke="#8fb79f" stroke-width="1.3"/><circle cx="98" cy="304" r="0.9" fill="#8fb79f"/><text x="93" y="304" font-size="4" fill="#8fb79f" text-anchor="end">desagüe</text><text x="112" y="318" font-size="5" fill="#8fb79f" text-anchor="middle">Ducha</text><line x1="139" y1="300" x2="139" y2="308" stroke="#1f7fae" stroke-width="3.6"/><text x="146" y="306" font-size="4.1" fill="#1f7fae" text-anchor="start">grif.</text><rect x="76" y="318" width="24" height="6" fill="none" stroke="#7a6a55" stroke-width="1" stroke-dasharray="1.5 1"/><text x="88" y="316" font-size="4" fill="#6a6a63" text-anchor="middle">nicho</text><line x1="64" y1="250" x2="64" y2="272" stroke="#a39d87" stroke-width="2.5"/><text x="67" y="248" font-size="4.1" fill="#6a6a63" text-anchor="start">Toallero</text></g><g class="layer" data-layer="cotas">
+<line class="dim" x1="14" y1="6" x2="139" y2="6"/><line class="dimt" x1="14" y1="3.5" x2="14" y2="8.5"/><line class="dimt" x1="139" y1="3.5" x2="139" y2="8.5"/><text class="dt" x="76.5" y="4.5">2.50</text>
+<line class="dim" x1="6" y1="14" x2="6" y2="184"/><line class="dimt" x1="3.5" y1="14" x2="8.5" y2="14"/><line class="dimt" x1="3.5" y1="114" x2="8.5" y2="114"/><line class="dimt" x1="3.5" y1="184" x2="8.5" y2="184"/><text class="dt" x="5" y="64" transform="rotate(-90 5 64)">2.00</text><text class="dt" x="5" y="149" transform="rotate(-90 5 149)">1.40</text>
+<line class="dim" x1="146" y1="14" x2="146" y2="114"/><line class="dimt" x1="143.5" y1="14" x2="148.5" y2="14"/><line class="dimt" x1="143.5" y1="31.5" x2="148.5" y2="31.5"/><line class="dimt" x1="143.5" y1="81.5" x2="148.5" y2="81.5"/><line class="dimt" x1="143.5" y1="114" x2="148.5" y2="114"/><text class="dt" x="147" y="22.75" transform="rotate(-90 147 22.75)">0.35</text><text class="dt" x="147" y="56.5" transform="rotate(-90 147 56.5)">1.00</text><text class="dt" x="147" y="97.75" transform="rotate(-90 147 97.75)">0.65</text>
+<line class="dim" x1="64" y1="178" x2="139" y2="178"/><line class="dimt" x1="64" y1="175.5" x2="64" y2="180.5"/><line class="dimt" x1="104" y1="175.5" x2="104" y2="180.5"/><line class="dimt" x1="139" y1="175.5" x2="139" y2="180.5"/><text class="dt" x="84" y="176.5">0.80</text><text class="dt" x="121.5" y="176.5">0.70</text>
+<line class="dim" x1="58" y1="184" x2="58" y2="324"/><line class="dimt" x1="55.5" y1="184" x2="60.5" y2="184"/><line class="dimt" x1="55.5" y1="324" x2="60.5" y2="324"/><text class="dt" x="57" y="254" transform="rotate(-90 57 254)">2.80</text>
+<line class="dim" x1="146" y1="184" x2="146" y2="324"/><line class="dimt" x1="143.5" y1="184" x2="148.5" y2="184"/><line class="dimt" x1="143.5" y1="254" x2="148.5" y2="254"/><line class="dimt" x1="143.5" y1="274" x2="148.5" y2="274"/><line class="dimt" x1="143.5" y1="324" x2="148.5" y2="324"/><text class="dt" x="147" y="219" transform="rotate(-90 147 219)">1.40</text><text class="dt" x="147" y="264" transform="rotate(-90 147 264)">0.40</text><text class="dt" x="147" y="299" transform="rotate(-90 147 299)">1.00</text>
+</g><g class="layer" data-layer="electricidad">
+<circle class="elec-luz" cx="48" cy="90" r="3"/>
+<circle class="elec-luz" cx="112" cy="90" r="3"/>
+<circle class="elec-luz" cx="76.5" cy="149" r="3"/>
+<circle class="elec-luz" cx="101.5" cy="250" r="3"/>
+<circle class="elec-luz" cx="101.5" cy="304" r="3"/>
+<circle class="elec-luz" cx="129" cy="202" r="3"/><text x="123" y="203" font-size="4.4" fill="#6a6a63" text-anchor="end">luz espejo</text>
+<rect class="elec-ext" x="133" y="314" width="6" height="6"/><text class="elec-ext-t" x="136" y="318.5">E</text>
+<text x="130" y="311" font-size="4.4" fill="#6a6a63" text-anchor="end">Extractor</text>
+<text x="130" y="316" font-size="4.4" fill="#6a6a63" text-anchor="end">(pared O, sobre ducha)</text>
+<circle class="elec-luz" cx="125" cy="150" r="3"/>
+<rect class="elec-toma" x="42" y="76" width="6" height="6"/>
+<rect class="elec-toma" x="68" y="50" width="6" height="6"/>
+<rect class="elec-toma" x="100" y="80" width="6" height="6"/>
+<rect class="elec-toma" x="128" y="160" width="6" height="6"/>
+<rect class="elec-toma" x="112" y="186" width="6" height="6"/><text x="108" y="191" font-size="4.6" fill="#6a6a63" text-anchor="end">Toma IP44</text>
+<circle class="elec-sw" cx="20" cy="60" r="3"/><text class="elec-sw-t" x="20" y="61.8">L</text>
+<circle class="elec-sw" cx="18" cy="180" r="3"/><text class="elec-sw-t" x="18" y="181.8">A</text>
+<circle class="elec-sw" cx="110" cy="190" r="3"/><text class="elec-sw-t" x="110" y="191.8">B</text>
+</g><g class="layer" data-layer="plomeria">
+<path class="pl-ln-af" d="M 155 104 L 155 33 L 128 33" fill="none"/>
+<path class="pl-ln-af" d="M 120 29 L 131 29 L 131 293" fill="none"/>
+<rect x="106" y="18" width="22" height="15" fill="#f1f7fb" stroke="#1f7fae" stroke-width="1" stroke-dasharray="2.5 1.5"/>
+<text x="117" y="25" font-size="4.3" fill="#1f7fae" text-anchor="middle">Tanque</text><text x="117" y="30.5" font-size="3.8" fill="#1f7fae" text-anchor="middle">(en el techo)</text>
+<path class="pl-llave" d="M 152.6 94 L 157.4 94 L 152.6 98 L 157.4 98 Z"/>
+<circle class="pl-mk-af" cx="155" cy="106" r="2.6"/>
+<path class="pl-ln-af" d="M 131 42 L 121 42" fill="none"/>
+<path class="pl-ln-af" d="M 131 53 L 121 53" fill="none"/>
+<path class="pl-ln-af" d="M 131 150 L 122 150" fill="none"/>
+<path class="pl-ln-af" d="M 131 202 L 128 202" fill="none"/>
+<path class="pl-ln-af" d="M 131 230 L 117 230" fill="none"/>
+<path class="pl-ln-af" d="M 131 258 L 117 258" fill="none"/>
+<path class="pl-ln-af" d="M 131 92 L 126 92" fill="none"/>
+<path class="pl-ln-af" d="M 131 289 L 133 289 L 133 300" fill="none"/>
+<path class="pl-ln-ac" d="M 126 102 L 137 102 L 137 301" fill="none"/>
+<path class="pl-ln-ac" d="M 137 102 L 137 61 L 121 61" fill="none"/>
+<path class="pl-ln-ac" d="M 137 150 L 133 150" fill="none"/>
+<path class="pl-ln-ac" d="M 137 202 L 134 202" fill="none"/>
+<path class="pl-ln-ac" d="M 137 258 L 130 258" fill="none"/>
+<path class="pl-ln-ac" d="M 137 301 L 133 301 L 133 308" fill="none"/>
+<circle cx="117" cy="97" r="8.5" fill="#fff" stroke="#c0392b" stroke-width="1" stroke-dasharray="2 1.5"/>
+<text x="117" y="98.5" font-size="4" fill="#8a2a20" text-anchor="middle">Term.</text>
+<circle class="pl-mk-af" cx="126" cy="92" r="2.3"/>
+<circle class="pl-mk-ac" cx="126" cy="102" r="2.3"/>
+<path class="pl-llave" d="M 128.6 119 L 133.4 119 L 128.6 123 L 133.4 123 Z"/>
+<path class="pl-llave" d="M 134.6 119 L 139.4 119 L 134.6 123 L 139.4 123 Z"/>
+<path class="pl-llave" d="M 128.6 189 L 133.4 189 L 128.6 193 L 133.4 193 Z"/>
+<path class="pl-llave" d="M 134.6 189 L 139.4 189 L 134.6 193 L 139.4 193 Z"/>
+<path class="pl-llave" d="M 128.5 89.6 L 128.5 94.4 L 132.5 89.6 L 132.5 94.4 Z" transform="translate(-1.5 0)"/>
+<path class="pl-llave" d="M 129 99.6 L 129 104.4 L 133 99.6 L 133 104.4 Z"/>
+<path d="M 98 304 L 145 304 L 145 22" fill="none" stroke="#7a6a55" stroke-width="2"/>
+<rect x="140" y="13" width="10" height="10" fill="#eee7da" stroke="#7a6a55" stroke-width="1.3"/>
+<path d="M 145 13 L 145 4" fill="none" stroke="#7a6a55" stroke-width="2"/>
+<path d="M 142.5 7 L 145 3 L 147.5 7" fill="none" stroke="#7a6a55" stroke-width="1"/>
+<text class="pl-lbl" x="133" y="6" text-anchor="end">al pozo</text>
+<rect class="pl-pp" x="95.5" y="74.5" width="7" height="7"/><path d="M 95.5 74.5 L 102.5 81.5 M 102.5 74.5 L 95.5 81.5" stroke="#7a6a55" stroke-width=".7"/>
+<path d="M 121 46 L 112 46 L 112 78 L 102.5 78" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<path d="M 121 69 L 112 69" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<path d="M 110 103 L 99 103 L 99 81.5" fill="none" stroke="#7a6a55" stroke-width="0.9"/>
+<path d="M 99 74.5 L 99 64 L 141 64" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<path d="M 141 64 L 145 64" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<circle class="pl-mk-af" cx="121" cy="42" r="3"/>
+<circle class="pl-mk-cl" cx="121" cy="49" r="3"/>
+<circle class="pl-mk-af" cx="121" cy="53" r="3"/>
+<circle class="pl-mk-ac" cx="121" cy="61" r="3"/>
+<circle class="pl-mk-cl" cx="121" cy="69" r="3"/>
+<circle class="pl-mk-af" cx="122" cy="150" r="3"/>
+<circle class="pl-mk-ac" cx="133" cy="150" r="3"/>
+<circle class="pl-mk-cl" cx="127" cy="166" r="3"/>
+<path d="M 127 166 L 145 166" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<circle class="pl-mk-af" cx="128" cy="202" r="3"/>
+<circle class="pl-mk-ac" cx="134" cy="202" r="3"/>
+<circle class="pl-mk-cl" cx="131" cy="211" r="3"/>
+<path d="M 131 211 L 145 211" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<circle class="pl-mk-af" cx="117" cy="230" r="3"/>
+<circle class="pl-mk-cl" cx="130" cy="238" r="3.4"/>
+<path d="M 130 238 L 145 238" fill="none" stroke="#7a6a55" stroke-width="1.6"/>
+<circle class="pl-mk-af" cx="117" cy="258" r="3"/>
+<circle class="pl-mk-ac" cx="130" cy="258" r="3"/>
+<circle class="pl-mk-cl" cx="124" cy="268" r="3"/>
+<path d="M 124 268 L 145 268" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<circle class="pl-mk-af" cx="133" cy="300" r="3"/>
+<circle class="pl-mk-ac" cx="133" cy="308" r="3"/>
+<circle class="pl-mk-cl" cx="98" cy="304" r="3.4"/>
+<rect class="pl-pp" x="78.5" y="258.5" width="7" height="7"/><path d="M 78.5 258.5 L 85.5 265.5 M 85.5 258.5 L 78.5 265.5" stroke="#7a6a55" stroke-width=".7"/>
+<path d="M 85.5 262 L 112 262 L 112 268 L 124 268" fill="none" stroke="#7a6a55" stroke-width="1.1"/>
+<circle class="pl-mk-cl" cx="141" cy="224" r="2.2"/>
+<path d="M 141 224 L 153 224 L 153 216 M 151 219 L 153 216 L 155 219" stroke="#7a6a55" stroke-width="0.9" fill="none"/>
+<circle class="pl-num" cx="155" cy="116" r="4.3"/><text class="pl-num-t" x="155" y="117.8">1</text>
+<circle class="pl-num" cx="100" cy="25" r="4.3"/><text class="pl-num-t" x="100" y="26.8">2</text>
+<circle class="pl-num" cx="106" cy="95" r="4.3"/><text class="pl-num-t" x="106" y="96.8">3</text>
+<circle class="pl-num" cx="104" cy="43" r="4.3"/><text class="pl-num-t" x="104" y="44.8">4</text>
+<circle class="pl-num" cx="104" cy="61" r="4.3"/><text class="pl-num-t" x="104" y="62.8">5</text>
+<circle class="pl-num" cx="90" cy="78" r="4.3"/><text class="pl-num-t" x="90" y="79.8">6</text>
+<circle class="pl-num" cx="153" cy="130" r="4.3"/><text class="pl-num-t" x="153" y="131.8">7</text>
+<circle class="pl-num" cx="113" cy="158" r="4.3"/><text class="pl-num-t" x="113" y="159.8">8</text>
+<circle class="pl-num" cx="153" cy="184" r="4.3"/><text class="pl-num-t" x="153" y="185.8">9</text>
+<circle class="pl-num" cx="119" cy="207" r="4.3"/><text class="pl-num-t" x="119" y="208.8">10</text>
+<circle class="pl-num" cx="108" cy="230" r="4.3"/><text class="pl-num-t" x="108" y="231.8">11</text>
+<circle class="pl-num" cx="108" cy="258" r="4.3"/><text class="pl-num-t" x="108" y="259.8">12</text>
+<circle class="pl-num" cx="121" cy="312" r="4.3"/><text class="pl-num-t" x="121" y="313.8">13</text>
+<circle class="pl-num" cx="74" cy="262" r="4.3"/><text class="pl-num-t" x="74" y="263.8">14</text>
+<circle class="pl-num" cx="153" cy="232" r="4.3"/><text class="pl-num-t" x="153" y="233.8">15</text>
+<circle class="pl-num" cx="153" cy="30" r="4.3"/><text class="pl-num-t" x="153" y="31.8">16</text>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span><i style="background:#f2c744;border:1px solid #8a6410;border-radius:50%"></i>Punto de luz (esquemático)</span><span><i style="background:#fff;border:1.5px solid #c9762a"></i>Tomacorriente (esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346;border-radius:50%"></i>Llave (L/A/B, esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346"></i>Extractor (E)</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/bano-lavadero.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+<!--/PLANO-->
 
 <h2 id="galeria">8. Galería (12,50 × 5,00, sin cielorraso)</h2>
 <p class="capnote">Todo por fuera de la pared, atornillado a la estructura del techo (no a la chapa), resistente a la humedad (IP44). Medidas desde el extremo este de la galería. Mesa en el extremo este; asador en el oeste, contra el muro sur del Lavadero. Se alimenta desde adentro: el caño del fondo llega al Lavadero y sale por su muro.</p>
@@ -224,6 +466,24 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Toma zona mesa (IP44, con tapa)</td><td class="num">1</td><td>Pared de la casa, al lado de la corrediza</td><td class="c">0,30</td><td>TUE ext.</td></tr>
 <tr><td class="ck"></td><td>Llave doble <span class="tag">propuesta</span></td><td class="num">1</td><td>Pared de la casa junto a la corrediza, del lado de la galería. Botón 1: luces de la galería · botón 2 (opcional): focos de la tapia este, en combinación con la de la puerta norte del Living</td><td class="c">1,10</td><td>IUG 3</td></tr>
 </table></div>
+<!--PLANO:galeria-->
+<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 669 224" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="194.0" x2="639.0" y2="194.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="14.0" x2="14.0" y2="194.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="14.0" y1="14.0" x2="639.0" y2="14.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="639.0" y1="14.0" x2="639.0" y2="194.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="320.0" y="190.0" font-size="8" fill="#8a877e" text-anchor="middle">pared de la casa</text><text x="164.0" y="172.1" font-size="10" fill="#6a6a63" text-anchor="middle">Galería</text><text x="502.0" y="132.0" font-size="9" fill="#6a6a63" text-anchor="middle">Asador</text><g class="layer active" data-layer="amoblamiento"><rect x="109.0" y="81.5" width="110.0" height="45.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="3.1"/><rect x="117.1" y="132.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="156.2" y="132.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="195.2" y="132.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="117.1" y="52.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="156.2" y="52.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="195.2" y="52.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="80.3" y="92.8" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="225.9" y="92.8" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="449.5" y="159.0" width="45.0" height="35.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="4.7"/><rect x="500.0" y="169.0" width="55.0" height="25.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/></g><g class="layer" data-layer="cotas">
+<line class="dim" x1="14" y1="200" x2="639" y2="200"/><line class="dimt" x1="14" y1="197.5" x2="14" y2="202.5"/><line class="dimt" x1="639" y1="197.5" x2="639" y2="202.5"/><text class="dt" x="326.5" y="211">12.50</text>
+<line class="dim" x1="646" y1="14" x2="646" y2="194"/><line class="dimt" x1="643.5" y1="194" x2="648.5" y2="194"/><line class="dimt" x1="643.5" y1="14" x2="648.5" y2="14"/><text class="dt" x="650.5" y="104" transform="rotate(-90 650.5 104)">5.00</text>
+</g><g class="layer" data-layer="electricidad">
+<circle class="elec-luz" cx="164" cy="108" r="3" style="stroke:#8d6e63;stroke-width:1.4"><title>Luz sobre la mesa — IUG 3</title></circle>
+<circle class="elec-luz" cx="476" cy="108" r="3" style="stroke:#8d6e63;stroke-width:1.4"><title>Luz del asador (más potente) — IUG 3</title></circle>
+<rect class="elec-toma" x="495" y="147" width="6" height="6" style="stroke:#546e7a"><title>Toma del asador (1,10 m, IP44) — TUE exterior</title></rect>
+<rect class="elec-toma" x="507" y="147" width="6" height="6" style="stroke:#546e7a"><title>Toma del asador (1,10 m, IP44) — TUE exterior</title></rect>
+<rect class="elec-toma" x="158.5" y="186" width="6" height="6" style="stroke:#546e7a"><title>Toma zona mesa (0,30 m, IP44), junto a la corrediza — TUE exterior</title></rect>
+<circle class="elec-sw" cx="34" cy="189" r="3.4" stroke-dasharray="2 1.4"><title>Llave doble junto a la corrediza (1,10 m): galería · tapia — IUG 3</title></circle><text class="elec-sw-t" x="34" y="190.8">2</text>
+</g><g class="layer" data-layer="plomeria">
+<circle class="pl-mk-af" cx="520" cy="188" r="3.5"/><circle class="pl-mk-cl" cx="535" cy="188" r="3.5"/>
+<text class="pl-lbl" x="527" y="208">Paso de cañería (agua fría) — cruza desde el Lavadero</text>
+<text class="pl-lbl" x="527" y="174">Bacha (mesada asador)</text>
+<circle cx="572" cy="184" r="8" fill="#fff" stroke="#2e2e2b" stroke-width="1.1"/><text x="572" y="187.5" font-size="9.5" font-weight="700" fill="#2e2e2b" text-anchor="middle">20</text>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #8d6e63;width:9px;height:9px"></i>IUG 3 · luces exteriores</span><span><i style="background:#fff;border:2px solid #546e7a;width:9px;height:9px"></i>TUE · tomas exteriores</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/galeria.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+<!--/PLANO-->
 
 <h2 id="tapia">9. Tapia este (4 focos bidireccionales)</h2>
 <p class="capnote">Focos que ya están; falta marcar las posiciones. Van por fuera, IP65, repartidos a lo largo de la tapia este (retiro de 4,50 m).</p>
@@ -244,7 +504,7 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Aplique bidireccional entre ventanas (IP65)</td><td class="num">1</td><td>Muro norte, centrado entre las ventanas de Hab. 2 y Hab. 3, sobre el panel de piedra. El centro cae en el ladrillo, pegado a una columna de hormigón: <b>aplique de superficie; no calar la columna</b></td><td class="c">1,50 m (mitad de la ventana: alféizar 0,90 + 0,60)</td><td>IUG 3</td></tr>
 <tr><td class="ck"></td><td>Llave</td><td class="num">—</td><td>Botón 2 de la llave doble de la puerta norte del Living: prende los 2 apliques junto con los focos de la tapia este. No lleva llave nueva</td><td class="c">1,10</td><td>IUG 3</td></tr>
 <tr><td class="ck"></td><td>Cables y caños</td><td class="num">—</td><td>Caño embutido en el muro, del lado exterior (se tapa con el revoque), desde el pase del aire del Living hasta cada caja. Entra a la casa por ese pase y sigue al tablero. Marcar el recorrido y dejar los caños antes del revoque exterior</td><td class="c">—</td><td>IUG 3</td></tr>
-<tr><td class="ck"></td><td>Caño que ya salió sobre el dintel</td><td class="num">1</td><td>Es el caño de las luces exteriores del frente: se usa, no se sella. Sale sobre el dintel, entre la puerta y la ventana de Hab. 2. Que Daniel confirme por dónde llega y desde ahí reparta a la luz de la puerta y al aplique del medio</td><td class="c">—</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Caño que ya salió sobre el dintel</td><td class="num">1</td><td>Es el caño de las luces exteriores del frente: se usa, no se sella. Sale sobre el dintel, entre la puerta y la ventana de Hab. 2. Que el electricista confirme por dónde llega y desde ahí reparta a la luz de la puerta y al aplique del medio</td><td class="c">—</td><td>IUG 3</td></tr>
 </table></div>
 <p class="capnote">Suman 2 bocas a IUG 3 (queda en 8 con la galería y la tapia). Opcional: fotocélula o sensor de movimiento en el aplique de la puerta, para que se prenda solo de noche.</p>
 

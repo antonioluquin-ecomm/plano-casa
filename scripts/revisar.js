@@ -70,6 +70,18 @@ const prohibidos = [
 ];
 for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(f, msg);
 
+// ---------- 4. planos de electricidad al día ----------
+{
+  const amb = require('./electricidad-ambientes');
+  for (const n of Object.keys(amb.AMBIENTES)) {
+    const act = read('ambientes/' + n + '.html');
+    if (amb.construir(n, act) !== act) fail('ambientes/' + n + '.html', 'la capa de electricidad quedó desactualizada: correr node scripts/electricidad-ambientes.js y node scripts/planos-electricidad.js');
+  }
+  const { construir } = require('./planos-electricidad');
+  const actual = read('electricidad.html');
+  if (construir(actual) !== actual) fail('electricidad.html', 'los planos quedaron desactualizados: correr node scripts/planos-electricidad.js');
+}
+
 // ---------- resultado ----------
 if (problems.length) {
   console.log(`Se encontraron ${problems.length} problemas en ${pages.length} páginas:\n`);
