@@ -58,7 +58,7 @@ const AMBIENTES = {
     { t: 'toma', xe: 3.5 - D, ys: 6.42, c: 'TUG1', tip: 'Toma de reserva (0,30 m), entre el mueble de TV y la puerta norte — TUG 1' },
     { t: 'aire', xe: 1.25, ys: 7.7 - 0.1, c: 'AC6', tip: 'Caja del aire 6000 fg, arriba de la ventana — TUE' },
     { t: 'llave', xe: 3.1, ys: D, n: 3, tip: 'Llave triple de entrada (1,10 m), del lado oeste de la corrediza, hacia la Cocina: 1 ventilador del Comedor · 2 luz del medio (combinación) · 3 ventilador del Living (combinación) — IUG 1' },
-    { t: 'llave', xe: 2.25, ys: 7.7 - D, n: 3, q: true, tip: 'Llave triple, puerta norte (1,10 m): ventilador del Living (combinación) · luz del medio (combinación) · tapia y frente — IUG 1 + IUG 3' },
+    { t: 'llave', xe: 2.25, ys: 7.7 - D, n: 3, tip: 'Llave triple, puerta norte (1,10 m): ventilador del Living (combinación) · luz del medio (combinación) · tapia y frente — IUG 1 + IUG 3' },
   ] },
   'cocina': { items: [
     { t: 'luz', px: [64, 89], c: 'IUG1', tip: 'Luz central — IUG 1' },
