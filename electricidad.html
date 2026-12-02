@@ -53,6 +53,18 @@ p{font-size:13px;line-height:1.65}
 .pl-leg .m{background:#eae6da;border:1px solid #a39d87}
 @media print{.pl:not([open]) .pl-in{display:block}.pl summary{display:none}}
 .tablewrap{overflow-x:auto}
+details.mas{margin-top:3px}
+details.ubicarse{margin:12px 0 4px}
+details.mas>summary{cursor:pointer;font-size:11.5px;color:#55534c;list-style:none;display:inline-block;padding:1px 7px;border:1px solid #d8d5cb;border-radius:10px;background:#faf9f5}
+details.mas>summary::-webkit-details-marker{display:none}
+details.mas>summary:hover{background:#f0eee6}
+details.mas[open]>summary{background:#eceae1}
+details.mas>div{margin-top:5px;padding:7px 10px;background:#f8f6f0;border-left:3px solid #d8d5cb;border-radius:0 5px 5px 0;font-size:12.5px;line-height:1.6;color:#3d3c38}
+p.capnote+details.mas{margin-top:6px}
+details.warn>summary{cursor:pointer;list-style:none}
+details.warn>summary::-webkit-details-marker{display:none}
+details.warn .mas-hint{font-size:11.5px;color:#7a6a3c;margin-left:6px}
+details.warn[open] .mas-hint{display:none}
 .toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 16px;font-size:12.5px;color:#6a6a63}
 .toolbar button{padding:6px 12px;border:1px solid #d8d5cb;border-radius:6px;background:#fff;cursor:pointer;font-size:12.5px;color:#55534c;font-family:inherit}
 .toolbar button:hover{background:#f4f2ec}
@@ -70,41 +82,137 @@ p{font-size:13px;line-height:1.65}
 .crumb a{color:#6a6a63}
 @media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
 @media print{.gnav,.crumb{display:none!important}}
+
+/* ---- marcas y celular ---- */
+td.ck input.chk{width:16px;height:16px;margin:0;vertical-align:-3px;cursor:pointer;accent-color:#4f8a2b}
+td.ck.js:before{display:none}
+tr.hecho td:not(.ck){opacity:.5}
+tr.hecho td:nth-child(2){text-decoration:line-through}
+.toolbar .cont{font-size:12.5px;color:#6a6a63;margin-left:4px}
+@media (max-width:700px){
+  body{padding:8px;font-size:15px}
+  .sheet{padding:12px;border-radius:8px}
+  h1{font-size:19px}
+  h2{font-size:17px;margin-top:26px;scroll-margin-top:64px}
+  p,.capnote,.lead li,ol.pasos li,.warn,.ok{font-size:14px}
+  .gnav{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;font-size:13px}
+  .gnav .g{flex-wrap:nowrap;border-left:0;padding-left:0;width:auto}
+  .toolbar button{padding:10px 14px;font-size:14px}
+  .toolbar .cont{width:100%;font-size:13.5px;margin:2px 0 0}
+  .toc{position:sticky;top:0;z-index:30;background:#fffffe;border-bottom:1px solid #e6e3da;white-space:nowrap;overflow-x:auto;margin:10px -12px 0;padding:8px 12px;line-height:1}
+  .toc a{display:inline-block;padding:8px 12px;border:1px solid #d8d5cb;border-radius:18px;margin-right:6px;background:#faf9f5;font-size:13.5px;text-decoration:none}
+  details.mas>summary{padding:6px 12px;font-size:13px}
+  details.mas>div{font-size:14px}
+  details.pl>summary{padding:12px;font-size:14px}
+  details.warn>summary{padding:4px 0;font-size:14px}
+  td.ck input.chk{width:26px;height:26px}
+  .tablewrap{overflow-x:visible}
+
+  table.cards,table.cards tbody,table.cards tr,table.cards td,table.cards th,
+  table.stack,table.stack tbody,table.stack tr,table.stack td,table.stack th{display:block;border:0;padding:0;width:auto}
+  table.cards tr.hd,table.stack tr.hd{display:none}
+  table.cards tr,table.stack tr{position:relative;background:#fff;border:1px solid #e3e0d7;border-radius:10px;padding:10px 12px;margin:8px 0}
+  table.cards tr{padding-left:48px}
+  table.stack tr.hasck{padding-left:48px}
+  table.cards tr.grp{background:none;border:0;padding:6px 0 0;margin:16px 0 2px}
+  table.cards tr.grp td{background:none;font-size:13px;letter-spacing:.04em;text-transform:uppercase;color:#6a6a63}
+  td.ck{position:absolute;left:12px;top:11px;width:28px;background:none}
+  table.cards td.ttl{font-size:15.5px;font-weight:700;line-height:1.35;padding-right:46px}
+  table.cards td.num{position:absolute;right:10px;top:9px;background:#23231f;color:#fff;border-radius:14px;min-width:24px;padding:2px 9px;font-size:13px;text-align:center}
+  table.cards td.ttl+td.num+td{font-size:14px;line-height:1.5;margin-top:5px;color:#3d3c38}
+  table.cards td.alt,table.cards td.circ{display:inline-block;font-size:12.5px;background:#f4f2ec;border-radius:6px;padding:3px 9px;margin:9px 6px 0 0;white-space:normal;text-align:left}
+  table.cards td.alt:before{content:"Altura  ";color:#6a6a63}
+  table.cards td.circ:before{content:"Circuito  ";color:#6a6a63}
+  table.stack td.ttl{font-weight:700;font-size:15.5px;margin-bottom:4px}
+  table.stack td{font-size:14px;line-height:1.5;margin-top:3px}
+  table.stack td:not(.ttl):not(.ck)[data-label]:before{content:attr(data-label) ": ";font-weight:600;color:#6a6a63}
+  table.stack tr.tot,table.stack tr:last-child th{background:#f8f6f0}
+}
+@media print{.toc{position:static}}
+
+/* ---- tanda 1: símbolos, colores y celular ---- */
+.sym{display:inline-block;width:18px;height:18px;vertical-align:-3px;margin-right:7px}
+.sym svg{width:100%;height:100%;display:block}
+.cnt{display:inline-block;margin-left:10px;font-size:12px;font-weight:600;color:#6a6a63;background:#f0eee6;border-radius:10px;padding:1px 9px;vertical-align:2px}
+.cnt.ok{background:#e6f0da;color:#27500a}
+.volver,.barra,#btnMas{display:none}
+@media (max-width:700px){
+  .gnav{display:none}
+  .volver{display:block;font-size:13.5px;color:#6a6a63;text-decoration:none;margin:2px 0 8px}
+  #btnMas{display:inline-block}
+  .toolbar button.sec{display:none}
+  .toolbar.abierta button.sec{display:inline-block}
+  .toolbar .cont{display:none}
+  body{padding-bottom:76px}
+  .barra{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:40;background:#23231f;color:#fff;justify-content:space-between;align-items:center;padding:0 14px;min-height:56px;font-size:14.5px}
+  .barra a{color:#fff;text-decoration:none;font-weight:600;padding:16px 8px}
+  .barra span{font-weight:600}
+  .toc a{padding:12px 14px;font-size:14px}
+  details.mas>summary{padding:11px 16px;font-size:14px;min-height:22px}
+  details.pl>summary,details.warn>summary{min-height:40px}
+  table.cards tr{border-left:6px solid var(--c,#e3e0d7)}
+  table.cards td.alt,table.cards td.circ{font-size:14px;color:#23231f;background:#eeece3;padding:5px 11px}
+  table.cards td.alt:before,table.cards td.circ:before{color:#55534c}
+  table.cards td.num.uno{display:none}
+  table.cards td.num[data-n]{font-size:0}
+  table.cards td.num[data-n]:after{content:"×" attr(data-n);font-size:14px}
+  td.ck{top:13px}
+  table.stack td.c{white-space:normal;text-align:left}
+}
+@media print{.barra,.volver,#btnMas,.cnt{display:none!important}}
 </style></head><body><div class="wrap">
 <nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<a class="volver" href="index.html">← Volver al sitio</a>
 <h1>Electricidad — hoja para el electricista</h1>
 <div class="sub">Dónde va cada luz, llave, toma y caja de aire, ambiente por ambiente, con medidas para marcar en obra. Para imprimir y llevar.</div>
 
 <div class="toolbar">
-  <button type="button" id="btnImprimir">Imprimir / Guardar PDF</button>
+  <button type="button" id="btnMas">⋯ Más opciones</button>
+  <button type="button" class="sec" id="btnImprimir">Imprimir / Guardar PDF</button>
+  <button type="button" class="sec" id="btnAbrir">Abrir todos los detalles</button>
+  <button type="button" class="sec" id="btnBorrar">Borrar marcas</button>
+  <span class="cont" id="cont"></span>
+  <button type="button" class="sec" id="btnCerrar">Cerrar todos</button>
 </div>
 
 <div class="sheet">
+<div class="toc">Ir a: <a href="#orden">Orden</a> · <a href="#tablero">Tablero</a> · <a href="#living">Living-Comedor</a> · <a href="#cocina">Cocina</a> · <a href="#hab1">Hab. 1</a> · <a href="#hab2">Hab. 2</a> · <a href="#hab3">Hab. 3</a> · <a href="#pasillo">Pasillo</a> · <a href="#humedo">Baño, Antebaño, Lavadero</a> · <a href="#galeria">Galería</a> · <a href="#tapia">Tapia este</a> · <a href="#frente">Frente norte</a> · <a href="#mecanismos">Mecanismos</a> · <a href="#totales">Totales</a></div>
 
-<h2>Para ubicarse</h2>
-<div class="lead"><ul>
+<details class="mas ubicarse"><summary>Para ubicarse: puntos cardinales, medidas y alturas</summary><div class="lead"><ul>
 <li><b>Puntos cardinales:</b> <b>norte</b> = calle y garage · <b>sur</b> = galería · <b>este</b> = retiro grande de 4,50 m (ventanas del Living) · <b>oeste</b> = retiro chico de 1,50 m (sector húmedo, Hab. 3).</li>
 <li><b>Medidas:</b> todas a eje de muro, desde la pared que se nombra. Si se mide desde la cara de la pared, restar ~7 cm.</li>
 <li><b>Alturas</b> (del piso terminado): llaves <b>1,10 m</b> · tomas comunes <b>~0,30 m</b> · tomas sobre mesada <b>~1,10 m</b> · cajas de aire acondicionado <b>~2,20 m</b> (lo confirma el instalador del aire).</li>
 <li><b>Qué se marca ahora:</b> llaves, tomas, cajas de aire, extractor y tablero — lo que rompe pared. Los spots van en el cielorraso de Durlock: se anotan ahora (o se marcan en el piso) y se colocan cuando esté la estructura.</li>
 <li><b>Circuitos:</b> IUG = luces · TUG = tomas comunes · TUE = toma de uso especial, con circuito propio (ver <a href="instructivo-electrica.html">instructivo</a> · Instalación eléctrica · Circuitos).</li>
-</ul></div>
+</ul></div></details>
 
-<div class="warn"><b>Dos cosas para decidir antes de marcar.</b><br>
-<b>1. Llave de Hab. 3:</b> va pegada al marco de la puerta, del lado oeste, pero el ropero arranca a ~7 cm del marco y la taparía. Opciones: achicar o correr el ropero 10–15 cm, o dejar la llave pegada al marco.<br>
-<b>2. Llaves del Living-Comedor y de la Galería:</b> no estaban definidas en el proyecto. Las de esta hoja son una propuesta (marcadas <span class="tag">propuesta</span>) — confirmarlas.</div>
+<details class="warn pend" id="pendientes"><summary><b>Pendientes para definir con el electricista (11)</b> <span class="mas-hint">tocar para ver la lista</span></summary>
+<ol style="margin:6px 0 0;padding-left:20px">
+<li><b>Llave de Hab. 3:</b> va pegada al marco de la puerta, del lado oeste, pero el ropero arranca a ~7 cm del marco y la taparía. Opciones: achicar o correr el ropero 10–15 cm, o dejar la llave pegada al marco.</li>
+<li><b>Llaves del Living-Comedor, de la Galería y del Pasillo:</b> no estaban definidas en el proyecto; son una propuesta (marcadas <span class="tag">propuesta</span>).</li>
+<li><b>Luz del medio del Living (3 puntos):</b> definir cuál de las tres cajas (entrada sur, puerta norte, pasillo) lleva la llave intermedia y cuáles las de combinación. Cada combinación pide dos cables viajeros más (ver <a href="#mecanismos">Mecanismos</a>).</li>
+<li><b>Luces del frente norte:</b> por dónde llegan los cables. Hay un caño que ya salió sobre el dintel y también se habló del pase del aire del Living; definir cuál se usa y si se alimentan desde el tablero o desde la llave del muro norte (ver 10. Frente norte).</li>
+<li><b>Caja del aire del Living:</b> altura exacta (~2,25 m) según la viga que hay arriba de la ventana; medir antes de fijarla.</li>
+<li><b>Tablero:</b> con unos 15 circuitos, los 24 módulos quedan con poca reserva. Confirmar la carga total y la sección de la acometida.</li>
+<li><b>Pileta (15 m²):</b> no figura en esta hoja. Definir si lleva bomba, luces o tomas y, si es así, circuito y caño (hoy solo hay un caño de reserva).</li>
+<li><b>Baja tensión:</b> TV, internet, timbre, portero y cámaras. Definir si se dejan caños de datos o de coaxial antes del revoque.</li>
+<li><b>Tapia este:</b> posiciones y altura de los 4 focos, y si van en el IUG 3 con la galería o separados.</li>
+<li><b>Luz de la mesa del Comedor:</b> el ventilador reemplaza al colgante. Si se hace el cajón de luz de la ficha del Living, dejar un caño de reserva y una llave con dimmer.</li>
+<li><b>Ventiladores:</b> código distinto en cada uno, prueba de arranque antes de cerrar el cielorraso y diferencial de la caja norte (ver <a href="instructivo-verificar.html">Puntos a verificar</a>).</li>
+</ol>
+<div style="margin-top:8px;font-size:12px;color:#6a6a63">Marcas de las tablas: <span class="tag">propuesta</span> = no estaba en el proyecto, a confirmar · <span class="tag">a definir</span> = falta decidir la posición o el detalle · <span class="tag">opcional</span> = se hace solo si se quiere.</div></details>
 
 <div class="ok"><b>Circuitos:</b> el <a href="circuitos.html">plano de circuitos</a> muestra el recorrido de cada uno desde el tablero hasta cada boca, con un color por circuito, y el esquema unifilar del tablero.</div>
 
-<div class="toc">Ir a: <a href="#orden">Orden</a> · <a href="#tablero">Tablero</a> · <a href="#living">Living-Comedor</a> · <a href="#cocina">Cocina</a> · <a href="#hab1">Hab. 1</a> · <a href="#hab2">Hab. 2</a> · <a href="#hab3">Hab. 3</a> · <a href="#pasillo">Pasillo</a> · <a href="#humedo">Baño, Antebaño, Lavadero</a> · <a href="#galeria">Galería</a> · <a href="#tapia">Tapia este</a> · <a href="#frente">Frente norte</a> · <a href="#totales">Totales</a></div>
+
 
 <h2 id="orden">Orden para marcar</h2>
 <ol class="pasos">
 <li><b>Tablero</b> primero: de ahí salen todos los caños.</li>
 <li><b>Sector húmedo</b> (Lavadero, Antebaño, Baño) junto con las canaletas de plomería de la pared oeste — el albañil rompe una sola vez (ver <a href="plomeria.html">hoja del plomero</a>).</li>
 <li><b>Cocina</b>: los tomas sobre mesada y la llave de la tira LED dependen de la altura de la mesada y del salpicadero.</li>
-<li><b>Dormitorios, Living-Comedor y Pasillo.</b></li>
-<li><b>Bajadas desde el cielorraso:</b> cada llave necesita su caño que sube hasta el entretecho, donde se reparte a los spots.</li>
+<li><b>Dormitorios, Living-Comedor y Pasillo.</b> En el Living-Comedor, antes de cerrar el cielorraso: un travesaño de madera fijado a los tirantes y una caja para ventilador en cada uno de los dos puntos de los ventiladores.</li>
+<li><b>Bajadas desde el cielorraso:</b> cada llave necesita su caño que sube hasta el entretecho, donde se reparte a los spots y a los ventiladores. Las llaves de combinación llevan además dos cables viajeros hasta la otra caja (ver <a href="#mecanismos">Mecanismos</a>).</li>
 <li><b>Frente norte</b> (2 apliques): marcar las dos cajas y el recorrido de los caños en el muro, por el lado de afuera, hasta el pase del aire del Living. Antes del revoque exterior.</li>
 <li><b>Galería</b> al final: todo va por fuera de la pared. El garage queda aparte: ya tiene su instalación propia.</li>
 </ol>
@@ -136,20 +244,20 @@ p{font-size:13px;line-height:1.65}
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr class="grp"><td colspan="6">Comedor</td></tr>
-<tr><td class="ck"></td><td>Ventilador de techo con luz — Comedor (reemplaza al colgante)</td><td class="num">1</td><td>A 1,75 m del muro este y 1,50 m del muro sur (centro de la mesa). Sin dimmer de pared: la luz se regula con el control remoto. Ver aviso abajo</td><td class="c">techo</td><td>IUG 1</td></tr>
+<tr><td class="ck"></td><td>Ventilador del Comedor</td><td class="num">1</td><td>A 1,75 m del muro este y 1,50 m del muro sur (centro de la mesa)<details class="mas"><summary>ver detalle</summary><div>Ventilador de techo con luz; reemplaza al colgante. Sin dimmer de pared: la luz se regula con el control remoto. Fijación y cableado: ver "Ventiladores" abajo.</div></details></td><td class="c">techo</td><td>IUG 1</td></tr>
 <tr><td class="ck"></td><td>Toma (aparador)</td><td class="num">1</td><td>Muro este, bajo la ventana, a ~1,75 m del muro sur</td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr><td class="ck"></td><td>Toma general</td><td class="num">1</td><td>Muro sur, tramo al este de la corrediza, a ~0,40 m del rincón</td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr class="grp"><td colspan="6">Medio (paso entre Comedor y Living)</td></tr>
-<tr><td class="ck"></td><td>Luz central</td><td class="num">1</td><td>A 1,75 m del muro este y ~3,55 m del muro sur (entre la mesa y el sillón, frente al paso a la Cocina y al pasillo)</td><td class="c">techo</td><td>IUG 1</td></tr>
+<tr><td class="ck"></td><td>Luz central</td><td class="num">1</td><td>A 1,75 m del muro este y ~3,55 m del muro sur<details class="mas"><summary>ver detalle</summary><div>Entre la mesa y el sillón, frente al paso a la Cocina y al pasillo.</div></details></td><td class="c">techo</td><td>IUG 1</td></tr>
 <tr class="grp"><td colspan="6">Living</td></tr>
-<tr><td class="ck"></td><td>Ventilador de techo con luz — Living</td><td class="num">1</td><td>A 1,75 m del muro este y ~5,55 m del muro sur (sobre la mesa ratona, frente al sillón). Ver aviso abajo</td><td class="c">techo</td><td>IUG 1</td></tr>
-<tr><td class="ck"></td><td>Caja del aire acondicionado (6000 fg)</td><td class="num">1</td><td>Muro norte, centrada arriba de la ventana (a ~1,25 m del muro este). El dintel está a 2,10 m: el equipo entra entre el dintel y el cielorraso de 2,60 — confirmarlo con el instalador. Condensadora afuera, en el muro este cerca del rincón noreste (no en el frente): la línea frigorífica cruza el muro este por un pase corto</td><td class="c">~2,25</td><td>TUE</td></tr>
-<tr><td class="ck"></td><td>Toma TV / audio</td><td class="num">1</td><td>Muro oeste, a ~5,55 m del muro sur, detrás del mueble. Conviene doble + caja para TV/internet</td><td class="c">0,30</td><td>TUG 1</td></tr>
+<tr><td class="ck"></td><td>Ventilador del Living</td><td class="num">1</td><td>A 1,75 m del muro este y ~5,55 m del muro sur<details class="mas"><summary>ver detalle</summary><div>Ventilador de techo con luz, sobre la mesa ratona, frente al sillón. Fijación y cableado: ver "Ventiladores" abajo.</div></details></td><td class="c">techo</td><td>IUG 1</td></tr>
+<tr><td class="ck"></td><td>Caja del aire acondicionado (6000 fg)</td><td class="num">1</td><td>Muro norte, centrada arriba de la ventana (a ~1,25 m del muro este)<details class="mas"><summary>ver detalle</summary><div>El dintel está a 2,10 m: el equipo entra entre el dintel y el cielorraso de 2,60 — confirmarlo con el instalador. Condensadora afuera, en el muro este cerca del rincón noreste (no en el frente): la línea frigorífica cruza el muro este por un pase corto.</div></details></td><td class="c">~2,25</td><td>TUE</td></tr>
+<tr><td class="ck"></td><td>Toma TV / audio</td><td class="num">1</td><td>Muro oeste, a ~5,55 m del muro sur, detrás del mueble<details class="mas"><summary>ver detalle</summary><div>Conviene doble + caja para TV/internet.</div></details></td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr><td class="ck"></td><td>Tomas del sillón</td><td class="num">2</td><td>Muro este, a ~4,30 m y a ~6,75 m del muro sur (uno a cada lado del sillón)</td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr><td class="ck"></td><td>Toma de reserva</td><td class="num">1</td><td>Muro oeste, a ~4,60 m del muro sur (pasado el paso al pasillo, que ocupa de 3,00 a 4,20 m)</td><td class="c">0,30</td><td>TUG 1</td></tr>
 <tr class="grp"><td colspan="6">Llaves <span class="tag">propuesta</span></td></tr>
-<tr><td class="ck"></td><td>Llave triple — entrada</td><td class="num">1</td><td>Muro sur, del lado oeste de la corrediza (hacia la Cocina, cerca de la mesada), en el tramo de muro que no tapa la hoja al abrir. Botón 1 (el más cercano a la corrediza): ventilador del Comedor · botón 2: luz del medio, en combinación con la llave de la puerta norte y con la del pasillo · botón 3: ventilador del Living, en combinación con la llave de la puerta norte. Llave común, sin dimmer: da o corta la corriente; la velocidad y la luz de cada ventilador se manejan con su control</td><td class="c">1,10</td><td>IUG 1</td></tr>
-<tr><td class="ck"></td><td>Llave triple — puerta norte</td><td class="num">1</td><td>Muro norte, tramo de 0,50 m entre la ventana y la puerta (a ~2,25 m del muro este). Botón 1: ventilador del Living, en combinación con el botón 3 de la entrada · botón 2: luz del medio, en combinación con la entrada y el pasillo · botón 3: focos de la tapia este y los 2 apliques del frente (ver 10. Frente norte)</td><td class="c">1,10</td><td>IUG 1 + IUG 3</td></tr>
+<tr><td class="ck"></td><td>Llave triple — entrada</td><td class="num">1</td><td>Muro sur, lado oeste de la corrediza (hacia la Cocina)<details class="mas"><summary>ver detalle</summary><div>Cerca de la mesada, en el tramo de muro que no tapa la hoja al abrir.<br><b>Botón 1</b> (el más cercano a la corrediza): ventilador del Comedor.<br><b>Botón 2:</b> luz del medio, en combinación con la llave de la puerta norte y con la del pasillo.<br><b>Botón 3:</b> ventilador del Living, en combinación con la llave de la puerta norte.<br>Llave común, sin dimmer: da o corta la corriente; la velocidad y la luz de cada ventilador se manejan con su control.</div></details></td><td class="c">1,10</td><td>IUG 1</td></tr>
+<tr><td class="ck"></td><td>Llave triple — puerta norte</td><td class="num">1</td><td>Muro norte, entre la ventana y la puerta (a ~2,25 m del muro este)<details class="mas"><summary>ver detalle</summary><div>Tramo de 0,50 m.<br><b>Botón 1:</b> ventilador del Living, en combinación con el botón 3 de la entrada.<br><b>Botón 2:</b> luz del medio, en combinación con la entrada y el pasillo.<br><b>Botón 3:</b> focos de la tapia este y los 2 apliques del frente (ver 10. Frente norte).</div></details></td><td class="c">1,10</td><td>IUG 1 + IUG 3</td></tr>
 </table></div>
 <!--PLANO:living-->
 <details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 219 429" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="14.0" y2="64.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="139.0" x2="14.0" y2="239.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="314.0" x2="14.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="64.0" x2="14.0" y2="139.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="14.0" y1="239.0" x2="14.0" y2="314.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="14.0" y1="14.0" x2="51.5" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="151.5" y1="14.0" x2="189.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="51.5" y1="14.0" x2="151.5" y2="14.0" stroke="#1f7fae" stroke-width="2.2"/><line x1="189.0" y1="224.0" x2="189.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="189.0" y1="164.0" x2="189.0" y2="224.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="200" y="191" font-size="6" fill="#6a6a63" text-anchor="middle">Pasillo</text><path d="M 192 196 L 207 196 M 203 193 L 207 196 L 203 199" stroke="#6a6a63" stroke-width="1" fill="none"/><line x1="14.0" y1="399.0" x2="39.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="114.0" y1="399.0" x2="139.0" y2="399.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="39.0" y1="399.0" x2="114.0" y2="399.0" stroke="#1f7fae" stroke-width="3.2"/><line x1="189.0" y1="399.0" x2="189.0" y2="349.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 189.0 349.0 A 50.0 50.0 0 0 1 139.0 399.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><line x1="14.0" y1="164.0" x2="189.0" y2="164.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="101.5" y="42.1" font-size="10" fill="#6a6a63" text-anchor="middle">Comedor</text><text x="101.5" y="282.8" font-size="10" fill="#6a6a63" text-anchor="middle">Living</text><g class="layer active" data-layer="amoblamiento"><rect x="79.05" y="49.0" width="45.0" height="80.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="3.1"/><rect x="90.35" y="20.2" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="90.35" y="135.3" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="50.25" y="60.9" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="50.25" y="101.5" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="130.25" y="60.9" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="130.25" y="101.5" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="20.2" y="240.6" width="45.0" height="100.0" fill="#e3ecf2" stroke="#8fb0c4" stroke-width="1.3" rx="4.7"/><rect x="85.9" y="279.3" width="40.0" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="3.1"/><rect x="169.0" y="261.8" width="20.0" height="60.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="60.5" y="391.0" width="32.0" height="6.0" fill="#e3ecf2" stroke="#1f7fae" stroke-width="1.3"/><text x="76.5" y="386.0" font-size="8" fill="#1f7fae" font-weight="600" text-anchor="middle">A/C</text><rect x="21.0" y="391.0" width="15.0" height="6.0" fill="#2e2e2b"/><text x="21.0" y="387.0" font-size="7" fill="#2e2e2b" font-weight="600">TG</text></g><g class="layer" data-layer="cotas">
@@ -172,14 +280,25 @@ p{font-size:13px;line-height:1.65}
 <circle class="elec-sw" cx="126.5" cy="394.5" r="3.4" stroke-dasharray="2 1.4"><title>Llave triple, puerta norte (1,10 m): ventilador del Living (combinación) · luz del medio (combinación) · tapia y frente — IUG 1 + IUG 3</title></circle><text class="elec-sw-t" x="126.5" y="396.3">3</text>
 </g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #c99700;width:9px;height:9px"></i>IUG 1 · luces zona social</span><span><i style="background:#fff;border:2px solid #1e88e5;width:9px;height:9px"></i>TUG 1 · tomas zona social</span><span><i style="background:#fff;border-radius:2px;border:2px solid #6a1b9a;width:9px;height:9px"></i>TUE · aire 6000 fg</span><span><i style="background:#fff;border:2px solid #c99700;border-radius:50%;width:11px;height:11px"></i>Ventilador de techo con luz</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/living-comedor.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
 <!--/PLANO-->
-<p class="capnote">Tres puntos en todo el ambiente: ventilador del Comedor, luz del medio y ventilador del Living. <b>Ventiladores (Gadnic VENTLUZ30, retráctil con luz LED y control remoto):</b> cada uno se fija al cielorraso con un herraje de 4 tornillos largos, que <b>tiene que ir en madera o estructura, no en el Durlock</b>: dejar un travesaño de madera fijado a los tirantes en cada punto, y una caja que aguante ventilador, antes de cerrar el cielorraso. Llega una sola alimentación a cada uno (fase, neutro y tierra); el receptor va adentro. No poner dimmer de pared. Confirmar con el manual la altura total y el cableado. El de la mesa del Comedor reemplaza al colgante: la luz de la mesa queda por definir. <b>Combinaciones:</b> el ventilador del Living se prende y apaga desde la entrada (sur) y desde la puerta norte. La luz del medio, desde la entrada, la puerta norte y el pasillo (tres puntos: dos llaves de combinación y una intermedia). Cada combinación pide dos cables viajeros más entre las cajas, además del caño de cada llave: definirlo antes de marcar. El tablero general también va en este ambiente, en el rincón noreste (ver 0. Tablero).</p>
+<p class="capnote">Tres puntos de luz en todo el ambiente: ventilador del Comedor, luz del medio y ventilador del Living. El tablero general también va acá, en el rincón noreste (ver 0. Tablero).</p>
+<details class="mas"><summary>Ventiladores: fijación y cableado</summary><div>
+<b>Modelo:</b> Gadnic VENTLUZ30, retráctil con luz LED y control remoto.<br>
+<b>Fijación:</b> cada uno se fija con un herraje de 4 tornillos largos, que <b>tiene que ir en madera o estructura, no en el Durlock</b>. Dejar un travesaño de madera fijado a los tirantes en cada punto, y una caja que aguante ventilador, antes de cerrar el cielorraso.<br>
+<b>Cableado:</b> llega una sola alimentación a cada uno (fase, neutro y tierra); el receptor va adentro. No poner dimmer de pared.<br>
+<b>Por confirmar:</b> con el manual, la altura total y el cableado. El del Comedor reemplaza al colgante: la luz de la mesa queda por definir.
+</div></details>
+<details class="mas"><summary>Combinaciones de las llaves</summary><div>
+El <b>ventilador del Living</b> se prende y apaga desde la entrada (sur) y desde la puerta norte.<br>
+La <b>luz del medio</b>, desde la entrada, la puerta norte y el pasillo: tres puntos, con dos llaves de combinación y una intermedia.<br>
+Cada combinación pide dos cables viajeros más entre las cajas, además del caño de cada llave: definirlo antes de marcar. Ver la tabla de <a href="#mecanismos">Mecanismos</a>.
+</div></details>
 
 <h2 id="cocina">2. Cocina (2,00 × 3,00)</h2>
 <p class="capnote">Abierta al Comedor por el este (barra). Ventana al sur, anafe en el muro oeste, heladera en el rincón noroeste. Ver <a href="ambientes/cocina.html">ficha de la Cocina</a>.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck"></td><td>Luz central</td><td class="num">1</td><td>Centro del ambiente</td><td class="c">techo</td><td>IUG 1</td></tr>
-<tr><td class="ck"></td><td>Spots sobre la mesada</td><td class="num">4</td><td>Sobre la mesada en L, a ~0,50 m de la pared (delante de la cabeza, no detrás): 2 sobre el tramo sur (a ~0,60 y ~1,40 m del lado de la barra) y 2 sobre el tramo oeste (a ~1,25 y ~2,05 m del muro sur)</td><td class="c">techo</td><td>IUG 1</td></tr>
+<tr><td class="ck"></td><td>Spots sobre la mesada</td><td class="num">4</td><td>Sobre la mesada en L, a ~0,50 m de la pared: 2 en el tramo sur y 2 en el oeste<details class="mas"><summary>ver detalle</summary><div>Delante de la cabeza, no detrás. Tramo sur: a ~0,60 y ~1,40 m del lado de la barra. Tramo oeste: a ~1,25 y ~2,05 m del muro sur.</div></details></td><td class="c">techo</td><td>IUG 1</td></tr>
 <tr><td class="ck"></td><td>Tira LED bajo alacena</td><td class="num">1</td><td>Dentro del mueble colgado del muro oeste, cortada sobre el anafe (la campana trae su luz)</td><td class="c">alacena</td><td>IUG 1</td></tr>
 <tr><td class="ck"></td><td>Tomas sobre mesada</td><td class="num">2</td><td>Muro sur, uno a cada lado de la ventana</td><td class="c">~1,10</td><td>TUG 1</td></tr>
 <tr><td class="ck"></td><td>Tomas sobre mesada</td><td class="num">2</td><td>Muro oeste, uno antes y otro después del anafe</td><td class="c">~1,10</td><td>TUG 1</td></tr>
@@ -238,7 +357,7 @@ p{font-size:13px;line-height:1.65}
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck"></td><td>Spots</td><td class="num">2</td><td>En línea por el centro (a 1,00 m de cada pared lateral), a 0,75 y 2,25 m del muro sur</td><td class="c">techo</td><td>IUG 2</td></tr>
 <tr><td class="ck"></td><td>Llave simple</td><td class="num">1</td><td>Muro norte, a ~0,15 m del marco del lado este (≈1,05 m de la pared este)</td><td class="c">1,10</td><td>IUG 2</td></tr>
-<tr><td class="ck"></td><td>Toma mesa de luz</td><td class="num">1</td><td>Muro sur, lado este, a ~0,25 m de la pared este (al lado de la mesa de luz, a la izquierda de la ventana)</td><td class="c">0,30</td><td>TUG 2</td></tr>
+<tr><td class="ck"></td><td>Toma mesa de luz</td><td class="num">1</td><td>Muro sur, lado este, a ~0,25 m de la pared este<details class="mas"><summary>ver detalle</summary><div>Al lado de la mesa de luz, a la izquierda de la ventana.</div></details></td><td class="c">0,30</td><td>TUG 2</td></tr>
 <tr><td class="ck"></td><td>Toma general</td><td class="num">1</td><td>Muro norte, justo debajo de la llave (≈1,05 m de la pared este)</td><td class="c">0,30</td><td>TUG 2</td></tr>
 </table></div>
 <!--PLANO:hab1-->
@@ -265,7 +384,7 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Llave simple</td><td class="num">1</td><td>Muro sur, a ~2,80 m de la pared este (entre el marco y el rincón oeste)</td><td class="c">1,10</td><td>IUG 2</td></tr>
 <tr><td class="ck"></td><td>Tomas de cabecera</td><td class="num">2</td><td>Muro este, a ~1,55 m y a ~3,30 m del muro sur (uno a cada lado de la cama)</td><td class="c">0,30</td><td>TUG 2</td></tr>
 <tr><td class="ck"></td><td>Toma TV / escritorio</td><td class="num">1</td><td>Muro oeste, a ~2,50 m del muro sur, detrás de la TV</td><td class="c">0,30</td><td>TUG 2</td></tr>
-<tr><td class="ck"></td><td>Caja del aire (previsto, 3000 fg)</td><td class="num">1</td><td>Centrada en alto sobre la ventana norte (a 1,50 m de la pared este). Caño embutido desde el muro del pasillo; cable y térmica listos, sin equipo</td><td class="c">~2,20</td><td>TUE</td></tr>
+<tr><td class="ck"></td><td>Caja del aire (previsto, 3000 fg)</td><td class="num">1</td><td>Centrada en alto sobre la ventana norte (a 1,50 m de la pared este)<details class="mas"><summary>ver detalle</summary><div>Caño embutido desde el muro del pasillo; cable y térmica listos, sin equipo.</div></details></td><td class="c">~2,20</td><td>TUE</td></tr>
 </table></div>
 <!--PLANO:hab2-->
 <details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 194 219" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="106.5" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="146.5" y1="14.0" x2="164.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="106.5" y1="14.0" x2="106.5" y2="54.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 106.5 54.0 A 40.0 40.0 0 0 1 146.5 14.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><line x1="14.0" y1="14.0" x2="14.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="164.0" y1="14.0" x2="164.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="189.0" x2="51.5" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="126.5" y1="189.0" x2="164.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="51.5" y1="189.0" x2="126.5" y2="189.0" stroke="#1f7fae" stroke-width="3.2"/><g class="layer active" data-layer="amoblamiento"><rect x="20.2" y="17.1" width="75.0" height="30.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="20.2" y="99.0" width="95.0" height="70.0" fill="#e3ecf2" stroke="#8fb0c4" stroke-width="1.3" rx="4.7"/><rect x="146.5" y="108.7" width="17.5" height="60.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="20.2" y="169.0" width="20.0" height="20.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/></g><g class="layer" data-layer="cotas">
@@ -288,11 +407,11 @@ p{font-size:13px;line-height:1.65}
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck"></td><td>Luz central</td><td class="num">1</td><td>A 1,75 m del muro este y ~2,00 m del muro sur (centro del espacio libre, fuera del ropero)</td><td class="c">techo</td><td>IUG 2</td></tr>
-<tr><td class="ck"></td><td>Llave simple <span class="tag">a definir</span></td><td class="num">1</td><td>Muro sur, pegada al marco del lado oeste (~1,20 m de la pared este). Choca con el ropero — ver aviso arriba</td><td class="c">1,10</td><td>IUG 2</td></tr>
+<tr><td class="ck"></td><td>Llave simple <span class="tag">a definir</span></td><td class="num">1</td><td>Muro sur, pegada al marco del lado oeste (~1,20 m de la pared este)<details class="mas"><summary>ver detalle</summary><div>Choca con el ropero — ver aviso arriba.</div></details></td><td class="c">1,10</td><td>IUG 2</td></tr>
 <tr><td class="ck"></td><td>Tomas de mesas de luz</td><td class="num">2</td><td>Muro oeste, a ~1,50 m y a ~3,30 m del muro sur (uno a cada lado de la cabecera)</td><td class="c">0,30</td><td>TUG 2</td></tr>
-<tr><td class="ck"></td><td>Toma TV</td><td class="num">1</td><td>Muro este, a ~2,40 m del muro sur, detrás del mueble de la TV. Conviene doble + caja para TV/internet</td><td class="c">0,30</td><td>TUG 2</td></tr>
+<tr><td class="ck"></td><td>Toma TV</td><td class="num">1</td><td>Muro este, a ~2,40 m del muro sur, detrás del mueble de la TV<details class="mas"><summary>ver detalle</summary><div>Conviene doble + caja para TV/internet.</div></details></td><td class="c">0,30</td><td>TUG 2</td></tr>
 <tr><td class="ck"></td><td>Toma escritorio <span class="tag">a definir</span></td><td class="num">1</td><td>Muro norte, tramo entre la ventana y la pared oeste (~3,00 m de la pared este)</td><td class="c">0,30</td><td>TUG 2</td></tr>
-<tr><td class="ck"></td><td>Caja del aire (3000 fg)</td><td class="num">1</td><td>Muro oeste, a ~1,10 m del muro sur — queda al costado de la cama (del lado sur), no encima de la cabecera. La condensadora va del otro lado, en el retiro oeste</td><td class="c">~2,20</td><td>TUE</td></tr>
+<tr><td class="ck"></td><td>Caja del aire (3000 fg)</td><td class="num">1</td><td>Muro oeste, a ~1,10 m del muro sur<details class="mas"><summary>ver detalle</summary><div>Queda al costado de la cama (del lado sur), no encima de la cabecera. La condensadora va del otro lado, en el retiro oeste.</div></details></td><td class="c">~2,20</td><td>TUE</td></tr>
 </table></div>
 <!--PLANO:hab3-->
 <details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 232 219" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="14.0" x2="31.5" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="71.5" y1="14.0" x2="189.0" y2="14.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="31.5" y1="14.0" x2="31.5" y2="54.0" stroke="#b4342c" stroke-width="1.6"/><path d="M 31.5 54.0 A 40.0 40.0 0 0 1 71.5 14.0" stroke="#d9a49f" stroke-width="1" fill="none" stroke-dasharray="3 2"/><line x1="14.0" y1="14.0" x2="14.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="189.0" y1="14.0" x2="189.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="189.0" x2="64.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="139.0" y1="189.0" x2="189.0" y2="189.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="64.0" y1="189.0" x2="139.0" y2="189.0" stroke="#1f7fae" stroke-width="3.2"/><g class="layer active" data-layer="amoblamiento"><rect x="74.9" y="17.1" width="110.1" height="30.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="14.0" y="109.0" width="20.0" height="50.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="89.0" y="99.0" width="100.0" height="70.0" fill="#e3ecf2" stroke="#8fb0c4" stroke-width="1.3" rx="4.7"/><rect x="169.0" y="79.0" width="20.0" height="20.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="169.0" y="169.0" width="20.0" height="20.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="179.0" y="49.9" width="10.0" height="36.0" fill="#e3ecf2" stroke="#1f7fae" stroke-width="1.3"/><text x="175.0" y="70.0" font-size="7" fill="#1f7fae" font-weight="600" text-anchor="end">A/C</text><line x1="189.0" y1="67.9" x2="205.0" y2="67.9" stroke="#1f7fae" stroke-width="1.1" stroke-dasharray="3 2"/><rect x="205.0" y="51.0" width="15.0" height="34.0" fill="#e3ecf2" stroke="#1f7fae" stroke-width="1.1" stroke-dasharray="3 2"/><text x="212.5" y="70.0" font-size="6" fill="#1f7fae" font-weight="600" text-anchor="middle" transform="rotate(-90 212.5 70.0)">Condensadora</text></g><g class="layer" data-layer="cotas">
@@ -313,9 +432,9 @@ p{font-size:13px;line-height:1.65}
 <h2 id="pasillo">6. Pasillo (1,20 de ancho)</h2>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
-<tr><td class="ck"></td><td>Luces — pasillo ancho</td><td class="num">2</td><td>Tramo largo de 5,00 × 1,20 (frente a Hab. 2 y Hab. 3): centradas en el ancho, a ~1,25 m de cada extremo (≈2,50 m entre sí)</td><td class="c">techo</td><td>IUG 1</td></tr>
+<tr><td class="ck"></td><td>Luces — pasillo ancho</td><td class="num">2</td><td>Centradas en el ancho, a ~1,25 m de cada extremo (≈2,50 m entre sí)<details class="mas"><summary>ver detalle</summary><div>Tramo largo de 5,00 × 1,20, frente a Hab. 2 y Hab. 3.</div></details></td><td class="c">techo</td><td>IUG 1</td></tr>
 <tr><td class="ck"></td><td>Luz — pasillo chico</td><td class="num">1</td><td>Recodo hacia el Baño (1,00 × 1,60): centrada</td><td class="c">techo</td><td>IUG 1</td></tr>
-<tr><td class="ck"></td><td>Llaves de combinación</td><td class="num">2</td><td>Una al entrar desde la zona social y otra en el recodo. La de la zona social es doble: luz del pasillo y luz del medio del Living (en combinación con las dos llaves del Living, con una llave intermedia). Alternativa: sensor de movimiento</td><td class="c">1,10</td><td>IUG 1</td></tr>
+<tr><td class="ck"></td><td>Llaves de combinación</td><td class="num">2</td><td>Una al entrar desde la zona social y otra en el recodo<details class="mas"><summary>ver detalle</summary><div>La de la zona social es doble: luz del pasillo y luz del medio del Living (en combinación con las dos llaves del Living, con una llave intermedia). Alternativa: sensor de movimiento.</div></details></td><td class="c">1,10</td><td>IUG 1</td></tr>
 <tr><td class="ck"></td><td>Toma</td><td class="num">1</td><td>A mitad del tramo largo (aspiradora)</td><td class="c">0,30</td><td>TUG 2</td></tr>
 </table></div>
 
@@ -334,7 +453,7 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Llave A</td><td class="num">1</td><td>Junto al paso al pasillo</td><td class="c">1,10</td><td>IUG 2</td></tr>
 <tr><td class="ck"></td><td>Toma secador (IP44)</td><td class="num">1</td><td>Junto al espejo / vanitory</td><td class="c">~1,10</td><td>TUG 3</td></tr>
 <tr class="grp"><td colspan="6">Baño (1,50 × 2,80)</td></tr>
-<tr><td class="ck"></td><td>Luces</td><td class="num">3</td><td>Zona inodoro/bidet (IP44) · arriba de la ducha (IP65) · sobre el espejo del lavamanos, adelantada</td><td class="c">techo</td><td>IUG 2</td></tr>
+<tr><td class="ck"></td><td>Luces</td><td class="num">3</td><td>3 zonas: inodoro/bidet · ducha · espejo<details class="mas"><summary>ver detalle</summary><div>Zona inodoro/bidet (IP44) · arriba de la ducha (IP65) · sobre el espejo del lavamanos, adelantada.</div></details></td><td class="c">techo</td><td>IUG 2</td></tr>
 <tr><td class="ck"></td><td>Llave B (luz + extractor)</td><td class="num">1</td><td>Junto a la puerta, fuera del recorrido de la hoja</td><td class="c">1,10</td><td>IUG 2</td></tr>
 <tr><td class="ck"></td><td>Toma (IP44)</td><td class="num">1</td><td>Junto a la puerta, lejos de la ducha y del bidet</td><td class="c">~1,10</td><td>TUG 3</td></tr>
 <tr><td class="ck"></td><td>Extractor</td><td class="num">1</td><td>Muro oeste (exterior), arriba, sobre la ducha. Sale directo afuera, sin conducto</td><td class="c">alto</td><td>IUG 2</td></tr>
@@ -464,7 +583,7 @@ p{font-size:13px;line-height:1.65}
 <tr><td class="ck"></td><td>Faroles</td><td class="num">—</td><td>En el resto, de pared o colgados de la estructura</td><td class="c">—</td><td>IUG 3</td></tr>
 <tr><td class="ck"></td><td>Tomas del asador (IP44, con tapa)</td><td class="num">2</td><td>Contra el muro del Lavadero, a ~9,80 m del extremo este</td><td class="c">~1,10</td><td>TUE ext.</td></tr>
 <tr><td class="ck"></td><td>Toma zona mesa (IP44, con tapa)</td><td class="num">1</td><td>Pared de la casa, al lado de la corrediza</td><td class="c">0,30</td><td>TUE ext.</td></tr>
-<tr><td class="ck"></td><td>Llave doble <span class="tag">propuesta</span></td><td class="num">1</td><td>Pared de la casa junto a la corrediza, del lado de la galería. Botón 1: luces de la galería · botón 2 (opcional): focos de la tapia este, en combinación con el botón 3 de la llave triple de la puerta norte del Living</td><td class="c">1,10</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Llave doble <span class="tag">propuesta</span></td><td class="num">1</td><td>Pared de la casa junto a la corrediza, del lado de la galería<details class="mas"><summary>ver detalle</summary><div><b>Botón 1:</b> luces de la galería. <b>Botón 2</b> (opcional): focos de la tapia este, en combinación con el botón 3 de la llave triple de la puerta norte del Living.</div></details></td><td class="c">1,10</td><td>IUG 3</td></tr>
 </table></div>
 <!--PLANO:galeria-->
 <details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in"><svg viewBox="-8 -8 669 224" xmlns="http://www.w3.org/2000/svg"><line x1="14.0" y1="194.0" x2="639.0" y2="194.0" stroke="#2e2e2b" stroke-width="4.2" stroke-linecap="square"/><line x1="14.0" y1="14.0" x2="14.0" y2="194.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="14.0" y1="14.0" x2="639.0" y2="14.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><line x1="639.0" y1="14.0" x2="639.0" y2="194.0" stroke="#c9c5b8" stroke-width="1.4" stroke-dasharray="4 3"/><text x="320.0" y="190.0" font-size="8" fill="#8a877e" text-anchor="middle">pared de la casa</text><text x="164.0" y="172.1" font-size="10" fill="#6a6a63" text-anchor="middle">Galería</text><text x="502.0" y="132.0" font-size="9" fill="#6a6a63" text-anchor="middle">Asador</text><g class="layer active" data-layer="amoblamiento"><rect x="109.0" y="81.5" width="110.0" height="45.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="3.1"/><rect x="117.1" y="132.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="156.2" y="132.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="195.2" y="132.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="117.1" y="52.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="156.2" y="52.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="195.2" y="52.7" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="80.3" y="92.8" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="225.9" y="92.8" width="22.5" height="22.5" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/><rect x="449.5" y="159.0" width="45.0" height="35.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3" rx="4.7"/><rect x="500.0" y="169.0" width="55.0" height="25.0" fill="#eae6da" stroke="#a39d87" stroke-width="1.3"/></g><g class="layer" data-layer="cotas">
@@ -491,7 +610,7 @@ p{font-size:13px;line-height:1.65}
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck"></td><td>Focos bidireccionales (IP65)</td><td class="num">4</td><td>A lo largo de la tapia este (posiciones a marcar)</td><td class="c">a definir</td><td>IUG 3</td></tr>
 <tr><td class="ck"></td><td>Llave principal</td><td class="num">1</td><td>Botón 3 de la llave triple de la puerta norte del Living (ver 1. Living-Comedor)</td><td class="c">1,10</td><td>IUG 3</td></tr>
-<tr><td class="ck"></td><td>Llave de combinación <span class="tag">opcional</span></td><td class="num">1</td><td>Botón 2 de la llave doble de la galería, junto a la corrediza (ver 8. Galería). Pide un cable de retorno entre los dos puntos</td><td class="c">1,10</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Llave de combinación <span class="tag">opcional</span></td><td class="num">1</td><td>Botón 2 de la llave doble de la galería<details class="mas"><summary>ver detalle</summary><div>Junto a la corrediza (ver 8. Galería). Pide un cable de retorno entre los dos puntos.</div></details></td><td class="c">1,10</td><td>IUG 3</td></tr>
 <tr><td class="ck"></td><td>Caño</td><td class="num">1</td><td>Sale de la caja hacia el este, enterrado o por la tapia: lo define el electricista</td><td class="c">—</td><td>IUG 3</td></tr>
 </table></div>
 <p class="capnote">Van en IUG 3 con la galería: son pocos watts y la térmica sobra. Si el electricista los prefiere separados, la caja de 24 tiene lugar. Opcional: una fotocélula en el circuito para que se prendan solos de noche.</p>
@@ -500,20 +619,37 @@ p{font-size:13px;line-height:1.65}
 <p class="capnote">Dos luces en la fachada que da al patio y al garage. Dos luces IP65: un aplique bidireccional entre las ventanas (el mismo de la tapia este) y un spot embutido bajo la visera de la puerta. Los cables van embutidos en el muro, por el lado de afuera (bajo el revoque exterior), y entran a la casa por el mismo pase del aire del Living (arriba de la ventana del Living, sobre el muro norte).</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
-<tr><td class="ck"></td><td>Spot embutido IP65 bajo la visera</td><td class="num">1</td><td>En la cara de abajo de la visera, centrado en la puerta, para ver la cerradura y el escalón. Un solo spot</td><td class="c">bajo la visera (~2,30 m)</td><td>IUG 3</td></tr>
-<tr><td class="ck"></td><td>Aplique bidireccional entre ventanas (IP65)</td><td class="num">1</td><td>Muro norte, centrado entre las ventanas de Hab. 2 y Hab. 3, sobre el panel de piedra. El centro cae en el ladrillo, pegado a una columna de hormigón: <b>aplique de superficie; no calar la columna</b></td><td class="c">1,50 m (mitad de la ventana: alféizar 0,90 + 0,60)</td><td>IUG 3</td></tr>
-<tr><td class="ck"></td><td>Llave</td><td class="num">—</td><td>Botón 3 de la llave triple de la puerta norte del Living: prende los 2 apliques junto con los focos de la tapia este. No lleva llave nueva</td><td class="c">1,10</td><td>IUG 3</td></tr>
-<tr><td class="ck"></td><td>Cables y caños</td><td class="num">—</td><td>Caño embutido en el muro, del lado exterior (se tapa con el revoque), desde el pase del aire del Living hasta cada caja. Entra a la casa por ese pase y sigue al tablero. Marcar el recorrido y dejar los caños antes del revoque exterior</td><td class="c">—</td><td>IUG 3</td></tr>
-<tr><td class="ck"></td><td>Caño que ya salió sobre el dintel</td><td class="num">1</td><td>Es el caño de las luces exteriores del frente: se usa, no se sella. Sale sobre el dintel, entre la puerta y la ventana de Hab. 2. Que el electricista confirme por dónde llega y desde ahí reparta a la luz de la puerta y al aplique del medio</td><td class="c">—</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Spot embutido IP65 bajo la visera</td><td class="num">1</td><td>En la cara de abajo de la visera, centrado en la puerta<details class="mas"><summary>ver detalle</summary><div>Para ver la cerradura y el escalón. Un solo spot.</div></details></td><td class="c">bajo la visera (~2,30 m)</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Aplique bidireccional entre ventanas (IP65)</td><td class="num">1</td><td>Muro norte, centrado entre las ventanas de Hab. 2 y Hab. 3, sobre el panel de piedra<details class="mas"><summary>ver detalle</summary><div>El centro cae en el ladrillo, pegado a una columna de hormigón: <b>aplique de superficie; no calar la columna</b>.</div></details></td><td class="c">1,50 m (mitad de la ventana: alféizar 0,90 + 0,60)</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Llave</td><td class="num">—</td><td>Botón 3 de la llave triple de la puerta norte del Living<details class="mas"><summary>ver detalle</summary><div>Prende los 2 apliques junto con los focos de la tapia este. No lleva llave nueva.</div></details></td><td class="c">1,10</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Cables y caños</td><td class="num">—</td><td>Caño embutido en el muro, del lado exterior, desde el pase del aire del Living hasta cada caja<details class="mas"><summary>ver detalle</summary><div>Se tapa con el revoque. Entra a la casa por ese pase y sigue al tablero. Marcar el recorrido y dejar los caños antes del revoque exterior.</div></details></td><td class="c">—</td><td>IUG 3</td></tr>
+<tr><td class="ck"></td><td>Caño que ya salió sobre el dintel</td><td class="num">1</td><td>Sale sobre el dintel, entre la puerta y la ventana de Hab. 2 (ya está)<details class="mas"><summary>ver detalle</summary><div>Es el caño de las luces exteriores del frente: se usa, no se sella. Que el electricista confirme por dónde llega y desde ahí reparta a la luz de la puerta y al aplique del medio.</div></details></td><td class="c">—</td><td>IUG 3</td></tr>
 </table></div>
 <p class="capnote">Suman 2 bocas a IUG 3 (queda en 8 con la galería y la tapia). Opcional: fotocélula o sensor de movimiento en el aplique de la puerta, para que se prenda solo de noche.</p>
 
 <div class="ok"><b>Garage:</b> ya está construido y tiene su instalación eléctrica propia. No se cuenta en esta hoja ni sale de este tablero.</div>
 
+<h2 id="mecanismos">Mecanismos a comprar</h2>
+<p class="capnote">Las llaves de las tablas, caja por caja y botón por botón. "Combinación" = el mismo punto de luz se maneja desde dos cajas; con tres cajas, la del medio lleva una llave intermedia.</p>
+<div class="tablewrap"><table>
+<tr><th>Caja</th><th>Tipo</th><th>Botón 1</th><th>Botón 2</th><th>Botón 3</th></tr>
+<tr><td>Living — entrada sur (oeste de la corrediza)</td><td>triple</td><td>Ventilador del Comedor · simple</td><td>Luz del medio · combinación o intermedia <span class="tag">a definir</span></td><td>Ventilador del Living · combinación</td></tr>
+<tr><td>Living — puerta norte</td><td>triple</td><td>Ventilador del Living · combinación</td><td>Luz del medio · combinación o intermedia <span class="tag">a definir</span></td><td>Tapia y frente · simple (combinación <span class="tag">opcional</span> con la galería)</td></tr>
+<tr><td>Pasillo — entrada de la zona social</td><td>doble</td><td>Luz del pasillo · combinación</td><td>Luz del medio · combinación o intermedia <span class="tag">a definir</span></td><td>—</td></tr>
+<tr><td>Pasillo — recodo</td><td>simple</td><td>Luz del pasillo · combinación</td><td>—</td><td>—</td></tr>
+<tr><td>Cocina A</td><td>doble</td><td>Luz central · simple</td><td>Spots de la mesada · simple</td><td>—</td></tr>
+<tr><td>Cocina B (muro oeste)</td><td>simple</td><td>Tira LED · simple</td><td>—</td><td>—</td></tr>
+<tr><td>Hab. 1, Hab. 2, Hab. 3 (una en cada una)</td><td>3 simples</td><td>Luz · simple</td><td>—</td><td>—</td></tr>
+<tr><td>Lavadero L, Antebaño A</td><td>2 simples</td><td>Luz · simple</td><td>—</td><td>—</td></tr>
+<tr><td>Baño B</td><td>simple</td><td>Luz y extractor · simple</td><td>—</td><td>—</td></tr>
+<tr><td>Galería (junto a la corrediza)</td><td>doble</td><td>Luces de la galería · simple</td><td>Tapia · combinación <span class="tag">opcional</span></td><td>—</td></tr>
+</table></div>
+<p class="capnote"><b>Resumen:</b> 13 cajas (2 triples, 3 dobles y 8 simples) y 1 llave intermedia. Combinaciones: ventilador del Living (2 puntos), luz del medio (3 puntos, con la intermedia), luz del pasillo (2 puntos) y, si se hace, la tapia (2 puntos). Con la tapia en combinación, la caja de la galería suma un cable de retorno. Altura de todas: 1,10 m.</p>
+
 <h2 id="totales">Totales para comprar cajas</h2>
 <div class="tablewrap"><table>
-<tr><th>Ambiente</th><th>Luces / spots</th><th>Llaves</th><th>Tomas</th><th>Especiales</th></tr>
-<tr><td>Living-Comedor</td><td class="c">3 (Comedor · medio · Living)</td><td class="c">2</td><td class="c">6</td><td>Caja aire + tablero</td></tr>
+<tr><th>Ambiente</th><th>Luces / spots</th><th>Llaves (cajas)</th><th>Tomas</th><th>Especiales</th></tr>
+<tr><td>Living-Comedor</td><td class="c">3 (2 ventiladores con luz + luz del medio)</td><td class="c">2</td><td class="c">6</td><td>Caja aire + tablero</td></tr>
 <tr><td>Cocina</td><td class="c">1 + 4 spots + tira LED</td><td class="c">2</td><td class="c">5</td><td>—</td></tr>
 <tr><td>Habitación 1</td><td class="c">2</td><td class="c">1</td><td class="c">2</td><td>—</td></tr>
 <tr><td>Habitación 2</td><td class="c">1</td><td class="c">1</td><td class="c">3</td><td>Caja aire (previsto)</td></tr>
@@ -524,7 +660,7 @@ p{font-size:13px;line-height:1.65}
 <tr><td>Baño</td><td class="c">3</td><td class="c">1</td><td class="c">1</td><td>Extractor</td></tr>
 <tr><td>Galería</td><td class="c">franja + 2 + faroles</td><td class="c">1</td><td class="c">3</td><td>—</td></tr>
 <tr><td>Frente norte</td><td class="c">2 apliques exteriores</td><td class="c">(botón 3 de la llave triple)</td><td class="c">0</td><td>—</td></tr>
-<tr><td>Tapia este</td><td class="c">4 focos bidireccionales</td><td class="c">(botones de las llaves dobles)</td><td class="c">0</td><td>—</td></tr>
+<tr><td>Tapia este</td><td class="c">4 focos bidireccionales</td><td class="c">(botón 3 de la triple del norte; opcional, botón 2 de la doble de la galería)</td><td class="c">0</td><td>—</td></tr>
 <tr><th>Total embutido (sin Galería)</th><th class="c">—</th><th class="c">12</th><th class="c">26</th><th>3 cajas de aire + extractor</th></tr>
 </table></div>
 
@@ -536,7 +672,124 @@ Es un esquema de anteproyecto: recorrido de caños, sección de cada tramo y dem
 </div>
 </div>
 </div>
+<div class="barra" id="barra"><span id="barraProg">0 de 0</span><a href="#pendientes" id="barraPend">Pendientes (11)</a><a href="#" id="barraTop">↑ Arriba</a></div>
 <script>
 document.getElementById('btnImprimir').addEventListener('click', function () { window.print(); });
+
+(function () {
+  // etiquetas y tarjetas para el celular
+  document.querySelectorAll('.tablewrap table').forEach(function (t) {
+    var rows = Array.prototype.slice.call(t.querySelectorAll('tr'));
+    var head = rows.filter(function (r) { return r.querySelector('th'); })[0];
+    var labels = head ? Array.prototype.slice.call(head.children).map(function (h) { return h.textContent.trim(); }) : [];
+    t.classList.add(labels.indexOf('Cant.') >= 0 ? 'cards' : 'stack');
+    rows.forEach(function (r) {
+      if (r === head) { r.classList.add('hd'); return; }
+      var first = true;
+      Array.prototype.slice.call(r.children).forEach(function (c, i) {
+        if (labels[i]) c.setAttribute('data-label', labels[i]);
+        if (labels[i] === 'Altura') c.classList.add('alt');
+        if (labels[i] === 'Circuito') c.classList.add('circ');
+        if (c.classList.contains('ck')) { r.classList.add('hasck'); return; }
+        if (first && !r.classList.contains('grp')) { c.classList.add('ttl'); first = false; }
+      });
+    });
+  });
+  // casillas para ir tildando lo marcado en obra
+  var cks = Array.prototype.slice.call(document.querySelectorAll('td.ck'));
+  var guardado = {};
+  try { guardado = JSON.parse(localStorage.getItem('elec-marcas') || '{}'); } catch (e) {}
+  function contar() {
+    var n = cks.filter(function (c) { return c.querySelector('input').checked; }).length;
+    document.getElementById('cont').textContent = 'Marcado en obra: ' + n + ' de ' + cks.length;
+  }
+  cks.forEach(function (td, i) {
+    var inp = document.createElement('input');
+    inp.type = 'checkbox'; inp.className = 'chk'; inp.setAttribute('aria-label', 'Marcado');
+    inp.checked = !!guardado[i];
+    td.classList.add('js'); td.appendChild(inp);
+    td.parentNode.classList.toggle('hecho', inp.checked);
+    inp.addEventListener('change', function () {
+      td.parentNode.classList.toggle('hecho', inp.checked);
+      guardado[i] = inp.checked ? 1 : 0;
+      try { localStorage.setItem('elec-marcas', JSON.stringify(guardado)); } catch (e) {}
+      contar();
+    });
+  });
+  document.getElementById('btnBorrar').addEventListener('click', function () {
+    if (!confirm('¿Borrar todas las marcas?')) return;
+    cks.forEach(function (td) { var i = td.querySelector('input'); i.checked = false; td.parentNode.classList.remove('hecho'); });
+    guardado = {};
+    try { localStorage.removeItem('elec-marcas'); } catch (e) {}
+    contar();
+  });
+  contar();
+})();
+
+(function () {
+  var COL = { 'IUG 1': '#c99700', 'IUG 2': '#e8710a', 'IUG 3': '#8d6e63', 'TUG 1': '#1e88e5', 'TUG 2': '#3949ab', 'TUG 3': '#00897b' };
+  function colorDe(t) {
+    var m = t.match(/(IUG|TUG) \d/);
+    if (m) return COL[m[0]];
+    if (/TUE ext/.test(t)) return '#546e7a';
+    if (/TUE/.test(t)) return '#6a1b9a';
+    return '#8a877e';
+  }
+  function simbolo(q, c) {
+    var t = q.toLowerCase(), k = 'gen';
+    if (/ventilador/.test(t)) k = 'vent';
+    else if (/^llave/.test(t)) k = 'llave';
+    else if (/toma/.test(t)) k = 'toma';
+    else if (/aire/.test(t)) k = 'aire';
+    else if (/luz|luces|spot|aplique|foco|tira|farol|artefacto/.test(t)) k = 'luz';
+    var o = '<svg viewBox="0 0 16 16" aria-hidden="true">';
+    if (k === 'luz') o += '<circle cx="8" cy="8" r="5.5" fill="#f2c744" stroke="' + c + '" stroke-width="2"/>';
+    else if (k === 'toma') o += '<rect x="3" y="3" width="10" height="10" fill="#fff" stroke="' + c + '" stroke-width="2"/>';
+    else if (k === 'llave') o += '<circle cx="8" cy="8" r="5.5" fill="#fff" stroke="#5c5346" stroke-width="1.8"/><circle cx="8" cy="8" r="1.6" fill="#5c5346"/>';
+    else if (k === 'vent') o += '<circle cx="8" cy="8" r="6" fill="#fff" stroke="' + c + '" stroke-width="1.8"/><path d="M4 4 L12 12 M12 4 L4 12" stroke="' + c + '" stroke-width="1.6"/>';
+    else if (k === 'aire') o += '<rect x="1.5" y="4.5" width="13" height="7" rx="2" fill="#fff" stroke="' + c + '" stroke-width="1.8"/>';
+    else o += '<rect x="4" y="4" width="8" height="8" rx="2" fill="#d6d2c6"/>';
+    return o + '</svg>';
+  }
+  document.querySelectorAll('table.cards tr').forEach(function (r) {
+    if (r.classList.contains('hd') || r.classList.contains('grp')) return;
+    var q = r.querySelector('td.ttl'), ci = r.querySelector('td.circ'), n = r.querySelector('td.num');
+    var c = colorDe(ci ? ci.textContent : '');
+    r.style.setProperty('--c', c);
+    if (q) { var sp = document.createElement('span'); sp.className = 'sym'; sp.innerHTML = simbolo(q.textContent, c); q.insertBefore(sp, q.firstChild); }
+    if (n) { var v = n.textContent.trim(); if (/^\d+$/.test(v) && v !== '1') n.setAttribute('data-n', v); else n.classList.add('uno'); }
+  });
+  // contador por ambiente
+  var salas = [];
+  document.querySelectorAll('h2[id]').forEach(function (h) {
+    var tds = [], n = h.nextElementSibling;
+    while (n && n.tagName !== 'H2') { if (n.querySelectorAll) n.querySelectorAll('td.ck').forEach(function (c) { tds.push(c); }); n = n.nextElementSibling; }
+    if (tds.length) { var sp = document.createElement('span'); sp.className = 'cnt'; h.appendChild(sp); salas.push({ sp: sp, tds: tds }); }
+  });
+  function pintar() {
+    var todos = document.querySelectorAll('td.ck'), hechos = 0;
+    todos.forEach(function (c) { var i = c.querySelector('input'); if (i && i.checked) hechos++; });
+    var bp = document.getElementById('barraProg'); if (bp) bp.textContent = 'Marcado ' + hechos + ' de ' + todos.length;
+    salas.forEach(function (x) {
+      var h = x.tds.filter(function (c) { var i = c.querySelector('input'); return i && i.checked; }).length;
+      x.sp.textContent = h + '/' + x.tds.length; x.sp.classList.toggle('ok', h === x.tds.length);
+    });
+  }
+  document.addEventListener('change', function (e) { if (e.target.classList && e.target.classList.contains('chk')) pintar(); });
+  document.getElementById('btnBorrar').addEventListener('click', function () { setTimeout(pintar, 0); });
+  setTimeout(pintar, 0);
+  // más opciones y barra de abajo
+  document.getElementById('btnMas').addEventListener('click', function () { document.querySelector('.toolbar').classList.toggle('abierta'); });
+  document.getElementById('barraTop').addEventListener('click', function (e) { e.preventDefault(); window.scrollTo({ top: 0, behavior: 'smooth' }); });
+  document.getElementById('barraPend').addEventListener('click', function (e) {
+    e.preventDefault(); var p = document.getElementById('pendientes'); p.open = true; p.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+})();
+function todos(abrir) { document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d) { d.open = abrir; }); }
+document.getElementById('btnAbrir').addEventListener('click', function () { todos(true); });
+document.getElementById('btnCerrar').addEventListener('click', function () { todos(false); });
+var abiertos = [];
+window.addEventListener('beforeprint', function () { abiertos = []; document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d) { abiertos.push(d.open); d.open = true; }); });
+window.addEventListener('afterprint', function () { document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d, i) { d.open = abiertos[i]; }); });
 </script>
 </body></html>
