@@ -20,7 +20,7 @@ function dibujo(ambiente) {
 function construir(html) {
   let out = html;
   for (const [id, amb] of Object.entries(SECCIONES)) {
-    const bloque = `<!--PLANO:${id}-->\n<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in">${dibujo(amb)}<p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/${amb}.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>\n<!--/PLANO-->`;
+    const bloque = `<!--PLANO:${id}-->\n<details class="pl"><summary>Ver plano del ambiente con luces y tomas</summary><div class="pl-in">${dibujo(amb)}<p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/${amb}.html">abrir ficha</a>).</p></div></details>\n<!--/PLANO-->`;
     const re = new RegExp(`<!--PLANO:${id}-->[\\s\\S]*?<!--/PLANO-->`);
     if (re.test(out)) { out = out.replace(re, () => bloque); continue; }
     const i = out.indexOf(`<h2 id="${id}">`);

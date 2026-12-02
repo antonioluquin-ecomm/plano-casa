@@ -223,6 +223,8 @@ ul.compra li.hecho .cq{opacity:.5}
 #pendientes li.resuelto b{text-decoration:line-through}
 @media print{ul.compra input,#pendientes .pk{display:none}}
 
+/* ---- altura estándar no se repite en cada tarjeta ---- */
+@media (max-width:700px){table.cards td.alt.std{display:none}}
 /* ---- siguiente ambiente, ambientes completos, sin "Ir a" en celular ---- */
 button.sig{display:block;width:100%;margin:14px 0 6px;padding:14px;border:1px solid #23231f;border-radius:10px;background:#23231f;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
 h2.acc:has(.cnt.ok){background:#eef5e3;border-color:#b8d49a}
@@ -264,6 +266,7 @@ h2.acc .cnt.ok:before{content:"✓ "}
 <li><b>Medidas:</b> todas a eje de muro, desde la pared que se nombra. Si se mide desde la cara de la pared, restar ~7 cm.</li>
 <li><b>Alturas</b> (del piso terminado): llaves <b>1,10 m</b> · tomas comunes <b>~0,30 m</b> · tomas sobre mesada <b>~1,10 m</b> · cajas de aire acondicionado <b>~2,20 m</b> (lo confirma el instalador del aire).</li>
 <li><b>Qué se marca ahora:</b> llaves, tomas, cajas de aire, extractor y tablero — lo que rompe pared. Los spots van en el cielorraso de Durlock: se anotan ahora (o se marcan en el piso) y se colocan cuando esté la estructura.</li>
+<li><b>Humedad y exterior:</b> luces IP44 en la galería y el baño; IP65 sobre la ducha, en la tapia y en el frente. Opcional: una fotocélula en el circuito exterior (tapia y frente) para que se prendan solas de noche.</li>
 <li><b>Circuitos:</b> IUG = luces · TUG = tomas comunes · TUE = toma de uso especial, con circuito propio (ver <a href="instructivo-electrica.html">instructivo</a> · Instalación eléctrica · Circuitos).</li>
 </ul></div></details>
 
@@ -309,6 +312,7 @@ h2.acc .cnt.ok:before{content:"✓ "}
 <li><b>Galería</b> al final: todo va por fuera de la pared. El garage queda aparte: ya tiene su instalación propia.</li>
 </ol>
 
+<p class="capnote" id="alturas"><b>Alturas</b> (si la tarjeta no indica otra): llaves 1,10 m · tomas 0,30 m.</p>
 <h2 id="tablero">0. Tablero</h2>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Dónde</th><th>Altura</th></tr>
@@ -332,7 +336,6 @@ h2.acc .cnt.ok:before{content:"✓ "}
 <p class="capnote">Un caño por aire (no los 3 cables juntos): así no se calientan entre sí. El del sector húmedo y el del fondo van por el mismo recorrido pero en caños separados. El recorrido final y la sección de cada cable los define el electricista.</p>
 
 <h2 id="living">1. Living-Comedor (3,50 × 7,70)</h2>
-<p class="capnote">El Comedor ocupa los primeros 3,00 m desde el muro sur (galería, corrediza). El Living, el resto hasta el muro norte (puerta al patio).</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr class="grp"><td colspan="6">Comedor</td></tr>
@@ -371,23 +374,14 @@ h2.acc .cnt.ok:before{content:"✓ "}
 <circle class="elec-sw" cx="169" cy="18.5" r="3.4" stroke-dasharray="2 1.4"><title>Llave triple de entrada (1,10 m), del lado oeste de la corrediza, hacia la Cocina: 1 ventilador del Comedor · 2 luz del medio (combinación) · 3 ventilador del Living (combinación) — IUG 1</title></circle><text class="elec-sw-t" x="169" y="20.3">3</text>
 <circle class="elec-sw" cx="126.5" cy="394.5" r="3.4" stroke-dasharray="2 1.4"><title>Llave triple, puerta norte (1,10 m): ventilador del Living (combinación) · luz del medio (combinación) · tapia y frente — IUG 1 + IUG 3</title></circle><text class="elec-sw-t" x="126.5" y="396.3">3</text>
 <text class="elec-pin" data-r="1" x="106.3" y="85.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">1</text><text class="elec-pin" data-r="4" x="106.3" y="187.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">4</text><text class="elec-pin" data-r="5" x="106.3" y="287.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">5</text><text class="elec-pin" data-r="2" x="23.3" y="97.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">2</text><text class="elec-pin" data-r="3" x="38.8" y="14.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">3</text><text class="elec-pin" data-r="7" x="189.3" y="287.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">7</text><text class="elec-pin" data-r="8" x="23.3" y="225.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">8</text><text class="elec-pin" data-r="8" x="23.3" y="347.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">8</text><text class="elec-pin" data-r="9" x="189.3" y="240.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">9</text><text class="elec-pin" data-r="6" x="81.3" y="390.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">6</text><text class="elec-pin" data-r="10" x="173.8" y="14.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">10</text><text class="elec-pin" data-r="11" x="131.3" y="390.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">11</text>
-</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #c99700;width:9px;height:9px"></i>IUG 1 · luces zona social</span><span><i style="background:#fff;border:2px solid #1e88e5;width:9px;height:9px"></i>TUG 1 · tomas zona social</span><span><i style="background:#fff;border-radius:2px;border:2px solid #6a1b9a;width:9px;height:9px"></i>TUE · aire 6000 fg</span><span><i style="background:#fff;border:2px solid #c99700;border-radius:50%;width:11px;height:11px"></i>Ventilador de techo con luz</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/living-comedor.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #c99700;width:9px;height:9px"></i>IUG 1 · luces zona social</span><span><i style="background:#fff;border:2px solid #1e88e5;width:9px;height:9px"></i>TUG 1 · tomas zona social</span><span><i style="background:#fff;border-radius:2px;border:2px solid #6a1b9a;width:9px;height:9px"></i>TUE · aire 6000 fg</span><span><i style="background:#fff;border:2px solid #c99700;border-radius:50%;width:11px;height:11px"></i>Ventilador de techo con luz</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/living-comedor.html">abrir ficha</a>).</p></div></details>
 <!--/PLANO-->
-<p class="capnote">Tres puntos de luz en todo el ambiente: ventilador del Comedor, luz del medio y ventilador del Living. El tablero general también va acá, en el rincón noreste (ver 0. Tablero).</p>
 <details class="mas"><summary>Ventiladores: fijación y cableado</summary><div>
-<b>Modelo:</b> Gadnic VENTLUZ30, retráctil con luz LED y control remoto.<br>
-<b>Fijación:</b> cada uno se fija con un herraje de 4 tornillos largos, que <b>tiene que ir en madera o estructura, no en el Durlock</b>. Dejar un travesaño de madera fijado a los tirantes en cada punto, y una caja que aguante ventilador, antes de cerrar el cielorraso.<br>
-<b>Cableado:</b> llega una sola alimentación a cada uno (fase, neutro y tierra); el receptor va adentro. No poner dimmer de pared.<br>
-<b>Por confirmar:</b> con el manual, la altura total y el cableado. El del Comedor reemplaza al colgante: la luz de la mesa queda por definir.
-</div></details>
-<details class="mas"><summary>Combinaciones de las llaves</summary><div>
-El <b>ventilador del Living</b> se prende y apaga desde la entrada (sur) y desde la puerta norte.<br>
-La <b>luz del medio</b>, desde la entrada, la puerta norte y el pasillo: tres puntos, con dos llaves de combinación y una intermedia.<br>
-Cada combinación pide dos cables viajeros más entre las cajas, además del caño de cada llave: definirlo antes de marcar. Ver la tabla de <a href="#mecanismos">Mecanismos</a>.
+<b>Gadnic VENTLUZ30</b> (retráctil, luz LED, control remoto). Se fija con un herraje de 4 tornillos largos: <b>va en madera, no en el Durlock</b>. Antes de cerrar el cielorraso, dejar en cada punto un travesaño de madera fijado a los tirantes y una caja para ventilador.<br>
+Llega una sola alimentación a cada uno (fase, neutro y tierra). Sin dimmer de pared.
 </div></details>
 
 <h2 id="cocina">2. Cocina (2,00 × 3,00)</h2>
-<p class="capnote">Abierta al Comedor por el este (barra). Ventana al sur, anafe en el muro oeste, heladera en el rincón noroeste. Ver <a href="ambientes/cocina.html">ficha de la Cocina</a>.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck" data-id="cocina-luz-central"></td><td>Luz central</td><td class="num">1</td><td>Centro del ambiente</td><td class="c">techo</td><td>IUG 1</td></tr>
@@ -440,12 +434,11 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <circle class="pl-num" cx="89" cy="33" r="4.3"/><text class="pl-num-t" x="89" y="34.8">17</text>
 <circle class="pl-num" cx="40" cy="31" r="4.3"/><text class="pl-num-t" x="40" y="32.8">18</text>
 <circle class="pl-num" cx="44" cy="-17.5" r="4.3"/><text class="pl-num-t" x="44" y="-15.7">19</text>
-</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span><i style="background:#f2c744;border:1px solid #8a6410;border-radius:50%"></i>Punto de luz (esquemático)</span><span><i style="background:#fff;border:1.5px solid #c9762a"></i>Tomacorriente (esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346;border-radius:50%"></i>Llave (A/B, esquemático)</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/cocina.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span><i style="background:#f2c744;border:1px solid #8a6410;border-radius:50%"></i>Punto de luz (esquemático)</span><span><i style="background:#fff;border:1.5px solid #c9762a"></i>Tomacorriente (esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346;border-radius:50%"></i>Llave (A/B, esquemático)</span></div><p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/cocina.html">abrir ficha</a>).</p></div></details>
 <!--/PLANO-->
 <p class="capnote">El caño de gas al anafe cruza el muro contra Hab. 1: coordinar con los tomas de ese sector (misma rotura).</p>
 
 <h2 id="hab1">3. Habitación 1 — visitas (2,00 × 3,00)</h2>
-<p class="capnote">Puerta en el muro norte, en el extremo oeste; abre contra la pared oeste. Cama contra la pared oeste con la cabecera al sur; mesa de luz en el rincón sureste, al lado este de la cama; ropero en el rincón noreste.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck" data-id="hab1-spots"></td><td>Spots</td><td class="num">2</td><td>En línea por el centro (a 1,00 m de cada pared lateral), a 0,75 y 2,25 m del muro sur</td><td class="c">techo</td><td>IUG 2</td></tr>
@@ -466,12 +459,10 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <rect class="elec-toma" x="63.5" y="146" width="6" height="6" style="stroke:#3949ab"><title>Toma general, debajo de la llave (0,30 m) — TUG 2</title></rect>
 <rect class="elec-toma" x="23.5" y="15.5" width="6" height="6" style="stroke:#3949ab"><title>Toma de la mesa de luz (0,30 m) — TUG 2</title></rect>
 <text class="elec-pin" data-r="1" x="68.8" y="47.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">1</text><text class="elec-pin" data-r="1" x="68.8" y="122.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">1</text><text class="elec-pin" data-r="2" x="71.3" y="155.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">2</text><text class="elec-pin" data-r="4" x="71.3" y="145.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">4</text><text class="elec-pin" data-r="3" x="31.3" y="14.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">3</text>
-</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/habitacion-1.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span></div><p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/habitacion-1.html">abrir ficha</a>).</p></div></details>
 <!--/PLANO-->
-<p class="capnote">La cama va contra la pared oeste: el toma de la mesa de luz queda del lado este de la cabecera, en el muro sur. La llave y el toma general van juntos en el muro norte, uno sobre el otro.</p>
 
 <h2 id="hab2">4. Habitación 2 — secundaria (3,00 × 3,50)</h2>
-<p class="capnote">Puerta en el muro sur (pasillo), a 1,85 m de la pared este; abre hacia el este. Ropero contra el muro sur, lado este. Cama con la cabecera contra la pared este, del lado norte; mesa de luz en el rincón noreste. TV contra la pared oeste.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck" data-id="hab2-luz-central"></td><td>Luz central</td><td class="num">1</td><td>A 1,50 m del muro este y ~1,90 m del muro sur (centro del espacio libre, fuera del ropero)</td><td class="c">techo</td><td>IUG 2</td></tr>
@@ -494,11 +485,10 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <rect class="elec-toma" x="156.5" y="136" width="6" height="6" style="stroke:#3949ab"><title>Toma TV / escritorio (0,30 m) — TUG 2</title></rect>
 <rect class="elec-ext" x="84.5" y="181" width="9" height="6" rx="1" style="stroke:#9575cd;stroke-width:1.5" stroke-dasharray="2 1.4"><title>Caja del aire (previsto, ~2,20 m) — TUE</title></rect><text class="elec-sw-t" x="89" y="185.5" style="font-size:4px">A/C</text>
 <text class="elec-pin" data-r="1" x="93.8" y="105.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">1</text><text class="elec-pin" data-r="2" x="158.8" y="14.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">2</text><text class="elec-pin" data-r="3" x="23.3" y="87.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">3</text><text class="elec-pin" data-r="3" x="23.3" y="175.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">3</text><text class="elec-pin" data-r="4" x="164.3" y="135.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">4</text><text class="elec-pin" data-r="5" x="93.8" y="180.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">5</text>
-</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border-radius:2px;border:2px solid #9575cd;width:9px;height:9px"></i>TUE · aire Hab. 2 (previsto)</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/habitacion-2.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border-radius:2px;border:2px solid #9575cd;width:9px;height:9px"></i>TUE · aire Hab. 2 (previsto)</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/habitacion-2.html">abrir ficha</a>).</p></div></details>
 <!--/PLANO-->
 
 <h2 id="hab3">5. Habitación 3 — principal (3,50 × 3,50)</h2>
-<p class="capnote">Puerta en el muro sur (pasillo), a 0,35 m de la pared este; abre hacia el este. Ropero contra el muro sur, al oeste de la puerta. Cama con la cabecera contra la pared oeste, a 1,70–3,10 m del muro sur, con una mesa de luz a cada lado. TV contra la pared este, enfrentada a los pies de la cama.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck" data-id="hab3-luz-central"></td><td>Luz central</td><td class="num">1</td><td>A 1,75 m del muro este y ~2,00 m del muro sur (centro del espacio libre, fuera del ropero)</td><td class="c">techo</td><td>IUG 2</td></tr>
@@ -522,7 +512,7 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <rect class="elec-toma" x="161" y="181.5" width="6" height="6" style="stroke:#3949ab" stroke-dasharray="2 1.4"><title>Toma escritorio (0,30 m), a definir — TUG 2</title></rect>
 <rect class="elec-ext" x="180" y="66" width="9" height="6" rx="1" style="stroke:#ab47bc;stroke-width:1.5"><title>Caja del aire 3000 fg (~2,20 m) — TUE</title></rect><text class="elec-sw-t" x="184.5" y="70.5" style="font-size:4px">A/C</text>
 <text class="elec-pin" data-r="1" x="106.3" y="110.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">1</text><text class="elec-pin" data-r="2" x="78.8" y="14.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">2</text><text class="elec-pin" data-r="3" x="189.3" y="85.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">3</text><text class="elec-pin" data-r="3" x="189.3" y="175.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">3</text><text class="elec-pin" data-r="4" x="23.3" y="130.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">4</text><text class="elec-pin" data-r="5" x="168.8" y="180.9" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">5</text><text class="elec-pin" data-r="6" x="189.3" y="65.4" style="font-size:6px;font-weight:700;fill:#23231f;stroke:#fff;stroke-width:1.6px;paint-order:stroke">6</text>
-</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border-radius:2px;border:2px solid #ab47bc;width:9px;height:9px"></i>TUE · aire 3000 fg</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/habitacion-3.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #e8710a;width:9px;height:9px"></i>IUG 2 · luces zona privada</span><span><i style="background:#fff;border:2px solid #3949ab;width:9px;height:9px"></i>TUG 2 · tomas zona privada</span><span><i style="background:#fff;border-radius:2px;border:2px solid #ab47bc;width:9px;height:9px"></i>TUE · aire 3000 fg</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/habitacion-3.html">abrir ficha</a>).</p></div></details>
 <!--/PLANO-->
 
 <h2 id="pasillo">6. Pasillo (1,20 de ancho)</h2>
@@ -535,7 +525,7 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 </table></div>
 
 <h2 id="humedo">7. Baño, Antebaño y Lavadero</h2>
-<p class="capnote">Todo bajo diferencial reforzado. Las luces son resistentes a la humedad (IP44); la de la ducha, al chorro de agua (IP65). Ver <a href="ambientes/bano-lavadero.html">ficha</a> y <a href="plomeria.html">hoja del plomero</a> — misma pared oeste.</p>
+<p class="capnote">Todo bajo diferencial reforzado. Misma pared oeste que el plomero: ver <a href="ambientes/bano-lavadero.html">ficha</a> y <a href="plomeria.html">hoja del plomero</a> — misma pared oeste.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr class="grp"><td colspan="6">Lavadero (2,50 × 2,00)</td></tr>
@@ -666,11 +656,11 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <circle class="pl-num" cx="74" cy="262" r="4.3"/><text class="pl-num-t" x="74" y="263.8">14</text>
 <circle class="pl-num" cx="153" cy="232" r="4.3"/><text class="pl-num-t" x="153" y="233.8">15</text>
 <circle class="pl-num" cx="153" cy="30" r="4.3"/><text class="pl-num-t" x="153" y="31.8">16</text>
-</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span><i style="background:#f2c744;border:1px solid #8a6410;border-radius:50%"></i>Punto de luz (esquemático)</span><span><i style="background:#fff;border:1.5px solid #c9762a"></i>Tomacorriente (esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346;border-radius:50%"></i>Llave (L/A/B, esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346"></i>Extractor (E)</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/bano-lavadero.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex;flex-direction:column;gap:4px"><div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center"><span><i style="background:#f2c744;border:1px solid #8a6410;border-radius:50%"></i>Punto de luz (esquemático)</span><span><i style="background:#fff;border:1.5px solid #c9762a"></i>Tomacorriente (esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346;border-radius:50%"></i>Llave (L/A/B, esquemático)</span><span><i style="background:#fff;border:1.5px solid #5c5346"></i>Extractor (E)</span></div><p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/bano-lavadero.html">abrir ficha</a>).</p></div></details>
 <!--/PLANO-->
 
 <h2 id="galeria">8. Galería (12,50 × 5,00, sin cielorraso)</h2>
-<p class="capnote">Todo por fuera de la pared, atornillado a la estructura del techo (no a la chapa), resistente a la humedad (IP44). Medidas desde el extremo este de la galería. Mesa en el extremo este; asador en el oeste, contra el muro sur del Lavadero. Se alimenta desde adentro: el caño del fondo llega al Lavadero y sale por su muro.</p>
+<p class="capnote">Todo por fuera de la pared, atornillado a la estructura del techo (no a la chapa). Medidas desde el extremo este de la galería. Se alimenta desde adentro: el caño del fondo llega al Lavadero y sale por su muro.</p>
 <div class="tablewrap"><table>
 <tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>
 <tr><td class="ck" data-id="galeria-linea-de-artefactos"></td><td>Línea de artefactos</td><td class="num">—</td><td>Paralela a la pared de la casa, a ~1 m de ella, a lo largo de la galería</td><td class="c">estructura</td><td>IUG 3</td></tr>
@@ -698,7 +688,7 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <text class="pl-lbl" x="527" y="208">Paso de cañería (agua fría) — cruza desde el Lavadero</text>
 <text class="pl-lbl" x="527" y="174">Bacha (mesada asador)</text>
 <circle cx="572" cy="184" r="8" fill="#fff" stroke="#2e2e2b" stroke-width="1.1"/><text x="572" y="187.5" font-size="9.5" font-weight="700" fill="#2e2e2b" text-anchor="middle">20</text>
-</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #8d6e63;width:9px;height:9px"></i>IUG 3 · luces exteriores</span><span><i style="background:#fff;border:2px solid #546e7a;width:9px;height:9px"></i>TUE · tomas exteriores</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Dibujo esquemático, igual al de la ficha del ambiente (<a href="ambientes/galeria.html">abrir ficha</a>). Norte hacia abajo, este a la izquierda. Las medidas exactas están en la tabla.</p></div></details>
+</g></svg><div class="room-leg" data-layer="electricidad" style="display:flex"><span><i style="background:#f2c744;border-radius:50%;border:2px solid #8d6e63;width:9px;height:9px"></i>IUG 3 · luces exteriores</span><span><i style="background:#fff;border:2px solid #546e7a;width:9px;height:9px"></i>TUE · tomas exteriores</span><span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span><span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span></div><p class="capnote">Esquemático: norte hacia abajo, este a la izquierda. Medidas en la tabla (<a href="ambientes/galeria.html">abrir ficha</a>).</p></div></details>
 <!--/PLANO-->
 
 <h2 id="tapia">9. Tapia este (4 focos bidireccionales)</h2>
@@ -710,7 +700,6 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <tr><td class="ck" data-id="tapia-llave-de-combinacion-opcional"></td><td>Llave de combinación <span class="tag">opcional</span></td><td class="num">1</td><td>Botón 2 de la llave doble de la galería<details class="mas"><summary>ver detalle</summary><div>Junto a la corrediza (ver 8. Galería). Pide un cable de retorno entre los dos puntos.</div></details></td><td class="c">1,10</td><td>IUG 3</td></tr>
 <tr><td class="ck" data-id="tapia-cano"></td><td>Caño</td><td class="num">1</td><td>Sale de la caja hacia el este, enterrado o por la tapia: lo define el electricista</td><td class="c">—</td><td>IUG 3</td></tr>
 </table></div>
-<p class="capnote">Van en IUG 3 con la galería: son pocos watts y la térmica sobra. Si el electricista los prefiere separados, la caja de 24 tiene lugar. Opcional: una fotocélula en el circuito para que se prendan solos de noche.</p>
 
 <h2 id="frente">10. Frente norte (2 apliques exteriores)</h2>
 <p class="capnote">Dos luces en la fachada que da al patio y al garage. Dos luces IP65: un aplique bidireccional entre las ventanas (el mismo de la tapia este) y un spot embutido bajo la visera de la puerta. Los cables van embutidos en el muro, por el lado de afuera (bajo el revoque exterior), y entran a la casa por el mismo pase del aire del Living (arriba de la ventana del Living, sobre el muro norte).</p>
@@ -722,7 +711,6 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <tr><td class="ck" data-id="frente-cables-y-canos"></td><td>Cables y caños</td><td class="num">—</td><td>Caño embutido en el muro, del lado exterior, desde el pase del aire del Living hasta cada caja<details class="mas"><summary>ver detalle</summary><div>Se tapa con el revoque. Entra a la casa por ese pase y sigue al tablero. Marcar el recorrido y dejar los caños antes del revoque exterior.</div></details></td><td class="c">—</td><td>IUG 3</td></tr>
 <tr><td class="ck" data-id="frente-cano-que-ya-salio-sobre-el-dintel"></td><td>Caño que ya salió sobre el dintel</td><td class="num">1</td><td>Sale sobre el dintel, entre la puerta y la ventana de Hab. 2 (ya está)<details class="mas"><summary>ver detalle</summary><div>Es el caño de las luces exteriores del frente: se usa, no se sella. Que el electricista confirme por dónde llega y desde ahí reparta a la luz de la puerta y al aplique del medio.</div></details></td><td class="c">—</td><td>IUG 3</td></tr>
 </table></div>
-<p class="capnote">Suman 2 bocas a IUG 3 (queda en 8 con la galería y la tapia). Opcional: fotocélula o sensor de movimiento en el aplique de la puerta, para que se prenda solo de noche.</p>
 
 <div class="ok"><b>Garage:</b> ya está construido y tiene su instalación eléctrica propia. No se cuenta en esta hoja ni sale de este tablero.</div>
 
@@ -952,7 +940,7 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
   kids.forEach(function (e) {
     if (e.classList.contains('foot') || e.classList.contains('toc')) return;
     if (e.id === 'pendientes') { e.setAttribute('data-tab', 'pend'); return; }
-    if (e.id === 'tablero') tab = 'marcar';
+    if (e.id === 'tablero' || e.id === 'alturas') tab = 'marcar';
     if (e.id === 'comprar') tab = 'comprar';
     e.setAttribute('data-tab', tab);
   });
@@ -1135,6 +1123,11 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
     i.addEventListener('change', function () { li.classList.toggle('resuelto', i.checked); if (i.checked) pend[id] = 1; else delete pend[id]; guardar('elec-pend', pend); contarPend(); });
   });
   contarPend();
+})();
+(function () {
+  document.querySelectorAll('table.cards td.alt').forEach(function (c) {
+    var t = c.textContent.trim(); if (t === '0,30' || t === '1,10') c.classList.add('std');
+  });
 })();
 function todos(abrir) { document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d) { d.open = abrir; }); }
 document.getElementById('btnAbrir').addEventListener('click', function () { todos(true); });
