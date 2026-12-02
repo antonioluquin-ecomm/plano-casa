@@ -222,6 +222,16 @@ ul.compra li.hecho .cq{opacity:.5}
 #pendientes li.resuelto{opacity:.5}
 #pendientes li.resuelto b{text-decoration:line-through}
 @media print{ul.compra input,#pendientes .pk{display:none}}
+
+/* ---- bandera sin cortarse y tabla de caños compacta ---- */
+@media (max-width:700px){
+  table.cards tr.hasck,table.stack tr.hasck{min-height:76px}
+  table.compacta tr.hasck{min-height:0;padding-top:8px;padding-bottom:8px;margin:5px 0}
+  table.compacta td.ttl{font-size:14.5px;margin-bottom:1px}
+  table.compacta td{font-size:13px;line-height:1.4}
+  table.compacta td.ck{top:8px}
+  table.compacta button.rev{display:none}
+}
 </style></head><body><div class="wrap">
 <nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <a class="volver" href="index.html">← Volver al sitio</a>
@@ -298,8 +308,8 @@ ul.compra li.hecho .cq{opacity:.5}
 </table></div>
 <p class="capnote">Caja embutida de <b>24 módulos</b>. Disyuntor general y diferenciales bipolares; térmicas de los circuitos unipolares (si el electricista prefiere todas bipolares, la caja tiene que ser de 36). Jabalina y cable a tierra a todos los circuitos. El garage no cuelga de este tablero.</p>
 <p class="capnote"><b>Caños que salen de la caja: 10 en total.</b> Hoy hay 2 (el del medidor y el de los aires): faltan 8. Hay que dejarlos todos antes del fino de esa pared; después ya no se puede calar.</p>
-<div class="tablewrap"><table>
-<tr><th></th><th>Caño</th><th>Lleva</th></tr>
+<div class="tablewrap"><table class="compacta">
+<tr><th></th><th>Caño (dejarlo antes del fino)</th><th>Lleva</th></tr>
 <tr><td class="ck" data-id="tablero-medidor"></td><td>Medidor</td><td>Cable que viene del medidor (ya está)</td></tr>
 <tr><td class="ck" data-id="tablero-aire-living-comedor"></td><td>Aire Living-Comedor</td><td>TUE aire 6000 fg. El caño de los aires que ya está hecho sirve para uno de los 3</td></tr>
 <tr><td class="ck" data-id="tablero-aire-hab-3"></td><td>Aire Hab. 3</td><td>TUE aire 3000 fg</td></tr>
