@@ -203,6 +203,25 @@ table tr.revisar td:not(.alt):not(.circ){background:transparent}
 table.cards tr.revisar{box-shadow:inset 0 0 0 2px #e8710a}
 #barraRev{color:#ffb866;font-weight:600;padding:16px 8px;cursor:pointer;display:none}
 @media print{button.rev,#barraRev{display:none!important}}
+
+/* ---- lista de compras y pendientes tildables ---- */
+ul.compra{list-style:none;margin:8px 0 14px;padding:0}
+ul.compra li{margin:0;border-bottom:1px solid #ece9df}
+ul.compra label{display:grid;grid-template-columns:auto 1fr auto;gap:2px 12px;align-items:center;padding:12px 4px;cursor:pointer}
+ul.compra input{grid-row:1 / span 2;width:24px;height:24px;margin:0;accent-color:#4f8a2b}
+ul.compra .cn{font-weight:700;font-size:15px}
+ul.compra .cq{font-weight:700;font-size:15px;background:#23231f;color:#fff;border-radius:12px;padding:1px 10px;justify-self:end}
+ul.compra .cd{grid-column:2 / span 2;font-size:13px;color:#6a6a63}
+ul.compra li.hecho .cn,ul.compra li.hecho .cd{text-decoration:line-through;opacity:.55}
+ul.compra li.hecho .cq{opacity:.5}
+#pendientes li{position:relative}
+#pendientes li .pk{margin-right:8px;width:20px;height:20px;vertical-align:-4px;accent-color:#4f8a2b}
+#pendientes li .qn{display:inline-block;font-size:11px;font-weight:700;border-radius:9px;padding:1px 8px;margin-left:6px;vertical-align:1px;background:#e8e4d6;color:#4a4636}
+#pendientes li .qn.g{background:#dfe9f7;color:#1d3c6e}
+#pendientes li .qn.e{background:#fde9cf;color:#7a3f00}
+#pendientes li.resuelto{opacity:.5}
+#pendientes li.resuelto b{text-decoration:line-through}
+@media print{ul.compra input,#pendientes .pk{display:none}}
 </style></head><body><div class="wrap">
 <nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <a class="volver" href="index.html">← Volver al sitio</a>
@@ -220,7 +239,7 @@ table.cards tr.revisar{box-shadow:inset 0 0 0 2px #e8710a}
 </div>
 
 <div class="sheet">
-<div class="toc">Ir a: <a href="#orden">Orden</a> · <a href="#tablero">Tablero</a> · <a href="#living">Living-Comedor</a> · <a href="#cocina">Cocina</a> · <a href="#hab1">Hab. 1</a> · <a href="#hab2">Hab. 2</a> · <a href="#hab3">Hab. 3</a> · <a href="#pasillo">Pasillo</a> · <a href="#humedo">Baño, Antebaño, Lavadero</a> · <a href="#galeria">Galería</a> · <a href="#tapia">Tapia este</a> · <a href="#frente">Frente norte</a> · <a href="#mecanismos">Mecanismos</a> · <a href="#totales">Totales</a></div>
+<div class="toc">Ir a: <a href="#orden">Orden</a> · <a href="#tablero">Tablero</a> · <a href="#living">Living-Comedor</a> · <a href="#cocina">Cocina</a> · <a href="#hab1">Hab. 1</a> · <a href="#hab2">Hab. 2</a> · <a href="#hab3">Hab. 3</a> · <a href="#pasillo">Pasillo</a> · <a href="#humedo">Baño, Antebaño, Lavadero</a> · <a href="#galeria">Galería</a> · <a href="#tapia">Tapia este</a> · <a href="#frente">Frente norte</a> · <a href="#comprar">Compras</a></div>
 
 <details class="mas ubicarse"><summary>Para ubicarse: puntos cardinales, medidas y alturas</summary><div class="lead"><ul>
 <li><b>Puntos cardinales:</b> <b>norte</b> = calle y garage · <b>sur</b> = galería · <b>este</b> = retiro grande de 4,50 m (ventanas del Living) · <b>oeste</b> = retiro chico de 1,50 m (sector húmedo, Hab. 3).</li>
@@ -233,26 +252,26 @@ table.cards tr.revisar{box-shadow:inset 0 0 0 2px #e8710a}
 <details class="warn pend" id="pendientes"><summary><b>Pendientes para definir con el electricista (11)</b> <span class="mas-hint">tocar para ver la lista</span></summary>
 <div class="pgr">Definir ya, antes de colocar caños y cajas <span class="cnt">7</span></div>
 <ol class="pl-1" style="margin:4px 0 0;padding-left:20px">
-<li><b>Llave de Hab. 3:</b> va pegada al marco de la puerta, del lado oeste, pero el ropero arranca a ~7 cm del marco y la taparía. Opciones: achicar o correr el ropero 10–15 cm, o dejar la llave pegada al marco.</li>
-<li><b>Llaves del Living-Comedor, de la Galería y del Pasillo:</b> no estaban definidas en el proyecto; son una propuesta (marcadas <span class="tag">propuesta</span>).</li>
-<li><b>Luz del medio del Living (3 puntos):</b> definir cuál de las tres cajas (entrada sur, puerta norte, pasillo) lleva la llave intermedia y cuáles las de combinación. Cada combinación pide dos cables viajeros más (ver <a href="#mecanismos">Mecanismos</a>).</li>
-<li><b>Luces del frente norte:</b> por dónde llegan los cables. Hay un caño que ya salió sobre el dintel y también se habló del pase del aire del Living; definir cuál se usa y si se alimentan desde el tablero o desde la llave del muro norte (ver 10. Frente norte).</li>
-<li><b>Pileta (15 m²):</b> no figura en esta hoja. Definir si lleva bomba, luces o tomas y, si es así, circuito y caño (hoy solo hay un caño de reserva).</li>
-<li><b>Baja tensión:</b> TV, internet, timbre, portero y cámaras. Definir si se dejan caños de datos o de coaxial antes del revoque.</li>
-<li><b>Tapia este:</b> posiciones y altura de los 4 focos, y si van en el IUG 3 con la galería o separados.</li>
+<li data-id="pend-hab3-llave" data-quien="Gabriel"><b>Llave de Hab. 3:</b> va pegada al marco de la puerta, del lado oeste, pero el ropero arranca a ~7 cm del marco y la taparía. Opciones: achicar o correr el ropero 10–15 cm, o dejar la llave pegada al marco.</li>
+<li data-id="pend-llaves-propuestas" data-quien="Los dos"><b>Llaves del Living-Comedor, de la Galería y del Pasillo:</b> no estaban definidas en el proyecto; son una propuesta (marcadas <span class="tag">propuesta</span>).</li>
+<li data-id="pend-luz-medio" data-quien="Electricista"><b>Luz del medio del Living (3 puntos):</b> definir cuál de las tres cajas (entrada sur, puerta norte, pasillo) lleva la llave intermedia y cuáles las de combinación. Cada combinación pide dos cables viajeros más (ver <a href="#mecanismos">Mecanismos</a>).</li>
+<li data-id="pend-frente-norte" data-quien="Electricista"><b>Luces del frente norte:</b> por dónde llegan los cables. Hay un caño que ya salió sobre el dintel y también se habló del pase del aire del Living; definir cuál se usa y si se alimentan desde el tablero o desde la llave del muro norte (ver 10. Frente norte).</li>
+<li data-id="pend-caja-aire" data-quien="Electricista"><b>Pileta (15 m²):</b> no figura en esta hoja. Definir si lleva bomba, luces o tomas y, si es así, circuito y caño (hoy solo hay un caño de reserva).</li>
+<li data-id="pend-tablero" data-quien="Electricista"><b>Baja tensión:</b> TV, internet, timbre, portero y cámaras. Definir si se dejan caños de datos o de coaxial antes del revoque.</li>
+<li data-id="pend-pileta" data-quien="Gabriel"><b>Tapia este:</b> posiciones y altura de los 4 focos, y si van en el IUG 3 con la galería o separados.</li>
 </ol>
 <div class="pgr">Definir antes de comprar <span class="cnt">2</span></div>
 <ol class="pl-2" style="margin:4px 0 0;padding-left:20px">
-<li><b>Luz de la mesa del Comedor:</b> el ventilador reemplaza al colgante. Si se hace el cajón de luz de la ficha del Living, dejar un caño de reserva y una llave con dimmer.</li>
-<li><b>Tablero:</b> con unos 15 circuitos, los 24 módulos quedan con poca reserva. Confirmar la carga total y la sección de la acometida.</li>
+<li data-id="pend-baja-tension" data-quien="Gabriel"><b>Luz de la mesa del Comedor:</b> el ventilador reemplaza al colgante. Si se hace el cajón de luz de la ficha del Living, dejar un caño de reserva y una llave con dimmer.</li>
+<li data-id="pend-tapia" data-quien="Gabriel"><b>Tablero:</b> con unos 15 circuitos, los 24 módulos quedan con poca reserva. Confirmar la carga total y la sección de la acometida.</li>
 </ol>
 <div class="pgr">Medir en obra <span class="cnt">1</span></div>
 <ol class="pl-3" style="margin:4px 0 0;padding-left:20px">
-<li><b>Caja del aire del Living:</b> altura exacta (~2,25 m) según la viga que hay arriba de la ventana; medir antes de fijarla.</li>
+<li data-id="pend-luz-mesa" data-quien="Gabriel"><b>Caja del aire del Living:</b> altura exacta (~2,25 m) según la viga que hay arriba de la ventana; medir antes de fijarla.</li>
 </ol>
 <div class="pgr">Antes de cerrar el cielorraso <span class="cnt">1</span></div>
 <ol class="pl-4" style="margin:4px 0 0;padding-left:20px">
-<li><b>Ventiladores:</b> código distinto en cada uno, prueba de arranque antes de cerrar el cielorraso y diferencial de la caja norte (ver <a href="instructivo-verificar.html">Puntos a verificar</a>).</li>
+<li data-id="pend-ventiladores" data-quien="Electricista"><b>Ventiladores:</b> código distinto en cada uno, prueba de arranque antes de cerrar el cielorraso y diferencial de la caja norte (ver <a href="instructivo-verificar.html">Puntos a verificar</a>).</li>
 </ol>
 
 <div style="margin-top:8px;font-size:12px;color:#6a6a63">Marcas de las tablas: <span class="tag">propuesta</span> = no estaba en el proyecto, a confirmar · <span class="tag">a definir</span> = falta decidir la posición o el detalle · <span class="tag">opcional</span> = se hace solo si se quiere.</div></details>
@@ -689,7 +708,20 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 
 <div class="ok"><b>Garage:</b> ya está construido y tiene su instalación eléctrica propia. No se cuenta en esta hoja ni sale de este tablero.</div>
 
-<h2 id="mecanismos">Mecanismos a comprar</h2>
+<h2 id="comprar">Lista de compras</h2>
+<ul class="compra">
+<li data-id="comp-llave-triple"><label><input type="checkbox" class="cc"><span class="cn">Llave triple</span><span class="cq">×2</span><span class="cd">Living: entrada sur y puerta norte</span></label></li>
+<li data-id="comp-llave-doble"><label><input type="checkbox" class="cc"><span class="cn">Llave doble</span><span class="cq">×3</span><span class="cd">Cocina A, pasillo (entrada) y galería</span></label></li>
+<li data-id="comp-llave-simple"><label><input type="checkbox" class="cc"><span class="cn">Llave simple</span><span class="cq">×8</span><span class="cd">Cocina B, pasillo (recodo), 3 habitaciones, lavadero, antebaño y baño</span></label></li>
+<li data-id="comp-llave-intermedia"><label><input type="checkbox" class="cc"><span class="cn">Llave intermedia</span><span class="cq">×1</span><span class="cd">Para la luz del medio del Living (3 puntos)</span></label></li>
+<li data-id="comp-tomas"><label><input type="checkbox" class="cc"><span class="cn">Tomas embutidos</span><span class="cq">×26</span><span class="cd">Todos los ambientes, sin la galería</span></label></li>
+<li data-id="comp-tomas-ip44"><label><input type="checkbox" class="cc"><span class="cn">Tomas IP44 con tapa</span><span class="cq">×3</span><span class="cd">Galería</span></label></li>
+<li data-id="comp-cajas-aire"><label><input type="checkbox" class="cc"><span class="cn">Cajas para aire</span><span class="cq">×3</span><span class="cd">Living-Comedor, Hab. 2 (previsto) y Hab. 3</span></label></li>
+<li data-id="comp-extractor"><label><input type="checkbox" class="cc"><span class="cn">Extractor del baño</span><span class="cq">×1</span><span class="cd">Comparte llave con la luz</span></label></li>
+<li data-id="comp-ventiladores"><label><input type="checkbox" class="cc"><span class="cn">Ventilador de techo con luz</span><span class="cq">×2</span><span class="cd">Comedor y Living (Gadnic VENTLUZ30)</span></label></li>
+<li data-id="comp-luces"><label><input type="checkbox" class="cc"><span class="cn">Luces y spots</span><span class="cq">por ambiente</span><span class="cd">Las cantidades están en cada ambiente y en el detalle de abajo</span></label></li>
+</ul>
+<details class="mas" id="mecanismos"><summary>Detalle de cada caja y botón</summary>
 <p class="capnote">Las llaves de las tablas, caja por caja y botón por botón. "Combinación" = el mismo punto de luz se maneja desde dos cajas; con tres cajas, la del medio lleva una llave intermedia.</p>
 <div class="tablewrap"><table>
 <tr><th>Caja</th><th>Tipo</th><th>Botón 1</th><th>Botón 2</th><th>Botón 3</th></tr>
@@ -706,7 +738,8 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 </table></div>
 <p class="capnote"><b>Resumen:</b> 13 cajas (2 triples, 3 dobles y 8 simples) y 1 llave intermedia. Combinaciones: ventilador del Living (2 puntos), luz del medio (3 puntos, con la intermedia), luz del pasillo (2 puntos) y, si se hace, la tapia (2 puntos). Con la tapia en combinación, la caja de la galería suma un cable de retorno. Altura de todas: 1,10 m.</p>
 
-<h2 id="totales">Totales para comprar cajas</h2>
+</details>
+<details class="mas" id="totales"><summary>Cantidades por ambiente</summary>
 <div class="tablewrap"><table>
 <tr><th>Ambiente</th><th>Luces / spots</th><th>Llaves (cajas)</th><th>Tomas</th><th>Especiales</th></tr>
 <tr><td>Living-Comedor</td><td class="c">3 (2 ventiladores con luz + luz del medio)</td><td class="c">2</td><td class="c">6</td><td>Caja aire + tablero</td></tr>
@@ -723,6 +756,8 @@ Cada combinación pide dos cables viajeros más entre las cajas, además del ca�
 <tr><td>Tapia este</td><td class="c">4 focos bidireccionales</td><td class="c">(botón 3 de la triple del norte; opcional, botón 2 de la doble de la galería)</td><td class="c">0</td><td>—</td></tr>
 <tr><th>Total embutido (sin Galería)</th><th class="c">—</th><th class="c">12</th><th class="c">26</th><th>3 cajas de aire + extractor</th></tr>
 </table></div>
+
+</details>
 
 <div class="ok"><b>Agua y luz en la misma pasada.</b> En la pared oeste del sector húmedo conviene marcar de una sola vez las canaletas de agua y las de electricidad, para que el albañil rompa una sola vez y un caño y un cable no compitan por el mismo lugar.</div>
 
@@ -882,7 +917,7 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
         L.push('• ' + (nom ? nom + ': ' : '') + c.textContent.trim());
       });
     }
-    var p = document.querySelectorAll('#pendientes li');
+    var p = document.querySelectorAll('#pendientes li:not(.resuelto)');
     L.push('', '*Pendientes por definir (' + p.length + '):*');
     p.forEach(function (li) { var t = li.querySelector('b'); L.push('• ' + (t ? t.textContent.replace(/:$/, '') : li.textContent.slice(0, 40))); });
     var txt = L.join('\n');
@@ -900,7 +935,7 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
     if (e.classList.contains('foot') || e.classList.contains('toc')) return;
     if (e.id === 'pendientes') { e.setAttribute('data-tab', 'pend'); return; }
     if (e.id === 'tablero') tab = 'marcar';
-    if (e.id === 'mecanismos') tab = 'comprar';
+    if (e.id === 'comprar') tab = 'comprar';
     e.setAttribute('data-tab', tab);
   });
   var bar = document.createElement('div'); bar.className = 'tabs'; bar.setAttribute('role', 'tablist');
@@ -954,7 +989,7 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
 
 (function () {
   var sheet = document.querySelector('.sheet'); if (!sheet) return;
-  var EXCL = { orden: 1, mecanismos: 1, totales: 1 };
+  var EXCL = { orden: 1, comprar: 1 };
   var secs = [];
   Array.prototype.slice.call(sheet.querySelectorAll(':scope > h2[id]')).forEach(function (h) {
     if (EXCL[h.id]) return;
@@ -1042,6 +1077,38 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
 if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   navigator.serviceWorker.register('sw.js').catch(function () {});
 }
+
+(function () {
+  function leer(k) { try { return JSON.parse(localStorage.getItem(k) || '{}') || {}; } catch (e) { return {}; } }
+  function guardar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  // compras
+  var comp = leer('elec-comp'), lis = document.querySelectorAll('ul.compra li');
+  var h2c = document.getElementById('comprar'), cc = document.createElement('span'); cc.className = 'cnt'; if (h2c) h2c.appendChild(cc);
+  function contarComp() { var n = document.querySelectorAll('ul.compra li.hecho').length; cc.textContent = n + '/' + lis.length; cc.classList.toggle('ok', n === lis.length); }
+  lis.forEach(function (li) {
+    var id = li.getAttribute('data-id'), i = li.querySelector('input');
+    i.checked = !!comp[id]; li.classList.toggle('hecho', i.checked);
+    i.addEventListener('change', function () { li.classList.toggle('hecho', i.checked); if (i.checked) comp[id] = 1; else delete comp[id]; guardar('elec-comp', comp); contarComp(); });
+  });
+  contarComp();
+  // pendientes
+  var pend = leer('elec-pend'), ps = document.querySelectorAll('#pendientes li[data-id]');
+  var tabP = document.querySelector('.tabs [data-t=pend]'), sumB = document.querySelector('#pendientes > summary b');
+  function contarPend() {
+    var n = document.querySelectorAll('#pendientes li[data-id]:not(.resuelto)').length;
+    if (tabP) tabP.textContent = 'Pendientes ' + n;
+    if (sumB) sumB.textContent = 'Pendientes para definir con el electricista (' + n + ')';
+  }
+  ps.forEach(function (li) {
+    var id = li.getAttribute('data-id'), q = li.getAttribute('data-quien');
+    var i = document.createElement('input'); i.type = 'checkbox'; i.className = 'pk'; i.setAttribute('aria-label', 'Resuelto');
+    i.checked = !!pend[id]; li.classList.toggle('resuelto', i.checked);
+    li.insertBefore(i, li.firstChild);
+    var b = li.querySelector('b'); if (b && q) { var t = document.createElement('span'); t.className = 'qn ' + (q === 'Gabriel' ? 'g' : q === 'Electricista' ? 'e' : ''); t.textContent = q; b.parentNode.insertBefore(t, b.nextSibling); }
+    i.addEventListener('change', function () { li.classList.toggle('resuelto', i.checked); if (i.checked) pend[id] = 1; else delete pend[id]; guardar('elec-pend', pend); contarPend(); });
+  });
+  contarPend();
+})();
 function todos(abrir) { document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d) { d.open = abrir; }); }
 document.getElementById('btnAbrir').addEventListener('click', function () { todos(true); });
 document.getElementById('btnCerrar').addEventListener('click', function () { todos(false); });
