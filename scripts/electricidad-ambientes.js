@@ -126,7 +126,7 @@ function construir(nombre, html) {
   if (!out.includes('.elec-pin{')) out = out.replace('.room-leg{', () => '.elec-pin{display:none}\n.room-leg{');
   return out;
 }
-module.exports = { AMBIENTES, construir };
+module.exports = { AMBIENTES, FILAS, construir };
 if (require.main === module) {
   for (const n of Object.keys(AMBIENTES)) {
     const f = path.join(root, 'ambientes', n + '.html');

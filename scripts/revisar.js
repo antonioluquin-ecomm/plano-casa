@@ -80,6 +80,18 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   const { construir } = require('./planos-electricidad');
   const actual = read('electricidad.html');
   if (construir(actual) !== actual) fail('electricidad.html', 'los planos quedaron desactualizados: correr node scripts/planos-electricidad.js');
+  // los números de los puntos del plano apuntan a filas que existen en la tabla del ambiente
+  const SEC = { 'living-comedor': 'living', 'habitacion-1': 'hab1', 'habitacion-2': 'hab2', 'habitacion-3': 'hab3', galeria: 'galeria' };
+  for (const n of Object.keys(amb.FILAS)) {
+    const i = actual.indexOf('<h2 id="' + SEC[n] + '"');
+    const j = actual.indexOf('<h2 ', i + 5);
+    const tabla = actual.slice(i, j < 0 ? undefined : j).match(/<table[\s\S]*?<\/table>/);
+    const filas = tabla ? (tabla[0].match(/<tr><td class="ck"/g) || []).length : 0;
+    const items = amb.AMBIENTES[n].items.length;
+    if (amb.FILAS[n].length !== items) fail('scripts/electricidad-ambientes.js', 'FILAS de ' + n + ' tiene ' + amb.FILAS[n].length + ' números y el ambiente ' + items + ' puntos');
+    const max = Math.max(...amb.FILAS[n]);
+    if (max > filas) fail('electricidad.html', 'el plano de ' + n + ' numera hasta la fila ' + max + ' pero la tabla tiene ' + filas);
+  }
   // cada casilla de marcar lleva un identificador fijo y único (las marcas guardadas dependen de eso)
   const celdas = actual.match(/<td class="ck"[^>]*>/g) || [];
   const ids = celdas.map((c) => (c.match(/data-id="([^"]+)"/) || [])[1]);
