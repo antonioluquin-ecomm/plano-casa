@@ -163,6 +163,21 @@ tr.hecho td:nth-child(2){text-decoration:line-through}
 .pgr{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#6a5a1f;margin:14px 0 2px}
 .pgr .cnt{margin-left:6px}
 .resumen{margin-top:10px}
+
+/* ---- tanda 3: pestañas en el celular ---- */
+.tabs{display:none}
+@media (max-width:700px){
+  .tabs{display:flex;gap:0;margin:8px 0 4px;border:1px solid #cfcbbf;border-radius:10px;overflow:hidden}
+  .tabs button{flex:1;border:0;background:#faf9f5;font:inherit;font-size:14.5px;font-weight:600;padding:12px 4px;color:#55534c;border-right:1px solid #cfcbbf;cursor:pointer}
+  .tabs button:last-child{border-right:0}
+  .tabs button[aria-selected=true]{background:#23231f;color:#fff}
+  .sheet>[data-tab]{display:none}
+  body.t-marcar .sheet>[data-tab=marcar],body.t-comprar .sheet>[data-tab=comprar],body.t-pend .sheet>[data-tab=pend]{display:block}
+  body.t-marcar .sheet>.toc{display:block}
+  body.t-comprar .sheet>.toc,body.t-pend .sheet>.toc{display:none}
+  body.t-pend details#pendientes>summary{display:none}
+}
+@media print{.tabs{display:none!important}.sheet>[data-tab]{display:revert!important}}
 </style></head><body><div class="wrap">
 <nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <a class="volver" href="index.html">← Volver al sitio</a>
@@ -823,6 +838,42 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
     if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).then(listo, function () { prompt('Copiá el resumen:', txt); });
     else prompt('Copiá el resumen:', txt);
   });
+})();
+
+(function () {
+  var sheet = document.querySelector('.sheet'); if (!sheet) return;
+  var kids = Array.prototype.slice.call(sheet.children);
+  var tab = 'marcar';
+  kids.forEach(function (e) {
+    if (e.classList.contains('foot') || e.classList.contains('toc')) return;
+    if (e.id === 'pendientes') { e.setAttribute('data-tab', 'pend'); tab = 'marcar'; return; }
+    if (e.id === 'mecanismos') tab = 'comprar';
+    e.setAttribute('data-tab', tab);
+  });
+  var bar = document.createElement('div'); bar.className = 'tabs'; bar.setAttribute('role', 'tablist');
+  var defs = [['marcar', 'Marcar'], ['comprar', 'Comprar'], ['pend', 'Pendientes (11)']];
+  defs.forEach(function (d) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = d[1]; b.setAttribute('role', 'tab'); b.setAttribute('data-t', d[0]);
+    b.addEventListener('click', function () { poner(d[0]); window.scrollTo(0, 0); });
+    bar.appendChild(b);
+  });
+  var h1 = sheet.querySelector('h1');
+  var ref = document.querySelector('.toolbar');
+  ref.parentNode.insertBefore(bar, ref.nextSibling);
+  function poner(t) {
+    document.body.className = document.body.className.replace(/\bt-\w+/g, '').trim() + ' t-' + t;
+    Array.prototype.forEach.call(bar.children, function (b) { b.setAttribute('aria-selected', b.getAttribute('data-t') === t ? 'true' : 'false'); });
+    if (t === 'pend') document.getElementById('pendientes').open = true;
+    try { sessionStorage.setItem('elec-tab', t); } catch (e) {}
+  }
+  function tabDe(el) { while (el && el.parentNode !== sheet) el = el.parentNode; return el && el.getAttribute ? el.getAttribute('data-tab') : null; }
+  var ini = 'marcar'; try { ini = sessionStorage.getItem('elec-tab') || 'marcar'; } catch (e) {}
+  poner(ini);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.id === 'barraTop') return;
+    var id = a.getAttribute('href').slice(1); var t = id && document.getElementById(id); if (!t) return;
+    var d = tabDe(t); if (d && !document.body.classList.contains('t-' + d)) { poner(d); setTimeout(function () { t.scrollIntoView(); }, 0); }
+  }, true);
 })();
 function todos(abrir) { document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d) { d.open = abrir; }); }
 document.getElementById('btnAbrir').addEventListener('click', function () { todos(true); });
