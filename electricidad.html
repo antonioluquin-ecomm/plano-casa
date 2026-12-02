@@ -244,6 +244,8 @@ h2.acc .cnt.ok:before{content:"✓ "}
   table.compacta button.rev{display:none}
 }
 
+/* ---- celdas vacías no se muestran en tarjetas ---- */
+@media (max-width:700px){table.stack td.vacia{display:none}}
 /* ---- botones más grandes para el pulgar ---- */
 @media (max-width:700px){
   td.ck input.chk{width:32px;height:32px}
@@ -1139,6 +1141,9 @@ if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
   document.querySelectorAll('table.cards td.alt').forEach(function (c) {
     var t = c.textContent.trim(); if (t === '0,30' || t === '1,10') c.classList.add('std');
   });
+})();
+(function () {
+  document.querySelectorAll('table.stack td').forEach(function (c) { if (c.textContent.trim() === '—' && !c.classList.contains('ttl')) c.classList.add('vacia'); });
 })();
 function todos(abrir) { document.querySelectorAll('details.mas, details.pl, details.pend').forEach(function (d) { d.open = abrir; }); }
 document.getElementById('btnAbrir').addEventListener('click', function () { todos(true); });
