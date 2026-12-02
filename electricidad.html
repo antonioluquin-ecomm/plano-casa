@@ -189,7 +189,8 @@ h2.acc{cursor:pointer;position:relative;padding:13px 40px 13px 14px;margin:10px 
 h2.acc:after{content:"";position:absolute;right:16px;top:50%;width:8px;height:8px;border-right:2px solid #55534c;border-bottom:2px solid #55534c;transform:translateY(-70%) rotate(45deg);transition:transform .15s}
 h2.acc.abierta{background:#fff;border-color:#23231f}
 h2.acc.abierta:after{transform:translateY(-30%) rotate(225deg)}
-h2.acc .cnt{float:right;margin-right:6px}
+h2.acc{display:flex;align-items:center;justify-content:space-between;gap:8px}
+h2.acc .cnt{float:none;flex:none;margin:0 6px 0 auto}
 .secbody{display:none;padding-top:4px}
 .secbody.abierta{display:block}
 body .sheet>.secbody:not(.abierta){display:none!important}
@@ -241,6 +242,16 @@ h2.acc .cnt.ok:before{content:"✓ "}
   table.compacta td{font-size:13px;line-height:1.4}
   table.compacta td.ck{top:8px}
   table.compacta button.rev{display:none}
+}
+
+/* ---- botones más grandes para el pulgar ---- */
+@media (max-width:700px){
+  td.ck input.chk{width:32px;height:32px}
+  button.rev{width:34px;height:34px;margin-top:8px;font-size:17px}
+  td.ck{width:34px;left:11px}
+  table.cards tr.hasck,table.stack tr.hasck{min-height:92px;padding-left:54px}
+  table.compacta tr.hasck{min-height:0}
+  .volver{padding:12px 0;margin:-4px 0 4px}
 }
 </style></head><body><div class="wrap">
 <nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a class="here" href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
