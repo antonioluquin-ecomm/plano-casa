@@ -223,6 +223,14 @@ ul.compra li.hecho .cq{opacity:.5}
 #pendientes li.resuelto b{text-decoration:line-through}
 @media print{ul.compra input,#pendientes .pk{display:none}}
 
+/* ---- siguiente ambiente, ambientes completos, sin "Ir a" en celular ---- */
+button.sig{display:block;width:100%;margin:14px 0 6px;padding:14px;border:1px solid #23231f;border-radius:10px;background:#23231f;color:#fff;font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+h2.acc:has(.cnt.ok){background:#eef5e3;border-color:#b8d49a}
+h2.acc .cnt.ok:before{content:"✓ "}
+@media print{button.sig{display:none!important}}
+@media (max-width:700px){
+  .sheet>.toc,body.t-marcar .sheet>.toc{display:none!important}
+}
 /* ---- bandera sin cortarse y tabla de caños compacta ---- */
 @media (max-width:700px){
   table.cards tr.hasck,table.stack tr.hasck{min-height:76px}
@@ -1026,6 +1034,15 @@ document.getElementById('btnImprimir').addEventListener('click', function () { w
   secs.forEach(function (x) {
     x.h.addEventListener('click', function (e) { if (e.target.closest('a')) return; alternar(x); });
     x.h.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); alternar(x); } });
+  });
+  // botón "Siguiente" al final de cada ambiente
+  secs.forEach(function (x, i) {
+    var sig = secs[i + 1]; if (!sig) return;
+    var c = sig.h.cloneNode(true); c.querySelectorAll('.cnt').forEach(function (n) { n.remove(); });
+    var nom = c.textContent.replace(/^\s*\d+\.\s*/, '').replace(/\s*\(.*$/, '').replace(/\s+—.*$/, '').trim();
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'sig'; b.textContent = 'Siguiente: ' + nom + ' →';
+    b.addEventListener('click', function () { abrir(sig, true, true); });
+    x.c.appendChild(b);
   });
   function deElemento(el) { return secs.filter(function (x) { return x.c.contains(el) || x.h === el; })[0]; }
   // links internos (índice, referencias): abren el ambiente al que apuntan
