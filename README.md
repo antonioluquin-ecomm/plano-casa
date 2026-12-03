@@ -6,6 +6,7 @@ Anteproyecto de una vivienda de una planta con galería, garage y pileta, en un 
 
 - **[Inicio](index.html)** — resumen y acceso a todo
 - **[Plano general](plano-general.html)** — planta acotada completa (muros, aberturas, cotas, cuadro de superficies)
+- **[Recorrido 3D](recorrido-3d.html)** — la casa en 3D para caminarla en primera persona o verla desde arriba; se genera desde la planta del plano general (`node scripts/generar-3d.js` después de tocar muros o aberturas)
 - **[Instructivo](instructivo.html)** — criterios de puertas/ventanas, techo, tanque de agua, materiales de muros y observaciones técnicas
 - **[Plomería — hoja para el plomero](plomeria.html)** — agua y desagües boca por boca, con alturas, orden de trabajo y reparto de tareas
 - **[Electricidad — hoja para el electricista](electricidad.html)** — luces, llaves, tomas y cajas de aire por ambiente, con medidas para marcar en obra

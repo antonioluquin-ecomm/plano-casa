@@ -100,6 +100,17 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   if (rep.length) fail('electricidad.html', 'identificadores de casilla repetidos: ' + [...new Set(rep)].join(', '));
 }
 
+// ---------- 3D ----------
+{
+  // el recorrido 3D se arma desde la planta: si cambió plano-general.html hay que regenerar los datos
+  const { generar } = require('./generar-3d');
+  if (!fs.existsSync(path.join(root, 'recorrido-3d-datos.js')) || read('recorrido-3d-datos.js') !== generar()) {
+    fail('recorrido-3d-datos.js', 'quedó desactualizado respecto de plano-general.html: correr node scripts/generar-3d.js');
+  }
+  // un tramo de muro del plano que tapa una abertura o deja un hueco de más (pasa cuando se cambia una ventana y no el muro)
+  require('./generar-3d').avisos().forEach((a) => fail('plano-general.html', a));
+}
+
 // ---------- resultado ----------
 if (problems.length) {
   console.log(`Se encontraron ${problems.length} problemas en ${pages.length} páginas:\n`);

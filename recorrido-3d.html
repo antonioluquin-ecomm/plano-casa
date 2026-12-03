@@ -1,0 +1,796 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Recorrido 3D — vivienda</title><style>
+html,body{height:100%}
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;margin:0;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0;padding:10px 16px;border-bottom:1px solid #e6e3da;background:#f4f3ef}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav{display:none!important}}
+#stage{position:relative;flex:1;min-height:0;background:#cfe3f2;overflow:hidden}
+#lienzo{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;outline:none}
+#lienzo.arrastra{cursor:grabbing}
+.panel{position:absolute;background:rgba(255,255,255,.92);border:1px solid #dedbd1;border-radius:10px;box-shadow:0 1px 4px rgba(0,0,0,.12);font-size:12.5px}
+#hud{top:12px;left:12px;padding:10px 12px;max-width:260px}
+#hud h1{font-size:15px;margin:0 0 2px;font-weight:600}
+#hud .donde{font-size:13px;color:#4f4d47;margin-bottom:8px;min-height:1.3em}
+#hud .donde b{color:#23231f}
+.seg{display:flex;gap:0;margin-bottom:8px}
+.seg button{flex:1;font:inherit;padding:6px 8px;border:1px solid #cfccc1;background:#fff;color:#4f4d47;cursor:pointer}
+.seg button:first-child{border-radius:7px 0 0 7px}
+.seg button:last-child{border-radius:0 7px 7px 0;border-left:0}
+.seg button.on{background:#23231f;color:#fff;border-color:#23231f}
+.fila{display:flex;align-items:center;gap:8px;margin:5px 0;color:#4f4d47}
+.fila label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.fila input[type=range]{flex:1;min-width:0}
+.ayuda{margin-top:8px;padding-top:7px;border-top:1px solid #e6e3da;color:#6a6a63;line-height:1.5;font-size:12px}
+.ayuda kbd{background:#f1efe8;border:1px solid #d9d6cb;border-radius:4px;padding:0 4px;font:inherit;font-size:11.5px}
+#mini{right:12px;top:12px;padding:6px;line-height:0}
+#mini canvas{display:block;border-radius:5px;cursor:crosshair}
+#mini .t{font-size:11px;color:#8a877e;line-height:1.3;margin:4px 2px 0;text-align:center}
+#chips{left:12px;right:12px;bottom:12px;padding:7px 8px;display:flex;gap:6px;overflow-x:auto;white-space:nowrap;scrollbar-width:thin}
+#chips b{font-size:11.5px;font-weight:600;color:#8a877e;align-self:center;margin-right:2px}
+#chips button{font:inherit;border:1px solid #d9d6cb;background:#fff;color:#23231f;border-radius:999px;padding:4px 11px;cursor:pointer;flex:none}
+#chips button:hover{background:#f1efe8}
+#carga,#error{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#4f4d47;font-size:14px;background:#f4f3ef;z-index:5}
+#error{display:none}
+#ocultar{display:none}
+@media (max-width:640px){
+  #hud{max-width:none;right:12px;padding:8px 10px}
+  #hud .ayuda{display:none}
+  #mini{top:auto;bottom:62px;right:12px}
+  #mini canvas{width:90px;height:auto}
+  #mini .t{display:none}
+}
+</style></head><body>
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a class="here" href="recorrido-3d.html">Recorrido 3D</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+
+<div id="stage">
+  <canvas id="lienzo" tabindex="0" aria-label="Maqueta 3D de la vivienda"></canvas>
+  <div id="carga">Armando la maqueta…</div>
+  <div id="error"><div><b>No se pudo mostrar el 3D.</b><br>Hace falta un navegador con WebGL y conexión para bajar la librería (three.js).<br>El plano 2D sigue en <a href="plano-general.html">Plano general</a>.</div></div>
+
+  <div class="panel" id="hud">
+    <h1>Recorrido 3D</h1>
+    <div class="donde" id="donde">—</div>
+    <div class="seg"><button id="bCaminar" class="on" type="button">Caminar</button><button id="bAerea" type="button">Vista aérea</button></div>
+    <div class="seg" title="Obra hoy: como está al 30/11 (ladrillo a la vista, sin pisos ni cielorraso). Terminada: con las terminaciones del diseño."><button id="bObra" class="on" type="button">Obra hoy</button><button id="bFinal" type="button">Terminada</button></div>
+    <div class="fila"><label><input type="checkbox" id="cTecho"> Techo</label><label><input type="checkbox" id="cEtiq"> Nombres</label></div>
+    <div class="fila">Sol <input type="range" id="rHora" min="7" max="19" step="0.25" value="11"><span id="tHora" style="min-width:3.2em;text-align:right">11:00</span></div>
+    <div class="ayuda" id="ayuda"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas para moverte · <kbd>Shift</kbd> corre · arrastrá con el mouse para mirar. En el celular: arrastrá a la izquierda para caminar y a la derecha para mirar. Tocá el mini-plano para ir a ese punto.</div>
+  </div>
+
+  <div class="panel" id="mini"><canvas id="miniCv"></canvas><div class="t">Norte hacia abajo, como en el plano</div></div>
+  <div class="panel" id="chips"><b>Ir a</b></div>
+</div>
+
+<script src="recorrido-3d-datos.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+const D = window.PLANO3D;
+const $ = (id) => document.getElementById(id);
+const canvas = $('lienzo'), stage = $('stage');
+
+// ───────── medidas del proyecto (ver instructivo-obra-gruesa.html) ─────────
+// alturas de la casa: vienen con los datos del plano (scripts/generar-3d.js), las mismas que usa el cómputo
+const A = D.alturas;
+const H_INT = A.interior, H_CIELO = A.cielorraso;
+const Z_SUR = A.zSur, Z_NORTE = A.zNorte, Z_SUR_LAV = A.zSurLav, X_LAV = A.xLav;
+// la pendiente la dan los muros: 3,00 al norte, 3,85 al sur; en el tramo del Lavadero el muro sur está en z 11,3
+function remate(x, z) {
+  const zs = x < X_LAV ? Z_SUR : Z_SUR_LAV;
+  return A.norte + (A.sur - A.norte) * (Z_NORTE - Math.min(Math.max(z, zs), Z_NORTE + 0.5)) / (Z_NORTE - zs);
+}
+const H_LOTE = 2.2;        // medianeras y garage existente, sobre el piso de la casa (supuesto: el diseño no lo define)
+const EYE = 1.6, RADIO = 0.24;
+
+let renderer;
+try {
+  renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+} catch (e) { $('carga').style.display = 'none'; $('error').style.display = 'flex'; throw e; }
+renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.25;
+
+const scene = new THREE.Scene();
+const cielo = new THREE.Color(0xcfe3f2);
+scene.background = cielo.clone();
+scene.fog = new THREE.Fog(0xcfe3f2, 70, 170);
+const camera = new THREE.PerspectiveCamera(72, 1, 0.05, 400);
+camera.rotation.order = 'YXZ';
+
+// ───────── luces ─────────
+const hemi = new THREE.HemisphereLight(0xe3efff, 0x8d8a78, 0.95);
+scene.add(hemi);
+const sol = new THREE.DirectionalLight(0xfff1dc, 2.6);
+sol.castShadow = true;
+sol.shadow.mapSize.set(4096, 4096);
+const sc = sol.shadow.camera; sc.left = -24; sc.right = 24; sc.top = 24; sc.bottom = -24; sc.near = 1; sc.far = 120;
+sol.shadow.bias = -0.0006; sol.shadow.normalBias = 0.03;
+sol.target.position.set(8, 0, 15);
+scene.add(sol, sol.target);
+
+function ponerSol(hora) {
+  const t = (hora - 7) / 12, a = Math.PI * t;               // sale por el Este (−x), mediodía al Norte (+z), se pone al Oeste (+x)
+  const elev = (8 + 52 * Math.sin(a)) * Math.PI / 180;
+  const R = 70;
+  sol.position.set(8 + (-Math.cos(a)) * Math.cos(elev) * R, Math.sin(elev) * R, 15 + Math.sin(a) * Math.cos(elev) * R);
+  const alto = Math.sin(a);
+  sol.intensity = 0.4 + 2.4 * Math.pow(alto, 0.6);
+  sol.color.setHSL(0.10, 0.55 - 0.3 * alto, 0.82 + 0.1 * alto);
+  const c = new THREE.Color(0x1d2a46).lerp(new THREE.Color(0xcfe3f2), Math.min(1, alto * 1.8));
+  scene.background.copy(c); scene.fog.color.copy(c);
+  hemi.intensity = 0.5 + 0.5 * Math.min(1, alto * 1.6);
+}
+
+// ───────── materiales ─────────
+const M = (color, o = {}) => new THREE.MeshStandardMaterial(Object.assign({ color, roughness: 0.92, metalness: 0 }, o));
+const mat = {
+  casaExt: M(0xd9c7a8), casaInt: M(0xf2f0ea), casaBajo: M(0xd9c7a8), sardinel: M(0xd9c7a8), bajo: M(0xcfcbc0),
+  marco: M(0xf2f2f0, { roughness: 0.35, metalness: 0.2 }),
+  hormigon: M(0xa9a69e, { roughness: 0.95 }), mortero: M(0xa29d94, { roughness: 0.95 }), asfalto: M(0x1b1b1b, { roughness: 0.7 }),
+  reja: M(0x2a2a2a, { roughness: 0.5, metalness: 0.4 }), alfeizar: M(0xe6e1d6, { roughness: 0.6 }),
+  vidrio: M(0xa8d3ea, { transparent: true, opacity: 0.28, roughness: 0.05, metalness: 0.1, depthWrite: false }),
+  hoja: M(0x8a5a34, { roughness: 0.7 }),
+  cielo: M(0xfafaf8, { roughness: 1 }),
+  chapa: M(0xa3aaae, { roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide }),
+  pasto: M(0x8fa86c, { roughness: 1 }), calle: M(0xb5baa8, { roughness: 1 }),
+  agua: M(0x4aa6cc, { roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.85 }),
+  borde: M(0xe8e4da),
+  piedra: M(0x4b4e52, { roughness: 0.85 }), negro: M(0x2a2c2e, { roughness: 0.5, metalness: 0.3 }),
+  blanco: M(0xf3f3f1, { roughness: 0.4 }), contrapiso: M(0xb9b6ae),
+};
+const pm = { polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 };
+const piso = {
+  porcelanato: M(0xe4e2de, Object.assign({ roughness: 0.22 }, pm)),   // San Lorenzo Striato Bianco pulido 57,7 x 57,7
+  benfica: M(0xe2d5b6, Object.assign({ roughness: 0.55 }, pm)),       // Allpa Benfica Marfil 36 x 36 (dormitorios)
+  granito: M(0x6f5543, Object.assign({ roughness: 0.6 }, pm)),        // Baño + Lavadero: Scop Granito Marrón (opción "ideal"; la otra es gris)
+  galfill: M(0xcdb99a), garfill: M(0xb4b1a9), rampfill: M(0xa9a599),
+};
+
+// ladrillo común a la vista (25 x 5,5 cm, junta de 1,5 cm), en metros: el muro se texturiza por coordenadas de mundo
+function texLadrillo() {
+  const S = 400, W = Math.round(1.06 * S), H = Math.round(0.56 * S);      // 4 ladrillos x 8 hiladas
+  const cv = document.createElement('canvas'); cv.width = W; cv.height = H;
+  const c = cv.getContext('2d');
+  c.fillStyle = '#a39a8f'; c.fillRect(0, 0, W, H);
+  let sem = 11; const rnd = () => (sem = (sem * 16807) % 2147483647) / 2147483647;
+  const mod = 0.265 * S, fil = 0.07 * S, bw = 0.25 * S, bh = 0.055 * S, j = 0.015 * S;
+  for (let r = 0; r < 8; r++) {
+    const off = r % 2 ? mod / 2 : 0;
+    for (let i = -1; i < 5; i++) {
+      c.fillStyle = 'hsl(' + (12 + rnd() * 9) + ',' + (48 + rnd() * 16) + '%,' + (38 + rnd() * 12) + '%)';
+      c.fillRect(i * mod + off + j / 2, r * fil + j / 2, bw, bh);
+    }
+  }
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 1.06, 1 / 0.56); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+  return t;
+}
+const LADRILLO = texLadrillo();
+
+// chapa acanalada: ondas cada ~7,6 cm que corren en el sentido de la pendiente
+function chapaAcanalada(ancho) {
+  const cv = document.createElement('canvas'); cv.width = 64; cv.height = 4;
+  const c = cv.getContext('2d'), g = c.createLinearGradient(0, 0, 64, 0);
+  g.addColorStop(0, '#9aa5ad'); g.addColorStop(0.5, '#dfe6ea'); g.addColorStop(1, '#9aa5ad');
+  c.fillStyle = g; c.fillRect(0, 0, 64, 4);
+  const t = new THREE.CanvasTexture(cv); t.wrapS = THREE.RepeatWrapping; t.repeat.set(ancho / 0.076, 1); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return M(0xffffff, { map: t, roughness: 0.5, metalness: 0.1, side: THREE.DoubleSide });
+}
+
+// ───────── geometría ─────────
+const grupoCasa = new THREE.Group(); scene.add(grupoCasa);
+const grupoTecho = new THREE.Group(); scene.add(grupoTecho);
+const grupoObra = new THREE.Group(); scene.add(grupoObra);          // lo que se ve hoy: hormigón a la vista, asfalto, respiraderos
+const grupoFinal = new THREE.Group(); scene.add(grupoFinal);        // terminaciones del diseño: pisos, piedra, visera, canaleta
+const grupoCielo = new THREE.Group(); scene.add(grupoCielo);        // cielorraso (todavía no está)
+const grupoPuertasInt = new THREE.Group(); scene.add(grupoPuertasInt);
+const T = 0.15;           // espesor de muro (ladrillo común, único tipo)
+const colisiones = [];   // rectángulos [x0,z0,x1,z1] que frenan al que camina
+
+// Caja entre (x0,z0)-(x1,z1) desde y0 hasta top (número o función de z: muros con coronamiento en pendiente).
+// Las coordenadas de textura van en metros, así el ladrillo tiene siempre el mismo tamaño.
+let destino = grupoCasa;
+function caja(x0, z0, x1, z1, y0, top, material, sombra = true) {
+  const g = new THREE.BoxGeometry(x1 - x0, 1, z1 - z0);
+  g.translate((x0 + x1) / 2, 0.5, (z0 + z1) / 2);
+  const p = g.attributes.position;
+  const val = (f, z) => typeof f === 'function' ? f(z) : f;
+  for (let i = 0; i < p.count; i++) p.setY(i, p.getY(i) > 0.5 ? val(top, p.getZ(i)) : val(y0, p.getZ(i)));
+  g.computeVertexNormals();
+  const n = g.attributes.normal, uv = g.attributes.uv;
+  for (let i = 0; i < p.count; i++) {
+    const ax = Math.abs(n.getX(i)), ay = Math.abs(n.getY(i)), az = Math.abs(n.getZ(i));
+    if (ax >= ay && ax >= az) uv.setXY(i, p.getZ(i), p.getY(i));
+    else if (az >= ay) uv.setXY(i, p.getX(i), p.getY(i));
+    else uv.setXY(i, p.getX(i), p.getZ(i));
+  }
+  const m = new THREE.Mesh(g, material);
+  m.castShadow = sombra; m.receiveShadow = true;
+  destino.add(m);
+  return m;
+}
+function plano(x0, z0, x1, z1, y, material, hacia = 1) {
+  const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0);
+  g.rotateX(-hacia * Math.PI / 2);
+  const m = new THREE.Mesh(g, material);
+  m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2);
+  m.receiveShadow = true;
+  return m;
+}
+
+const ambientes = D.pisos;
+
+// ───────── niveles (instructivo-obra-gruesa › Replanteo y niveles) ─────────
+// Todo relativo al piso terminado de la casa = ±0,00. El lote es un pozo: el terreno natural está 0,70 m
+// abajo y la calle / vecinos / garage 0,40 m arriba.
+const N = { terreno: -0.70, galeria: -0.15, casa: 0, calle: 0.40 };
+const BASE = N.terreno;
+const zonas = [];   // rectángulos con su nivel (número, o función de z para rampas); gana la última que contenga el punto
+const zona = (x0, z0, x1, z1, f, material) => zonas.push({ x0, z0, x1, z1, f, material });
+const L = D.lote;
+
+// galería, pasillo oeste y espacio garage-casa: +0,55 de relleno = −0,15 respecto de la casa
+D.pisos.filter((a) => a.tipo === 'galfill').forEach((a) => zona(a.x0, a.z0, a.x1, a.z1, N.galeria, piso.galfill));
+zona(14.5, 13.3, L.x1, 24, N.galeria, piso.galfill);                          // pasillo lateral oeste (retiro 1,50) y su prolongación
+// la casa: platea a ±0,00 (los pisos de cada ambiente van encima)
+zona(4.45, 13.25, 14.55, 21.05, N.casa, mat.contrapiso);                     // por dentro de la cara exterior: el ladrillo de cimiento queda a la vista
+D.pisos.filter((a) => a.nombre === 'Lavadero').forEach((a) => zona(a.x0 - 0.05, a.z0 - 0.05, a.x1 + 0.05, a.z1 + 0.05, N.casa, mat.contrapiso));
+// garage a nivel calle (+0,40) con su descanso de 2,00 x 2,00; rampa de 4,00 m (10%) y escalera de 3 escalones de 0,133 m
+zona(8, 24, L.x1, L.z1, N.calle, piso.garfill);
+zona(6, 28, 8, 30, N.calle, piso.garfill);
+zona(6.9, 24, 8.0, 28, (z) => N.calle * (z - 24) / 4, piso.rampfill);
+zona(6.1, 24, 6.9, 27.4, N.casa, piso.rampfill);
+[[27.8, 0.267], [27.6, 0.133], [27.4, 0]].forEach(([z, n]) => zona(6.1, z, 6.9, z + 0.2, n, piso.rampfill));
+// escalera de 3 escalones de 0,18 m hacia el pasillo este (sin relleno, −0,70)
+[[4.5, -0.517], [4.9, -0.333], [5.3, -0.15]].forEach(([x, n]) => zona(x, 21, x + 0.4, 24, n, piso.rampfill));
+
+function nivel(x, z) {
+  let n = BASE;
+  for (const q of zonas) if (x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) n = typeof q.f === 'function' ? q.f(z) : q.f;
+  return n;
+}
+zonas.forEach((q) => caja(q.x0, q.z0, q.x1, q.z1, BASE, q.f, q.material));
+
+// suelo del lote (terreno natural) y entorno a nivel calle
+{
+  const pasto = plano(L.x0, L.z0, L.x1, L.z1, BASE, mat.pasto); scene.add(pasto);
+  [[-80, -80, L.x0, 110], [L.x1, -80, 96, 110], [L.x0, -80, L.x1, L.z0], [L.x0, L.z1, L.x1, 110]]
+    .forEach((r) => caja(r[0], r[1], r[2], r[3], BASE, N.calle, mat.calle, false));
+}
+
+// pisos y cielorrasos de los ambientes (porcelanato en la zona social, Benfica en dormitorios — ver compras-pisos.html)
+const pisoDe = (nombre) => /^Hab/.test(nombre) ? piso.benfica : ['Baño', 'Lavadero'].includes(nombre) ? piso.granito : piso.porcelanato;
+D.pisos.forEach((a) => {
+  if (a.tipo !== 'rmfill' && a.tipo !== 'pasfill') return;
+  grupoFinal.add(plano(a.x0, a.z0, a.x1, a.z1, 0.002, pisoDe(a.nombre)));
+  const c = plano(a.x0, a.z0, a.x1, a.z1, H_CIELO, mat.cielo, -1);
+  c.castShadow = true; c.receiveShadow = false; grupoCielo.add(c);
+});
+
+// pileta (a nivel del terreno; la profundidad no está definida)
+if (D.pileta) {
+  const w = D.pileta;
+  const a = plano(w.x0, w.z0, w.x1, w.z1, BASE + 0.05, mat.agua); scene.add(a);
+  const e = 0.18, h = 0.12;
+  [[w.x0 - e, w.z0 - e, w.x1 + e, w.z0], [w.x0 - e, w.z1, w.x1 + e, w.z1 + e], [w.x0 - e, w.z0, w.x0, w.z1], [w.x1, w.z0, w.x1 + e, w.z1]]
+    .forEach((r) => caja(r[0], r[1], r[2], r[3], BASE, BASE + h, mat.borde));
+  colisiones.push([w.x0 - 0.3, w.z0 - 0.3, w.x1 + 0.3, w.z1 + 0.3]);
+}
+
+// garage (ya construido, abierto al este y al sur): techo de chapa con caída al norte; los muros que tiene (oeste y frente) llegan hasta él (alturas: supuesto, ~2,90 m sobre su piso al sur)
+const techoGarage = (z) => N.calle + 2.9 - 0.6 * (z - 24) / 6;
+const enGarage = (m) => m.c !== 'w-int' && (m.x0 + m.x1) / 2 >= 7.9 && (m.z0 + m.z1) / 2 >= 23.9;
+// dos portones de 3,00 m al frente (posición dentro del ancho del garage: supuesto)
+const PORTONES = [[9.5, 12.5], [12.5, 15.5]];
+
+// un muro puede partirse en tramos: el del lote, donde cruza el garage, y el frente, donde van los portones
+function partes(m) {
+  let ps = [m];
+  if (m.c === 'w' && m.z1 - m.z0 > 10 && m.z0 < 24 && m.z1 > 24 && m.x0 > 15) {            // medianera oeste: tramo de la casa y tramo del garage
+    ps = [Object.assign({}, m, { z1: 24 }), Object.assign({}, m, { z0: 24 })];
+  }
+  if (m.c === 'w' && m.z0 > 29.5 && m.x1 - m.x0 > 10) {                                      // frente sobre la calle
+    const xs = [m.x0, ...PORTONES.flat(), m.x1].sort((p, q) => p - q), out = [];
+    for (let i = 0; i < xs.length; i += 2) if (xs[i + 1] > xs[i]) out.push(Object.assign({}, m, { x0: xs[i], x1: xs[i + 1] }));
+    ps = out;
+  }
+  return ps;
+}
+
+// ───────── muros ─────────
+const esCasa = (m) => {
+  if (m.c === 'w' || m.existente) return false;
+  const cx = (m.x0 + m.x1) / 2, cz = (m.z0 + m.z1) / 2;
+  return cx > 4.3 && cx < 14.7 && cz > 11.1 && cz < 21.2;
+};
+// interior o de perímetro (y hacia qué lado queda el exterior) viene en los datos: m.lado / a.lado
+const salas = D.pisos.filter((a) => a.tipo === 'rmfill' || a.tipo === 'pasfill');
+const enSala = (x, z) => salas.some((a) => x > a.x0 && x < a.x1 && z > a.z0 && z < a.z1);
+const tramo = (m) => { const H = (m.x1 - m.x0) > (m.z1 - m.z0); return { H, a0: H ? m.x0 : m.z0, a1: H ? m.x1 : m.z1, eje: H ? (m.z0 + m.z1) / 2 : (m.x0 + m.x1) / 2 }; };
+
+// Coronamiento: los muros norte y sur terminan bajo la chapa; los este y oeste (y el lateral del Lavadero) suben hasta
+// pasarla apenas, con una hilada de ladrillo de canto a la vista — así se ve en la foto aérea del 30/11.
+const remateDe = (x) => (z) => remate(x, z);
+const coronaDe = (x) => (z) => remate(x, z) + A.corona;
+const BANDA = A.banda;             // encadenado de hormigón a la vista, a la altura de los dinteles (fotos del 30/11)
+const VIGA_INT = A.vigaInterior;   // viga de atado de los muros interiores (instructivo)
+const E = 0.006;                   // lo que sobresalen del ladrillo el hormigón y la pintura asfáltica
+
+// caja "pegada" a la cara de un muro: s = ±1 lado, desde la cara hacia afuera
+function sobreCara(t, s, a0, a1, y0, y1, material, grupo, salida = E) {
+  const c0 = t.eje + s * T / 2, c1 = c0 + s * salida;
+  const [p, q] = [Math.min(c0, c1), Math.max(c0, c1)];
+  const m = t.H ? caja(a0, p, a1, q, y0, y1, material, false) : caja(p, a0, q, a1, y0, y1, material, false);
+  grupo.add(m); return m;
+}
+// banda de hormigón que envuelve el muro (las dos caras y la cara superior si coincide)
+function banda(t, a0, a1, y0, y1, grupo) {
+  const m = t.H ? caja(a0, t.eje - T / 2 - E, a1, t.eje + T / 2 + E, y0, y1, mat.hormigon, false)
+                : caja(t.eje - T / 2 - E, a0, t.eje + T / 2 + E, a1, y0, y1, mat.hormigon, false);
+  grupo.add(m);
+}
+
+D.muros.filter((m) => !m.existente).forEach((m0) => partes(m0).forEach((m) => {
+  const cx = (m.x0 + m.x1) / 2, cz = (m.z0 + m.z1) / 2;
+  if (esCasa(m)) {
+    const t = tramo(m), s = m.lado;
+    if (!s) {                                                                    // interior: 2,70 con viga de atado
+      caja(m.x0, m.z0, m.x1, m.z1, BASE, H_INT, mat.casaInt);
+      banda(t, t.a0, t.a1, VIGA_INT[0], VIGA_INT[1], grupoObra);
+    } else {                                                                     // perímetro
+      const top = t.H ? remateDe(cx) : coronaDe(cx);
+      caja(m.x0, m.z0, m.x1, m.z1, BASE, 0, mat.casaBajo);                       // bajo el piso: ladrillo de cimiento
+      caja(m.x0, m.z0, m.x1, m.z1, 0, top, mat.casaExt);
+      banda(t, t.a0, t.a1, BANDA[0], BANDA[1], grupoObra);
+      if (!t.H) grupoObra.add(caja(m.x0 - 0.005, m.z0, m.x1 + 0.005, m.z1, (z) => top(z) - 0.065, top, mat.sardinel, false));
+      const g = nivel(t.H ? cx : t.eje + s * 0.35, t.H ? t.eje + s * 0.35 : cz);  // capa aisladora: pintura asfáltica al pie
+      sobreCara(t, s, t.a0, t.a1, g - 0.02, g + 0.12, mat.asfalto, grupoObra);
+    }
+    colisiones.push([m.x0, m.z0, m.x1, m.z1]);
+    return;
+  }
+  let top = H_LOTE, choca = true;                                                 // medianeras (altura: supuesto, el diseño no la define)
+  if (enGarage(m)) top = techoGarage;
+  else if (m.c !== 'w' && cx < 8 && cz > 20.9) {
+    if (cx < 5.9 && cz < 24.1) { top = N.galeria - 0.01; choca = false; }        // "pared nueva": contención del relleno, con paso hacia la escalera
+    else top = N.calle;                                                           // muros de la rampa
+  }
+  caja(m.x0, m.z0, m.x1, m.z1, BASE, top, mat.bajo);
+  if (choca) colisiones.push([m.x0, m.z0, m.x1, m.z1]);
+}));
+
+// Columnas de hormigón en los encuentros de muros (esquinas y T). Las del frente coinciden con la foto de noche:
+// esquinas, x 8,0 (pegada a la puerta) y x 11,0 (entre Hab. 2 y Hab. 3). En el muro este se ve una intermedia entre las
+// ventanas del Comedor y del Living, sin encuentro de muro: posición estimada en el medio.
+{
+  const ms = D.muros.filter(esCasa).map(tramo);
+  const pts = [];
+  const suma = (x, z) => { if (!pts.some((p) => Math.abs(p[0] - x) < 0.2 && Math.abs(p[1] - z) < 0.2)) pts.push([x, z]); };
+  ms.filter((h) => h.H).forEach((h) => ms.filter((v) => !v.H).forEach((v) => {
+    if (v.eje > h.a0 - 0.09 && v.eje < h.a1 + 0.09 && h.eje > v.a0 - 0.09 && h.eje < v.a1 + 0.09) suma(v.eje, h.eje);
+  }));
+  suma(4.5, 16.8);
+  pts.forEach(([x, z]) => {
+    const ext = [[1, 1], [1, -1], [-1, 1], [-1, -1]].some(([a, b]) => !enSala(x + a * 0.3, z + b * 0.3));
+    const top = ext ? remate(x, z) : H_INT;
+    grupoObra.add(caja(x - T / 2 - E, z - T / 2 - E, x + T / 2 + E, z + T / 2 + E, BASE, top, mat.hormigon, false));
+  });
+}
+
+// respiraderos del entretecho bajo la chapa del frente (posiciones medidas sobre la foto de noche; falta la rejilla)
+[5.41, 7.26, 8.79, 10.33, 12.06, 13.83].forEach((x) => grupoObra.add(caja(x - 0.035, Z_NORTE + T / 2, x + 0.035, Z_NORTE + T / 2 + 0.004, 2.79, 2.86, mat.asfalto, false)));
+
+// el garage es abierto: en lugar de los muros existentes del plano (este y sur) lleva barandas de 1,00 m
+function baranda(x0, z0, x1, z1) {
+  const y0 = N.calle, h = 1.0, e = 0.05, X = (x1 - x0) > (z1 - z0), largo = X ? x1 - x0 : z1 - z0;
+  const n = Math.max(1, Math.round(largo / 1.1));
+  const pieza = (a0, b0, a1, b1, ya, yb) => X ? caja(a0, b0, a1, b1, ya, yb, mat.negro) : caja(b0, a0, b1, a1, ya, yb, mat.negro);
+  const c = X ? z0 : x0;                                              // eje de la baranda
+  const a0 = X ? x0 : z0, a1 = X ? x1 : z1;
+  pieza(a0, c - e / 2, a1, c + e / 2, y0 + h - e, y0 + h);           // pasamanos
+  pieza(a0, c - e / 2, a1, c + e / 2, y0 + 0.45, y0 + 0.45 + e);     // travesaño
+  for (let i = 0; i <= n; i++) { const a = a0 + (largo - e) * i / n; pieza(a, c - e / 2, a + e, c + e / 2, y0, y0 + h); }
+  colisiones.push(X ? [x0, z0 - 0.04, x1, z0 + 0.04] : [x0 - 0.04, z0, x0 + 0.04, z1]);
+}
+baranda(8, 24, 16, 24);      // lado de la casa (sur)
+baranda(8, 24, 8, 28);       // lado de la rampa (este)
+
+// techo de chapa del garage (ya colocado): cubre todo el frente de 10,00 m — garage, descanso, rampa y escalera —, apoyado en columnas del lado este
+{
+  const x0 = 5.95, x1 = 16.05, z0 = 23.95, z1 = 30.1;
+  const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, 1, 6);
+  g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+  const p = g.attributes.position;
+  for (let i = 0; i < p.count; i++) p.setY(i, techoGarage(p.getZ(i)) + 0.08);
+  g.computeVertexNormals();
+  const r = new THREE.Mesh(g, chapaAcanalada(x1 - x0)); r.castShadow = true; r.receiveShadow = true; grupoTecho.add(r);
+  // columnas (posición según la foto de obra: una en la esquina del descanso y otra donde termina la baranda; el diseño no las acota)
+  [[6.05, 29.85], [8.0, 28.0]].forEach(([cx, cz]) => {
+    const c = caja(cx - 0.06, cz - 0.06, cx + 0.06, cz + 0.06, N.calle, techoGarage(cz), mat.blanco); grupoTecho.add(c);
+    colisiones.push([cx - 0.07, cz - 0.07, cx + 0.07, cz + 0.07]);
+  });
+}
+
+// ───────── aberturas (medidas de la planilla de aberturas del plano general) ─────────
+D.aberturas.forEach((a) => {
+  const h = a.ancho / 2, X = a.eje === 'x';
+  const x0 = X ? a.cx - h : a.cx - T / 2, x1 = X ? a.cx + h : a.cx + T / 2;
+  const z0 = X ? a.cz - T / 2 : a.cz - h, z1 = X ? a.cz + T / 2 : a.cz + h;
+  const t = { H: X, eje: X ? a.cz : a.cx }, c = X ? a.cx : a.cz, A0 = c - h, A1 = c + h;
+  const s = a.lado;
+  const tope = a.tipo === 'ventana' ? a.tope : (a.alto || 2.0);
+  // dintel: en el perímetro sube hasta el coronamiento y lo cruza el encadenado; en un muro interior termina a 2,70
+  if (s) {
+    caja(x0, z0, x1, z1, tope, X ? remateDe(a.cx) : coronaDe(a.cx), mat.casaExt);
+    banda(t, A0, A1, BANDA[0], BANDA[1], grupoObra);
+    if (!X) grupoObra.add(caja(x0 - 0.005, z0, x1 + 0.005, z1, (z) => coronaDe(a.cx)(z) - 0.065, coronaDe(a.cx), mat.sardinel, false));
+  } else {
+    caja(x0, z0, x1, z1, tope, H_INT, mat.casaInt);
+    banda(t, A0, A1, VIGA_INT[0], VIGA_INT[1], grupoObra);
+  }
+  if (a.tipo === 'ventana') {
+    caja(x0, z0, x1, z1, BASE, 0, mat.casaBajo);
+    caja(x0, z0, x1, z1, 0, a.alfeizar, mat.casaExt);
+    const g = nivel(X ? a.cx : a.cx + s * 0.35, X ? a.cz + s * 0.35 : a.cz);
+    sobreCara(t, s, A0, A1, g - 0.02, g + 0.12, mat.asfalto, grupoObra);
+    colisiones.push([x0, z0, x1, z1]);
+    ventana(a, t, s, A0, A1);
+  } else if (a.tipo === 'corrediza') {
+    // dos hojas corredizas, una abierta sobre la otra: queda libre la mitad del vano
+    const mitad = a.ancho / 2;
+    const ax0 = x0, ax1 = X ? x0 + mitad : x1, az0 = z0, az1 = X ? z1 : z0 + mitad;
+    colisiones.push([ax0, az0, ax1, az1]);
+    marcoVidrio({ eje: a.eje, cx: X ? (ax0 + ax1) / 2 : a.cx, cz: X ? a.cz : (az0 + az1) / 2, ancho: mitad }, 0.02, a.alto, false);
+  } else if (a.tipo === 'puerta' && a.hoja) {
+    const l = a.hoja, dx = l.ex - l.hx, dz = l.ez - l.hz, len = Math.hypot(dx, dz), alto = a.alto - 0.02;
+    const frente = Math.abs(a.cz - Z_NORTE) < 0.2;                               // la de ingreso: aluminio blanco, ya colocada
+    const m = new THREE.Mesh(new THREE.BoxGeometry(len, alto, 0.04), a.vidriada ? mat.vidrio : frente ? mat.blanco : mat.hoja);
+    m.position.set((l.hx + l.ex) / 2, alto / 2, (l.hz + l.ez) / 2);
+    m.rotation.y = -Math.atan2(dz, dx);
+    m.castShadow = !a.vidriada;
+    // las puertas interiores todavía no están colocadas (obra.html: aberturas colocadas al norte y al este)
+    (s ? grupoCasa : grupoPuertasInt).add(m);
+    if (frente) {                                                                 // marco de aluminio blanco
+      const e = 0.05;
+      caja(A0 - e, z0 + 0.03, A0, z1 - 0.03, 0, a.alto, mat.marco, false);
+      caja(A1, z0 + 0.03, A1 + e, z1 - 0.03, 0, a.alto, mat.marco, false);
+      caja(A0 - e, z0 + 0.03, A1 + e, z1 - 0.03, a.alto, a.alto + e, mat.marco, false);
+    }
+  }
+});
+
+// Ventana: marco de aluminio blanco de dos hojas corredizas, reja del lado de afuera, alféizar y (en obra) el
+// revoque gris que enmarca el vano — como en las fotos del 30/11.
+function ventana(a, t, s, A0, A1) {
+  marcoVidrio(a, a.alfeizar, a.tope, true);
+  const X = t.H, y0 = a.alfeizar, y1 = a.tope, cara = t.eje + s * T / 2;
+  const enCara = (b0, b1, ya, yb, sal, material, grupo) => {
+    const c0 = cara, c1 = cara + s * sal, p = Math.min(c0, c1), q = Math.max(c0, c1);
+    const m = X ? caja(b0, p, b1, q, ya, yb, material, false) : caja(p, b0, q, b1, ya, yb, material, false);
+    if (grupo) grupo.add(m); return m;
+  };
+  // alféizar exterior: hormigón en obra, piedra clara terminado
+  enCara(A0 - 0.05, A1 + 0.05, y0 - 0.04, y0, 0.04, mat.mortero, grupoObra);
+  enCara(A0 - 0.05, A1 + 0.05, y0 - 0.04, y0, 0.04, mat.alfeizar, grupoFinal);
+  // mocheta de revoque alrededor del vano (obra)
+  const w = 0.045;
+  enCara(A0 - w, A0, y0, y1 + w, 0.008, mat.mortero, grupoObra);
+  enCara(A1, A1 + w, y0, y1 + w, 0.008, mat.mortero, grupoObra);
+  enCara(A0 - w, A1 + w, y1, y1 + w, 0.008, mat.mortero, grupoObra);
+  // reja: barrotes verticales cada ~0,11 m y tres planchuelas horizontales, a 2 cm de la cara del muro hacia adentro
+  const r = t.eje + s * (T / 2 - 0.02), b = 0.012;
+  const barra = (p0, p1, ya, yb) => X ? caja(p0, r - b / 2, p1, r + b / 2, ya, yb, mat.reja, false) : caja(r - b / 2, p0, r + b / 2, p1, ya, yb, mat.reja, false);
+  const n = Math.max(2, Math.round((A1 - A0) / 0.11));
+  for (let i = 1; i < n; i++) { const p = A0 + (A1 - A0) * i / n; barra(p - b / 2, p + b / 2, y0 + 0.02, y1 - 0.02); }
+  [0.15, 0.5, 0.85].forEach((f) => { const y = y0 + (y1 - y0) * f; barra(A0 + 0.02, A1 - 0.02, y - 0.01, y + 0.01); });
+}
+
+function marcoVidrio(a, y0, y1, dosHojas) {
+  const X = a.eje === 'x', e = 0.045, esp = 0.07;
+  const x0 = X ? a.cx - a.ancho / 2 : a.cx - esp / 2, x1 = X ? a.cx + a.ancho / 2 : a.cx + esp / 2;
+  const z0 = X ? a.cz - esp / 2 : a.cz - a.ancho / 2, z1 = X ? a.cz + esp / 2 : a.cz + a.ancho / 2;
+  const lados = X
+    ? [[x0, z0, x1, z1, y0, y0 + e], [x0, z0, x1, z1, y1 - e, y1], [x0, z0, x0 + e, z1, y0, y1], [x1 - e, z0, x1, z1, y0, y1]]
+    : [[x0, z0, x1, z1, y0, y0 + e], [x0, z0, x1, z1, y1 - e, y1], [x0, z0, x1, z0 + e, y0, y1], [x0, z1 - e, x1, z1, y0, y1]];
+  if (dosHojas) {                                                                  // parante central donde se cruzan las hojas
+    const c = X ? a.cx : a.cz;
+    lados.push(X ? [c - e / 2, z0, c + e / 2, z1, y0, y1] : [x0, c - e / 2, x1, c + e / 2, y0, y1]);
+  }
+  lados.forEach((s) => caja(s[0], s[1], s[2], s[3], s[4], s[5], mat.marco, false));
+  const vidrio = new THREE.Mesh(new THREE.BoxGeometry(X ? a.ancho - 2 * e : 0.012, y1 - y0 - 2 * e, X ? 0.012 : a.ancho - 2 * e), mat.vidrio);
+  vidrio.position.set(a.cx, (y0 + y1) / 2, a.cz);
+  grupoCasa.add(vidrio);
+}
+
+// fachada norte terminada (instructivo-fachada-norte.html): zócalo y paneles de piedra, visera de acero, canaleta y bajada
+destino = grupoFinal;
+{
+  const zf = Z_NORTE + T / 2, e = 0.03;
+  const puerta = D.aberturas.find((a) => a.tipo === 'puerta' && Math.abs(a.cz - Z_NORTE) < 0.2);
+  const vent = D.aberturas.filter((a) => a.tipo === 'ventana' && Math.abs(a.cz - Z_NORTE) < 0.2).sort((p, q) => p.cx - q.cx);
+  const xi = 4.425, xd = 14.575, base = N.galeria;
+  if (puerta) {
+    const p0 = puerta.cx - puerta.ancho / 2 - 0.05, p1 = puerta.cx + puerta.ancho / 2 + 0.05;  // por fuera del marco
+    caja(p0 - 0.6, zf, p0, zf + e, base, puerta.alto, mat.piedra);               // marco de piedra: ~0,60 m a cada lado, hasta la visera
+    caja(p1, zf, p1 + 0.6, zf + e, base, puerta.alto, mat.piedra);
+    caja(xi, zf, p0 - 0.6, zf + e, base, base + 0.43, mat.piedra);               // zócalo de 0,40–0,45 m, corrido y unido a los paneles
+    caja(p1 + 0.6, zf, xd, zf + e, base, base + 0.43, mat.piedra);
+    caja(puerta.cx - 1.0, zf, puerta.cx + 1.0, zf + 0.70, puerta.alto + 0.05, puerta.alto + 0.14, mat.negro); // visera: ~2,00 de ancho, 0,70 de salida
+  }
+  if (vent.length >= 3) {                                                          // panel del aplique: 0,70 m, entre las ventanas de Hab. 2 y Hab. 3
+    const c = (vent[1].cx + vent[1].ancho / 2 + vent[2].cx - vent[2].ancho / 2) / 2;
+    caja(c - 0.35, zf, c + 0.35, zf + e, base, remate(c, Z_NORTE), mat.piedra);
+  }
+  // canaleta vista de ~13 cm a lo largo del alero, y bajada en el extremo oeste (B1) hasta 0,50 m sobre el piso del garage
+  const zN = Z_NORTE + T / 2 + 0.12, yc = remate(10, zN) + A.chapa;
+  caja(4.5, zN, 14.5, zN + 0.13, yc - 0.13, yc, mat.negro);
+  const tubo = (x0, y0, z0, x1, y1, z1) => {
+    const v = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0), len = v.length();
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.0625, 0.0625, len, 12), mat.negro);
+    m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize());
+    m.castShadow = true; grupoFinal.add(m);
+  };
+  const yB = N.calle + 0.5, xB = 14.4, zB = zN + 0.07;
+  tubo(xB, yB, zB, xB, yc - 0.1, zB);                                              // bajada B1
+  tubo(xB, yB, zB, L.x1 - 0.12, yB, zB);                                           // caño Ø125 hasta el muro oeste
+  tubo(L.x1 - 0.12, yB, zB, L.x1 - 0.12, yB, L.z1 - 0.1);                          // y por el muro oeste hasta la calle
+}
+destino = grupoCasa;
+
+// techo de chapa (solapa «Techo y canaletas» del plano + instructivo): un agua, cae al norte. Son dos faldones porque en
+// el tramo del Lavadero (x 12 → 14,5) el muro sur está 2,00 m más al sur. La chapa va entre los muros este y oeste
+// (que la pasan con su coronamiento) y al norte apenas sobresale del muro: el plano dibuja 0,50 de alero, la foto no.
+{
+  const zN = Z_NORTE + T / 2 + 0.12;
+  const yCh = (x, z) => remate(x, z) + A.chapa;
+  const faldon = (x0, x1, z0) => {
+    const g = new THREE.PlaneGeometry(x1 - x0, zN - z0, 1, 12);
+    g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + zN) / 2);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setY(i, yCh((x0 + x1) / 2, p.getZ(i)));
+    g.computeVertexNormals();
+    const r = new THREE.Mesh(g, chapaAcanalada(x1 - x0)); r.castShadow = true; r.receiveShadow = true; grupoTecho.add(r);
+  };
+  faldon(4.5 + T / 2, X_LAV, Z_SUR - T / 2);
+  faldon(X_LAV, 14.5 - T / 2, Z_SUR_LAV - T / 2);
+  // cierre del escalón entre los dos faldones (el del Lavadero queda hasta 0,18 m más bajo)
+  const z0 = Z_SUR - T / 2, xa = X_LAV - 0.01, xb = X_LAV + 0.01;
+  const v = new Float32Array([X_LAV, yCh(xb, z0), z0, X_LAV, yCh(xa, z0), z0, X_LAV, yCh(xb, zN), zN, X_LAV, yCh(xa, zN), zN]);
+  const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.BufferAttribute(v, 3)); g.setIndex([0, 1, 2, 2, 1, 3]); g.computeVertexNormals();
+  grupoTecho.add(new THREE.Mesh(g, mat.chapa));
+}
+
+// luces de relleno interiores (suaves, sin sombra) para que los ambientes no queden planos
+ambientes.filter((a) => a.tipo === 'rmfill' || a.tipo === 'pasfill').forEach((a) => {
+  const l = new THREE.PointLight(0xfff4e6, 6, 9, 1.3);
+  l.position.set((a.x0 + a.x1) / 2, 2.3, (a.z0 + a.z1) / 2); grupoTecho.add(l);
+});
+
+// nombres flotantes
+const grupoEtiq = new THREE.Group(); scene.add(grupoEtiq);
+function etiqueta(texto, x, z) {
+  const cv = document.createElement('canvas'); cv.width = 320; cv.height = 80;
+  const c = cv.getContext('2d');
+  c.fillStyle = 'rgba(35,35,31,.88)'; c.beginPath(); c.roundRect(4, 8, 312, 64, 14); c.fill();
+  c.fillStyle = '#fff'; c.font = '600 34px Segoe UI, Arial, sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle';
+  c.fillText(texto, 160, 41);
+  const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(cv), depthTest: false, transparent: true }));
+  s.scale.set(2.4, 0.6, 1); s.position.set(x, 4.6, z); s.renderOrder = 10; grupoEtiq.add(s);
+}
+const vistos = new Set();
+ambientes.forEach((a) => {
+  if (!a.nombre || a.nombre === 'Garrafa') return;
+  const k = a.nombre + (a.tipo === 'pasfill' ? '' : a.x0 + ',' + a.z0);
+  if (vistos.has(a.nombre)) return; vistos.add(a.nombre);
+  etiqueta(a.nombre, (a.x0 + a.x1) / 2, (a.z0 + a.z1) / 2);
+});
+etiqueta('Pileta', (D.pileta.x0 + D.pileta.x1) / 2, (D.pileta.z0 + D.pileta.z1) / 2);
+
+// ───────── movimiento ─────────
+const pos = { x: 6.5, z: 11.6 };
+let ojo = nivel(pos.x, pos.z) + EYE;
+let yaw = Math.PI, pitch = -0.02;       // mirando al Norte (+z)
+function empujar(x, z) {
+  for (let it = 0; it < 3; it++) {
+    for (const r of colisiones) {
+      const cx = Math.min(Math.max(x, r[0]), r[2]), cz = Math.min(Math.max(z, r[1]), r[3]);
+      let dx = x - cx, dz = z - cz; const d2 = dx * dx + dz * dz;
+      if (d2 >= RADIO * RADIO) continue;
+      if (d2 > 1e-9) { const d = Math.sqrt(d2), k = (RADIO - d) / d; x += dx * k; z += dz * k; }
+      else { // el centro está adentro del rectángulo: salir por el lado más cercano
+        const o = [x - r[0], r[2] - x, z - r[1], r[3] - z], m = Math.min(...o), i = o.indexOf(m);
+        if (i === 0) x = r[0] - RADIO; else if (i === 1) x = r[2] + RADIO; else if (i === 2) z = r[1] - RADIO; else z = r[3] + RADIO;
+      }
+    }
+  }
+  return [Math.min(Math.max(x, L.x0 + 0.2), L.x1 - 0.2), Math.min(Math.max(z, L.z0 + 0.2), L.z1 - 0.2)];
+}
+function mover(dx, dz) {
+  let [x, z] = empujar(pos.x + dx, pos.z);
+  [x, z] = empujar(x, z + dz);
+  pos.x = x; pos.z = z;
+}
+
+const teclas = new Set();
+addEventListener('keydown', (e) => {
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  const k = e.key.toLowerCase();
+  if (['w', 'a', 's', 'd', 'arrowup', 'arrowdown', 'arrowleft', 'arrowright', 'shift'].includes(k)) { teclas.add(k); e.preventDefault(); }
+});
+addEventListener('keyup', (e) => teclas.delete(e.key.toLowerCase()));
+addEventListener('blur', () => teclas.clear());
+
+let arrastre = null; const toques = new Map(); let stick = null;
+canvas.addEventListener('pointerdown', (e) => {
+  canvas.focus();
+  if (modo !== 'caminar') return;
+  if (e.pointerType === 'touch') {
+    const izq = e.clientX < canvas.getBoundingClientRect().left + canvas.clientWidth * 0.4;
+    toques.set(e.pointerId, { x: e.clientX, y: e.clientY, tipo: izq ? 'mover' : 'mirar' });
+    if (izq) stick = { id: e.pointerId, x0: e.clientX, y0: e.clientY, dx: 0, dy: 0 };
+  } else { arrastre = { x: e.clientX, y: e.clientY }; canvas.classList.add('arrastra'); }
+  canvas.setPointerCapture(e.pointerId);
+});
+canvas.addEventListener('pointermove', (e) => {
+  if (modo !== 'caminar') return;
+  if (e.pointerType === 'touch') {
+    const t = toques.get(e.pointerId); if (!t) return;
+    if (t.tipo === 'mirar') { yaw -= (e.clientX - t.x) * 0.006; pitch = Math.max(-1.3, Math.min(1.3, pitch - (e.clientY - t.y) * 0.006)); t.x = e.clientX; t.y = e.clientY; }
+    else if (stick && stick.id === e.pointerId) { stick.dx = e.clientX - stick.x0; stick.dy = e.clientY - stick.y0; }
+  } else if (arrastre) {
+    yaw -= (e.clientX - arrastre.x) * 0.0042; pitch = Math.max(-1.3, Math.min(1.3, pitch - (e.clientY - arrastre.y) * 0.0042));
+    arrastre.x = e.clientX; arrastre.y = e.clientY;
+  }
+});
+const soltar = (e) => { toques.delete(e.pointerId); if (stick && stick.id === e.pointerId) stick = null; arrastre = null; canvas.classList.remove('arrastra'); };
+canvas.addEventListener('pointerup', soltar); canvas.addEventListener('pointercancel', soltar);
+
+// ───────── modos ─────────
+const orbit = new OrbitControls(camera, canvas);
+orbit.enableDamping = true; orbit.dampingFactor = 0.08;
+orbit.target.set(8, 0, 15); orbit.maxPolarAngle = Math.PI / 2.02; orbit.minDistance = 4; orbit.maxDistance = 90;
+let modo = 'caminar';
+function setModo(m) {
+  modo = m;
+  $('bCaminar').classList.toggle('on', m === 'caminar'); $('bAerea').classList.toggle('on', m === 'aerea');
+  orbit.enabled = m === 'aerea';
+  $('cTecho').checked = m === 'caminar'; aplicarTecho();
+  $('cEtiq').checked = m === 'aerea'; grupoEtiq.visible = m === 'aerea';
+  canvas.style.cursor = '';
+  if (m === 'aerea') {
+    camera.rotation.set(0, 0, 0);
+    camera.position.set(pos.x + 4, 17, 40); orbit.target.set(8, 0, 16); orbit.update();
+  }
+}
+function aplicarTecho() { grupoTecho.visible = $('cTecho').checked; grupoCielo.visible = $('cTecho').checked && estado === 'final'; }
+
+// estado de la casa: obra hoy (fotos del 30/11) o terminada (diseño)
+let estado = 'obra';
+function setEstado(e) {
+  estado = e;
+  const obra = e === 'obra';
+  $('bObra').classList.toggle('on', obra); $('bFinal').classList.toggle('on', !obra);
+  const pone = (m, mapa, color) => { m.map = mapa; m.color.setHex(color); m.needsUpdate = true; };
+  pone(mat.casaExt, obra ? LADRILLO : null, obra ? 0xffffff : 0xd9c7a8);          // revoque fino arena-gris cálido
+  pone(mat.casaBajo, obra ? LADRILLO : null, obra ? 0x9c928a : 0xd9c7a8);         // ladrillo de cimiento, más sucio
+  pone(mat.sardinel, obra ? LADRILLO : null, obra ? 0xffd9bf : 0xd9c7a8);         // hilada de canto, más clara
+  pone(mat.casaInt, obra ? LADRILLO : null, obra ? 0xffffff : 0xf2f0ea);
+  grupoObra.visible = obra; grupoFinal.visible = !obra; grupoPuertasInt.visible = !obra;
+  aplicarTecho();
+}
+$('bObra').onclick = () => setEstado('obra');
+$('bFinal').onclick = () => setEstado('final');
+$('bCaminar').onclick = () => setModo('caminar');
+$('bAerea').onclick = () => setModo('aerea');
+$('cTecho').onchange = aplicarTecho;
+$('cEtiq').onchange = () => { grupoEtiq.visible = $('cEtiq').checked; };
+$('rHora').oninput = () => {
+  const h = +$('rHora').value, hh = Math.floor(h), mm = Math.round((h - hh) * 60);
+  $('tHora').textContent = hh + ':' + String(mm).padStart(2, '0'); ponerSol(h);
+};
+
+// ir a un ambiente
+const irA = $('chips');
+const lugares = [];
+['Galería', 'Comedor', 'Living', 'Cocina', 'Pasillo', 'Hab. 1', 'Hab. 2', 'Hab. 3', 'Baño', 'Antebaño', 'Lavadero', 'Galería norte', 'Garage'].forEach((n) => {
+  const a = ambientes.find((q) => q.nombre === n); if (!a) return;
+  lugares.push(a);
+  const b = document.createElement('button'); b.type = 'button'; b.textContent = n;
+  b.onclick = () => { teletransportar((a.x0 + a.x1) / 2, (a.z0 + a.z1) / 2); };
+  irA.appendChild(b);
+});
+function teletransportar(x, z) {
+  [pos.x, pos.z] = empujar(x, z);
+  if (modo !== 'caminar') setModo('caminar');
+}
+
+// dónde estoy
+const PUNTOS = ['Norte', 'Noreste', 'Este', 'Sureste', 'Sur', 'Suroeste', 'Oeste', 'Noroeste'];
+function dondeEstoy() {
+  const cands = ambientes.filter((a) => a.nombre && a.tipo !== 'asad' && pos.x > a.x0 && pos.x < a.x1 && pos.z > a.z0 && pos.z < a.z1)
+    .sort((p, q) => (p.x1 - p.x0) * (p.z1 - p.z0) - (q.x1 - q.x0) * (q.z1 - q.z0));
+  let n = cands.length ? cands[0].nombre : 'Patio / retiros';
+  if (D.pileta && pos.x > D.pileta.x0 - 1 && pos.x < D.pileta.x1 + 1 && pos.z > D.pileta.z0 - 1 && pos.z < D.pileta.z1 + 1) n = 'Pileta';
+  const fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+  // el norte del proyecto es +z; el este, −x
+  const rumbo = (Math.atan2(-fx, fz) * 180 / Math.PI + 360) % 360;
+  return '<b>' + n + '</b> · mirando al ' + PUNTOS[Math.round(rumbo / 45) % 8];
+}
+
+// ───────── mini-plano ─────────
+const mini = $('miniCv'), mc = mini.getContext('2d');
+const ESCM = 6.5; mini.width = Math.round(16 * ESCM); mini.height = Math.round(30 * ESCM);
+const fondo = document.createElement('canvas'); fondo.width = mini.width; fondo.height = mini.height;
+{
+  const c = fondo.getContext('2d'), s = ESCM;
+  c.fillStyle = '#f4f3ee'; c.fillRect(0, 0, fondo.width, fondo.height);
+  ambientes.forEach((a) => { c.fillStyle = a.tipo === 'galfill' ? '#efe3cb' : a.tipo === 'garfill' ? '#e2e0d8' : a.tipo === 'asad' ? '#f0e6d6' : '#fff'; c.fillRect(a.x0 * s, a.z0 * s, (a.x1 - a.x0) * s, (a.z1 - a.z0) * s); });
+  if (D.pileta) { c.fillStyle = '#cfe6f2'; c.fillRect(D.pileta.x0 * s, D.pileta.z0 * s, (D.pileta.x1 - D.pileta.x0) * s, (D.pileta.z1 - D.pileta.z0) * s); }
+  c.fillStyle = '#2e2e2b'; D.muros.forEach((m) => c.fillRect(m.x0 * s, m.z0 * s, Math.max(1, (m.x1 - m.x0) * s), Math.max(1, (m.z1 - m.z0) * s)));
+  c.fillStyle = '#f4f3ee';
+  D.aberturas.forEach((a) => { const X = a.eje === 'x', h = a.ancho / 2; c.fillStyle = a.tipo === 'ventana' ? '#6fb3d6' : '#f4f3ee'; c.fillRect((X ? a.cx - h : a.cx - 0.08) * s, (X ? a.cz - 0.08 : a.cz - h) * s, (X ? a.ancho : 0.16) * s, (X ? 0.16 : a.ancho) * s); });
+}
+function dibujarMini() {
+  mc.drawImage(fondo, 0, 0);
+  if (modo !== 'caminar') return;
+  const s = ESCM, x = pos.x * s, z = pos.z * s, fx = -Math.sin(yaw), fz = -Math.cos(yaw);
+  const ang = Math.atan2(fz, fx);
+  mc.fillStyle = 'rgba(214,69,50,.22)'; mc.beginPath(); mc.moveTo(x, z); mc.arc(x, z, 34, ang - 0.62, ang + 0.62); mc.closePath(); mc.fill();
+  mc.fillStyle = '#d64532'; mc.strokeStyle = '#fff'; mc.lineWidth = 1.5; mc.beginPath(); mc.arc(x, z, 4.2, 0, 7); mc.fill(); mc.stroke();
+}
+mini.addEventListener('click', (e) => {
+  const r = mini.getBoundingClientRect();
+  teletransportar((e.clientX - r.left) / r.width * 16, (e.clientY - r.top) / r.height * 30);
+});
+
+// ───────── bucle ─────────
+function ajustar() {
+  const w = stage.clientWidth, h = stage.clientHeight;
+  renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+new ResizeObserver(ajustar).observe(stage); ajustar();
+
+let ultimo = performance.now(), cada = 0;
+function frame(ahora) {
+  const dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
+  if (modo === 'caminar') {
+    let f = 0, s = 0;
+    if (teclas.has('w') || teclas.has('arrowup')) f += 1;
+    if (teclas.has('s') || teclas.has('arrowdown')) f -= 1;
+    if (teclas.has('d')) s += 1;
+    if (teclas.has('a')) s -= 1;
+    if (teclas.has('arrowleft')) yaw += 1.8 * dt;
+    if (teclas.has('arrowright')) yaw -= 1.8 * dt;
+    if (stick) { const m = 60, dx = Math.max(-m, Math.min(m, stick.dx)) / m, dy = Math.max(-m, Math.min(m, stick.dy)) / m; s += dx; f -= dy; }
+    const l = Math.hypot(f, s); if (l > 1) { f /= l; s /= l; }
+    const v = (teclas.has('shift') ? 3.4 : 1.7) * dt;
+    const fx = -Math.sin(yaw), fz = -Math.cos(yaw), rx = Math.cos(yaw), rz = -Math.sin(yaw);
+    if (f || s) mover((fx * f + rx * s) * v, (fz * f + rz * s) * v);
+    ojo += (nivel(pos.x, pos.z) + EYE - ojo) * Math.min(1, dt * 14);
+    camera.position.set(pos.x, ojo, pos.z);
+    camera.rotation.set(pitch, yaw, 0);
+  } else orbit.update();
+  renderer.render(scene, camera);
+  if ((cada += dt) > 0.1) { cada = 0; dibujarMini(); $('donde').innerHTML = modo === 'caminar' ? dondeEstoy() : 'Vista aérea · arrastrá para girar, rueda para acercar'; }
+  requestAnimationFrame(frame);
+}
+
+ponerSol(11);
+setModo('caminar');
+setEstado('obra');
+$('carga').style.display = 'none';
+requestAnimationFrame(frame);
+window.__recorrido = { pos, get yaw() { return yaw; }, set yaw(v) { yaw = v; }, setModo, setEstado, teletransportar, camera, orbit, scene, mat };
+</script>
+</body></html>
