@@ -546,6 +546,194 @@ destino = grupoFinal;
   tubo(xB, yB, zB, L.x1 - 0.12, yB, zB);                                           // caño Ø125 hasta el muro oeste
   tubo(L.x1 - 0.12, yB, zB, L.x1 - 0.12, yB, L.z1 - 0.1);                          // y por el muro oeste hasta la calle
 }
+// ───────── amoblamiento (versión terminada) ─────────
+// Planta y medidas: la capa "amoblamiento" de cada ficha de ambiente (vía scripts/generar-3d.js). Las alturas no están
+// en los esquemas: son las habituales de cada mueble (mesa 0,75, mesada 0,85, ropero 2,20…), y las que sí define el
+// diseño se respetan (alacena de la Cocina de 1,35 al cielorraso, split entre el dintel y el cielorraso).
+const colisionesFinal = [];
+{
+  const MM = {
+    madera: M(0xc4a57c, { roughness: 0.7 }), alacena: M(0xa9825a, { roughness: 0.6 }), maderaOsc: M(0x6f5038, { roughness: 0.7 }), melamina: M(0xefebe3, { roughness: 0.6 }),
+    tela: M(0x8b8e92, { roughness: 1 }), almohadon: M(0xc9c3b6, { roughness: 1 }), colchon: M(0xf3f1ec, { roughness: 1 }),
+    manta: M(0xa9b8c4, { roughness: 1 }), mesada: M(0xd9d5cd, { roughness: 0.35 }), inox: M(0xc3c7ca, { roughness: 0.3, metalness: 0.6 }),
+    loza: M(0xf7f7f5, { roughness: 0.2 }), pantalla: M(0x121314, { roughness: 0.15, metalness: 0.2 }),
+    espejo: M(0xc9d6dd, { roughness: 0.08, metalness: 0.15 }), auto: M(0xaeb3b8, { roughness: 0.35, metalness: 0.5 }),
+    goma: M(0x1d1d1d, { roughness: 0.9 }), plato: M(0xcfd2d2, { roughness: 0.4 }),
+  };
+  const ladrilloAsador = M(0xffffff, { map: LADRILLO });
+  const b = (x0, z0, x1, z1, y0, y1, m) => caja(x0, z0, x1, z1, y0, y1, m);
+  const choca = (m, mx = 0) => colisionesFinal.push([m.x0 - mx, m.z0 - mx, m.x1 + mx, m.z1 + mx]);
+  const sala = (m) => salas.find((a) => (m.x0 + m.x1) / 2 > a.x0 && (m.x0 + m.x1) / 2 < a.x1 && (m.z0 + m.z1) / 2 > a.z0 && (m.z0 + m.z1) / 2 < a.z1);
+  // lado del mueble que da contra la pared más cercana del ambiente: 'x0' | 'x1' | 'z0' | 'z1'
+  function contraPared(m, soloLargos) {
+    const s = sala(m); if (!s) return 'z1';
+    const largoX = (m.x1 - m.x0) >= (m.z1 - m.z0);
+    let ds = { x0: m.x0 - s.x0, x1: s.x1 - m.x1, z0: m.z0 - s.z0, z1: s.z1 - m.z1 };
+    if (soloLargos === 'largos') ds = largoX ? { z0: ds.z0, z1: ds.z1 } : { x0: ds.x0, x1: ds.x1 };
+    if (soloLargos === 'cortos') ds = largoX ? { x0: ds.x0, x1: ds.x1 } : { z0: ds.z0, z1: ds.z1 };
+    return Object.entries(ds).sort((p, q) => p[1] - q[1])[0][0];
+  }
+  // franja de un mueble pegada a uno de sus lados, de espesor e
+  const franja = (m, lado, e) => ({
+    x0: lado === 'x1' ? m.x1 - e : m.x0, x1: lado === 'x0' ? m.x0 + e : m.x1,
+    z0: lado === 'z1' ? m.z1 - e : m.z0, z1: lado === 'z0' ? m.z0 + e : m.z1,
+  });
+  const achica = (m, d) => ({ x0: m.x0 + d, x1: m.x1 - d, z0: m.z0 + d, z1: m.z1 - d });
+  const patas = (m, y0, y1, mat, e = 0.04) => [[m.x0, m.z0], [m.x1 - e, m.z0], [m.x0, m.z1 - e], [m.x1 - e, m.z1 - e]]
+    .forEach(([x, z]) => b(x, z, x + e, z + e, y0, y1, mat));
+  const mesas = D.muebles.filter((q) => q.tipo === 'mesa');
+  const tubo = (x, z, r, y0, y1, mat) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, 20), mat); c.position.set(x, (y0 + y1) / 2, z); c.castShadow = true; destino.add(c); return c; };
+
+  D.muebles.forEach((m) => {
+    const cx = (m.x0 + m.x1) / 2, cz = (m.z0 + m.z1) / 2, y = nivel(cx, cz);
+    switch (m.tipo) {
+      case 'cama': {
+        const cab = contraPared(m, 'cortos');
+        b(m.x0, m.z0, m.x1, m.z1, y, y + 0.30, MM.madera);
+        const c = achica(m, 0.02); b(c.x0, c.z0, c.x1, c.z1, y + 0.30, y + 0.52, MM.colchon);
+        // manta sobre los dos tercios de los pies
+        const pies = { x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0' }[cab], largo = cab[0] === 'x' ? m.x1 - m.x0 : m.z1 - m.z0;
+        const mt = franja(achica(m, 0.01), pies, largo * 0.65); b(mt.x0, mt.z0, mt.x1, mt.z1, y + 0.52, y + 0.55, MM.manta);
+        const cb = franja(m, cab, 0.06); b(cb.x0, cb.z0, cb.x1, cb.z1, y, y + 1.05, MM.maderaOsc);
+        // almohadas
+        const ancho = cab[0] === 'x' ? m.z1 - m.z0 : m.x1 - m.x0, n = ancho >= 1.2 ? 2 : 1, al = franja(achica(m, 0.08), cab, 0.32);
+        for (let i = 0; i < n; i++) {
+          const f0 = i / n, f1 = (i + 1) / n, g = 0.05;
+          if (cab[0] === 'x') b(al.x0, al.z0 + (al.z1 - al.z0) * f0 + g, al.x1, al.z0 + (al.z1 - al.z0) * f1 - g, y + 0.52, y + 0.64, MM.colchon);
+          else b(al.x0 + (al.x1 - al.x0) * f0 + g, al.z0, al.x0 + (al.x1 - al.x0) * f1 - g, al.z1, y + 0.52, y + 0.64, MM.colchon);
+        }
+        choca(m); break;
+      }
+      case 'mesaluz': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.55, MM.madera); choca(m); break;
+      case 'ropero': {
+        const alto = 2.2, frente = { x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0' }[contraPared(m, 'largos')];
+        b(m.x0, m.z0, m.x1, m.z1, y, y + alto, MM.melamina);
+        // hojas corredizas (en la Hab. 3, con espejo)
+        const fr = franja(m, frente, 0.012), sal = frente === 'x0' || frente === 'z0' ? -0.012 : 0.012;
+        const largoX = frente[0] === 'z', L0 = largoX ? m.x0 : m.z0, L1 = largoX ? m.x1 : m.z1, n = Math.max(2, Math.round((L1 - L0) / 0.75));
+        for (let i = 0; i < n; i++) {
+          const a0 = L0 + (L1 - L0) * i / n + 0.01, a1 = L0 + (L1 - L0) * (i + 1) / n - 0.01;
+          const mt = m.ficha === 'habitacion-3' ? MM.espejo : MM.madera;
+          if (largoX) b(a0, fr.z0 + sal, a1, fr.z1 + sal, y + 0.05, y + alto - 0.05, mt);
+          else b(fr.x0 + sal, a0, fr.x1 + sal, a1, y + 0.05, y + alto - 0.05, mt);
+        }
+        choca(m); break;
+      }
+      case 'tv': {
+        const pared = contraPared(m, 'largos');
+        b(m.x0, m.z0, m.x1, m.z1, y, y + 0.50, MM.maderaOsc);
+        const largo = Math.max(m.x1 - m.x0, m.z1 - m.z0), w = Math.min(largo - 0.1, 1.1), p = franja(m, pared, 0.12);
+        const c0 = (pared[0] === 'x' ? cz : cx) - w / 2, c1 = c0 + w;
+        if (pared[0] === 'x') b(p.x0 + 0.04, c0, p.x1 - 0.03, c1, y + 0.58, y + 0.58 + w * 0.58, MM.pantalla);
+        else b(c0, p.z0 + 0.04, c1, p.z1 - 0.03, y + 0.58, y + 0.58 + w * 0.58, MM.pantalla);
+        choca(m); break;
+      }
+      case 'split': b(m.x0, m.z0, m.x1, m.z1, 2.18, 2.48, MM.loza); break;
+      case 'condensadora': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.55, MM.melamina); choca(m); break;
+      case 'mesa': {
+        b(m.x0, m.z0, m.x1, m.z1, y + 0.71, y + 0.75, MM.madera);
+        patas(achica(m, 0.06), y, y + 0.71, MM.maderaOsc, 0.05); choca(m); break;
+      }
+      case 'ratona': b(m.x0, m.z0, m.x1, m.z1, y + 0.38, y + 0.42, MM.madera); patas(achica(m, 0.03), y, y + 0.38, MM.maderaOsc); choca(m); break;
+      case 'silla': {
+        b(m.x0 + 0.02, m.z0 + 0.02, m.x1 - 0.02, m.z1 - 0.02, y + 0.43, y + 0.47, MM.madera);
+        patas(achica(m, 0.04), y, y + 0.43, MM.maderaOsc, 0.03);
+        // respaldo del lado contrario a la mesa más cercana
+        const t = mesas.filter((q) => q.ficha === m.ficha).sort((p, q) => Math.hypot((p.x0 + p.x1) / 2 - cx, (p.z0 + p.z1) / 2 - cz) - Math.hypot((q.x0 + q.x1) / 2 - cx, (q.z0 + q.z1) / 2 - cz))[0];
+        let lado = 'z1';
+        if (t) { const dx = cx - (t.x0 + t.x1) / 2, dz = cz - (t.z0 + t.z1) / 2; lado = Math.abs(dx) / (t.x1 - t.x0) > Math.abs(dz) / (t.z1 - t.z0) ? (dx > 0 ? 'x1' : 'x0') : (dz > 0 ? 'z1' : 'z0'); }
+        const r = franja(achica(m, 0.04), lado, 0.04); b(r.x0, r.z0, r.x1, r.z1, y + 0.47, y + 0.92, MM.madera);
+        break;
+      }
+      case 'sillon': {
+        const resp = contraPared(m, 'largos');
+        b(m.x0, m.z0, m.x1, m.z1, y + 0.08, y + 0.42, MM.tela);
+        const r = franja(m, resp, 0.22); b(r.x0, r.z0, r.x1, r.z1, y + 0.42, y + 0.85, MM.tela);
+        const cortos = resp[0] === 'x' ? ['z0', 'z1'] : ['x0', 'x1'];
+        cortos.forEach((l) => { const a = franja(m, l, 0.16); b(a.x0, a.z0, a.x1, a.z1, y + 0.42, y + 0.62, MM.tela); });
+        const lib = (resp[0] === 'x' ? achica({ ...m, z0: m.z0 + 0.16, z1: m.z1 - 0.16 }, 0) : achica({ ...m, x0: m.x0 + 0.16, x1: m.x1 - 0.16 }, 0));
+        const as = franja(lib, { x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0' }[resp], (resp[0] === 'x' ? m.x1 - m.x0 : m.z1 - m.z0) - 0.22);
+        b(as.x0, as.z0, as.x1, as.z1, y + 0.42, y + 0.50, MM.almohadon);
+        choca(m); break;
+      }
+      case 'mesada': {
+        const forma = new THREE.Shape(m.poly.map(([x, z]) => new THREE.Vector2(x, z)));
+        const ext = (y0, y1, mat) => {
+          const g = new THREE.ExtrudeGeometry(forma, { depth: y1 - y0, bevelEnabled: false });
+          g.rotateX(Math.PI / 2); g.translate(0, y1, 0);
+          const k = new THREE.Mesh(g, mat); k.castShadow = true; k.receiveShadow = true; destino.add(k);
+        };
+        ext(y, y + 0.82, MM.melamina); ext(y + 0.82, y + 0.86, MM.mesada);
+        colisionesFinal.push([m.x0, m.z0, m.x1, m.poly.length > 4 ? (m.z0 + 0.6) : m.z1]);
+        // tramo oeste de la L
+        const xs = m.poly.map((p) => p[0]).sort((p, q) => p - q), xIn = xs[2];
+        colisionesFinal.push([xIn, m.z0, m.x1, m.z1]);
+        break;
+      }
+      case 'bacha': b(m.x0 + 0.03, m.z0 + 0.03, m.x1 - 0.03, m.z1 - 0.03, y + 0.861, y + 0.866, MM.inox); break;
+      case 'anafe': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.86, MM.inox); b(m.x0 + 0.02, m.z0 + 0.02, m.x1 - 0.02, m.z1 - 0.02, y + 0.86, y + 0.875, MM.pantalla); choca(m); break;
+      case 'heladera': b(m.x0, m.z0, m.x1, m.z1, y, y + 1.75, MM.inox); choca(m); break;
+      case 'barra': b(m.x0 + 0.03, m.z0, m.x1 - 0.03, m.z1, y, y + 0.86, MM.melamina); b(m.x0, m.z0, m.x1, m.z1, y + 0.86, y + 0.90, MM.mesada); choca(m); break;
+      case 'alacena': {
+        const [y0, y1] = m.ficha === 'cocina' ? [1.35, H_CIELO] : [1.55, 2.25];
+        b(m.x0, m.z0, m.x1, m.z1, y0, y1, MM.alacena);
+        // juntas entre puertas, cada ~0,50 m, del lado del ambiente
+        const frente = { x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0' }[contraPared(m, 'largos')], fr = franja(m, frente, 0.004);
+        const sal = frente === 'x0' || frente === 'z0' ? -0.004 : 0.004, largoX = frente[0] === 'z';
+        const L0 = largoX ? m.x0 : m.z0, L1 = largoX ? m.x1 : m.z1, n = Math.max(2, Math.round((L1 - L0) / 0.5));
+        for (let i = 1; i < n; i++) {
+          const a = L0 + (L1 - L0) * i / n;
+          if (largoX) b(a - 0.004, fr.z0 + sal, a + 0.004, fr.z1 + sal, y0 + 0.02, y1 - 0.02, MM.maderaOsc);
+          else b(fr.x0 + sal, a - 0.004, fr.x1 + sal, a + 0.004, y0 + 0.02, y1 - 0.02, MM.maderaOsc);
+        }
+        break;
+      }
+      case 'lavarropas': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.85, MM.loza); choca(m); break;
+      case 'pileta': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.85, MM.loza); b(m.x0 + 0.06, m.z0 + 0.06, m.x1 - 0.06, m.z1 - 0.06, y + 0.851, y + 0.856, MM.plato); choca(m); break;
+      case 'termotanque': tubo(cx, cz, (m.x1 - m.x0) / 2, 1.3, 2.2, MM.loza); break;
+      case 'vanitory': case 'lavamanos': {
+        const pared = contraPared(m);
+        if (m.tipo === 'vanitory') b(m.x0, m.z0, m.x1, m.z1, y, y + 0.80, MM.madera);
+        else tubo(cx, cz, 0.07, y, y + 0.72, MM.loza);
+        b(m.x0, m.z0, m.x1, m.z1, y + (m.tipo === 'vanitory' ? 0.80 : 0.72), y + 0.86, MM.loza);
+        const e = franja(m, pared, 0.012); b(e.x0, e.z0, e.x1, e.z1, 1.15, 1.95, MM.espejo);   // espejo
+        choca(m); break;
+      }
+      case 'inodoro': {
+        const pared = contraPared(m, 'cortos'), mo = franja(m, pared, 0.18);
+        const taza = franja(m, { x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0' }[pared], (pared[0] === 'x' ? m.x1 - m.x0 : m.z1 - m.z0) - 0.18);
+        b(taza.x0 + 0.03, taza.z0 + 0.03, taza.x1 - 0.03, taza.z1 - 0.03, y, y + 0.40, MM.loza);
+        b(mo.x0, mo.z0, mo.x1, mo.z1, y, y + 0.80, MM.loza);
+        choca(m); break;
+      }
+      case 'bidet': b(m.x0 + 0.05, m.z0 + 0.04, m.x1 - 0.03, m.z1 - 0.04, y, y + 0.40, MM.loza); choca(m); break;
+      case 'ducha': {
+        b(m.x0, m.z0, m.x1, m.z1, y - 0.05, y + 0.006, MM.plato);                 // piso de la ducha, 0,05 más bajo
+        tubo(m.x1 - 0.06, cz, 0.05, 1.95, 2.0, MM.inox);                          // flor sobre la pared oeste
+        break;
+      }
+      case 'mampara': {
+        const X = (m.x1 - m.x0) > (m.z1 - m.z0);
+        const g = X ? b(m.x0, m.z0 - 0.005, m.x1, m.z0 + 0.005, 0, 2.0, mat.vidrio) : b(m.x0 - 0.005, m.z0, m.x0 + 0.005, m.z1, 0, 2.0, mat.vidrio);
+        g.castShadow = false;
+        colisionesFinal.push(X ? [m.x0, m.z0 - 0.03, m.x1, m.z0 + 0.03] : [m.x0 - 0.03, m.z0, m.x0 + 0.03, m.z1]);
+        break;
+      }
+      case 'parrilla': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.90, ladrilloAsador); b(m.x0 + 0.05, m.z0 + 0.05, m.x1 - 0.05, m.z1 - 0.05, y + 0.90, y + 0.92, MM.pantalla); choca(m); break;
+      case 'mesadaAsador': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.85, MM.mesada); b(m.x0 + 0.12, m.z0 + 0.08, m.x0 + 0.52, m.z1 - 0.08, y + 0.851, y + 0.856, MM.inox); choca(m); break;
+      case 'auto': {
+        const yb = y + 0.18, largo = m.z1 - m.z0, w = m.x1 - m.x0;
+        b(m.x0, m.z0, m.x1, m.z1, yb, yb + 0.62, MM.auto);                        // carrocería
+        b(m.x0 + 0.12, m.z0 + largo * 0.30, m.x1 - 0.12, m.z1 - largo * 0.25, yb + 0.62, yb + 1.08, MM.pantalla); // cabina vidriada
+        [[m.x0 + 0.1, m.z0 + 0.75], [m.x1 - 0.1, m.z0 + 0.75], [m.x0 + 0.1, m.z1 - 0.75], [m.x1 - 0.1, m.z1 - 0.75]].forEach(([x, z]) => {
+          const r = new THREE.Mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.2, 20), MM.goma);
+          r.rotation.z = Math.PI / 2; r.position.set(x, y + 0.31, z); r.castShadow = true; destino.add(r);
+        });
+        choca(m); break;
+      }
+    }
+  });
+}
 destino = grupoCasa;
 
 // techo de chapa (solapa «Techo y canaletas» del plano + instructivo): un agua, cae al norte. Son dos faldones porque en
@@ -598,12 +786,13 @@ ambientes.forEach((a) => {
 etiqueta('Pileta', (D.pileta.x0 + D.pileta.x1) / 2, (D.pileta.z0 + D.pileta.z1) / 2);
 
 // ───────── movimiento ─────────
-const pos = { x: 6.5, z: 11.6 };
+const pos = { x: 6.5, z: 12.85 };            // en la Galería, frente a la corrediza (entre la mesa de afuera y la puerta)
 let ojo = nivel(pos.x, pos.z) + EYE;
 let yaw = Math.PI, pitch = -0.02;       // mirando al Norte (+z)
 function empujar(x, z) {
+  const lista = estado === 'final' ? colisiones.concat(colisionesFinal) : colisiones;
   for (let it = 0; it < 3; it++) {
-    for (const r of colisiones) {
+    for (const r of lista) {
       const cx = Math.min(Math.max(x, r[0]), r[2]), cz = Math.min(Math.max(z, r[1]), r[3]);
       let dx = x - cx, dz = z - cz; const d2 = dx * dx + dz * dz;
       if (d2 >= RADIO * RADIO) continue;

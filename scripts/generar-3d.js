@@ -1,5 +1,6 @@
 // Lee la planta de plano-general.html y arma recorrido-3d-datos.js (muros, aberturas y
-// ambientes en metros, con el alto de cada muro) para el recorrido 3D y el cómputo de ladrillo. El plano es la única fuente: si se mueve un
+// ambientes en metros, con el alto de cada muro) para el recorrido 3D y el cómputo de ladrillo. Los muebles salen
+// de la capa "amoblamiento" de cada ficha de ambiente. El plano es la única fuente: si se mueve un
 // muro o una ventana ahí, se corre este script y el 3D la sigue.
 //
 //   node scripts/generar-3d.js            escribe recorrido-3d-datos.js
@@ -171,7 +172,106 @@ function generar() {
     o.muro = topMuro(horiz, o.lado, o.cx, o.cz);                                // alto del muro sobre el vano
   });
 
-  const datos = { escala: 'metros; x hacia la izquierda del plano es el Este, z hacia abajo del plano es el Norte', alturas, muros, pisos: ambientes, aberturas: aber };
+  // ───────── Amoblamiento: la capa "amoblamiento" del esquema de cada ficha de ambiente ─────────
+  // Los esquemas van a 50 px/m, con el mismo norte que el plano, y el punto (14, 14) cae en el eje de los muros del
+  // rincón noreste... del ambiente (arriba a la izquierda). Cada forma se clasifica por su color, tamaño y rótulo.
+  const FICHAS = [
+    { archivo: 'living-comedor', x0: 4.5, z0: 13.3 },
+    { archivo: 'cocina', x0: 8.0, z0: 13.3 },
+    { archivo: 'habitacion-1', x0: 10.0, z0: 13.3 },
+    { archivo: 'habitacion-2', x0: 8.0, z0: 17.5 },
+    { archivo: 'habitacion-3', x0: 11.0, z0: 17.5 },
+    { archivo: 'bano-lavadero', x0: 12.0, z0: 11.3 },
+    // la ficha de la Galería dibuja el muro de la casa abajo (y = 194): en el tramo del Lavadero ese muro está en z 11,3
+    { archivo: 'galeria', x0: 3.5, abajo: 194, muroZ: (x) => (x > 12 && x < 14.5 ? 11.3 : 13.3) },
+    { archivo: 'garage', x0: 6.0, z0: 24.0 },
+  ];
+  const PXM = 50;
+  const muebles = [];
+  FICHAS.forEach((f) => {
+    const h = fs.readFileSync(path.join(RAIZ, 'ambientes', f.archivo + '.html'), 'utf8');
+    const i = h.indexOf('data-layer="amoblamiento"');
+    if (i < 0) return;
+    const capa = h.slice(i, h.indexOf('</g>', i));
+    const X = (px) => r2(f.x0 + (px - 14) / PXM);
+    const Z = (px, x) => r2(f.abajo !== undefined ? f.muroZ(x) - (f.abajo - px) / PXM : f.z0 + (px - 14) / PXM);
+    const els = [];
+    capa.replace(/<(rect|circle|path|line|text)\b([^>]*?)(?:\/>|>([^<]*)<\/text>)/g, (_, tag, at, txt) => { els.push({ tag, a: atributos(at), txt: (txt || '').trim() }); });
+    const textos = els.filter((e) => e.tag === 'text').map((e) => ({ x: +e.a.x, y: +e.a.y, t: e.txt }));
+    els.forEach((e, k) => {
+      const a = e.a;
+      let bx;                                                       // caja en px del esquema
+      if (e.tag === 'rect') bx = [+a.x, +a.y, +a.x + +a.width, +a.y + +a.height];
+      else if (e.tag === 'circle') bx = [+a.cx - +a.r, +a.cy - +a.r, +a.cx + +a.r, +a.cy + +a.r];
+      else if (e.tag === 'path' && /^M[\d.\sL]+Z$/.test((a.d || '').trim()) && a.fill && a.fill !== 'none') {
+        const ps = a.d.match(/[\d.]+/g).map(Number);
+        const xs = ps.filter((_, j) => j % 2 === 0), ys = ps.filter((_, j) => j % 2 === 1);
+        bx = [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)];
+        e.poly = xs.map((x, j) => [x, ys[j]]);
+      } else if (e.tag === 'line') bx = [Math.min(+a.x1, +a.x2), Math.min(+a.y1, +a.y2), Math.max(+a.x1, +a.x2), Math.max(+a.y1, +a.y2)];
+      else return;
+      // rótulo: los textos que caen adentro de la forma y los que la siguen en el dibujo (antes de la próxima forma rellena)
+      const partes = textos.filter((t) => t.x >= bx[0] && t.x <= bx[2] && t.y >= bx[1] && t.y <= bx[3]).map((t) => t.t);
+      for (let j = k + 1; j < els.length && j <= k + 3; j++) { if (els[j].tag === 'text') partes.push(els[j].txt); else if (els[j].tag === 'rect') break; }
+      const rotulo = partes.join(' ');
+      const w = (bx[2] - bx[0]) / PXM, d = (bx[3] - bx[1]) / PXM, lo = Math.max(w, d), co = Math.min(w, d);
+      const fill = a.fill || '', stroke = a.stroke || '', rayado = !!a['stroke-dasharray'];
+      let tipo = null;
+      if (e.tag === 'line') {
+        if (f.archivo === 'bano-lavadero' && stroke === '#1f7fae' && bx[1] >= 283 && lo >= 0.15) tipo = 'mampara';
+      } else if (e.poly) tipo = 'mesada';
+      else if (stroke === '#1f7fae' && fill === '#e3ecf2') tipo = rayado ? 'condensadora' : 'split';
+      else if (fill === '#e3ecf2') tipo = f.archivo === 'living-comedor' ? 'sillon' : 'cama';
+      else if (fill === '#e6e1d5') tipo = 'auto';
+      else if (fill === '#eef4f1') tipo = lo >= 1.2 ? 'ducha' : /Pileta/.test(rotulo) ? 'pileta' : /Lavam\.\+/.test(rotulo) ? 'lavamanos' : /Lavam/.test(rotulo) ? 'vanitory'
+        : /Inod/.test(rotulo) ? 'inodoro' : /Bidet/.test(rotulo) ? 'bidet' : null;
+      else if (e.tag === 'circle') tipo = co >= 0.2 && /Term/.test(rotulo) ? 'termotanque' : null;
+      else if (fill === 'none') tipo = /alacena/.test(rotulo) ? 'alacena' : null;
+      else if (fill === '#eae6da') {
+        if (/Lavarr/.test(rotulo)) tipo = 'lavarropas';
+        else if (f.archivo === 'cocina') tipo = a.rx ? 'bacha' : lo >= 1.2 ? 'barra' : co >= 0.64 ? 'heladera' : 'anafe';
+        else if (f.archivo === 'galeria' && a.rx && lo < 1) tipo = 'parrilla';
+        else if (f.archivo === 'galeria' && lo < 1.2 && co < 0.6 && lo > 0.6) tipo = 'mesadaAsador';
+        else if (a.rx) tipo = lo >= 1.0 ? 'mesa' : 'ratona';
+        else if (lo < 0.5) tipo = /galeria|living/.test(f.archivo) ? 'silla' : 'mesaluz';
+        else tipo = co >= 0.5 ? 'ropero' : 'tv';
+      }
+      if (!tipo) return;
+      const x0 = X(bx[0]), x1 = X(bx[2]);
+      const m = { tipo, x0, x1, z0: Z(bx[1], (x0 + x1) / 2), z1: Z(bx[3], (x0 + x1) / 2), ficha: f.archivo };
+      if (e.poly) m.poly = e.poly.map(([px, py]) => [X(px), Z(py, (x0 + x1) / 2)]);
+      muebles.push(m);
+    });
+  });
+  // Los esquemas dibujan hasta el eje del muro: se corre cada mueble lo justo para que no se meta en el ladrillo
+  // obstáculos: los muros de la casa y el antepecho de cada ventana (bajo una ventana no hay tramo de muro en el dibujo)
+  const murosCasa = muros.filter((m) => m.casa).concat(aber.filter((o) => o.tipo === 'ventana').map((o) => {
+    const h = o.ancho / 2, t = 0.075;
+    return o.eje === 'x' ? { x0: o.cx - h, x1: o.cx + h, z0: o.cz - t, z1: o.cz + t } : { x0: o.cx - t, x1: o.cx + t, z0: o.cz - h, z1: o.cz + h };
+  }));
+  muebles.forEach((m) => {
+    if (m.tipo === 'mampara' || m.tipo === 'condensadora' || m.tipo === 'auto') return;
+    for (let it = 0; it < 3; it++) murosCasa.forEach((w) => {
+      const ox = Math.min(m.x1, w.x1) - Math.max(m.x0, w.x0), oz = Math.min(m.z1, w.z1) - Math.max(m.z0, w.z0);
+      if (ox <= 0.001 || oz <= 0.001) return;
+      let dx = 0, dz = 0;
+      if (ox < oz) dx = (m.x0 + m.x1) / 2 < (w.x0 + w.x1) / 2 ? -ox : ox; else dz = (m.z0 + m.z1) / 2 < (w.z0 + w.z1) / 2 ? -oz : oz;
+      if (Math.abs(dx) > 0.2 || Math.abs(dz) > 0.2) return;                 // atraviesa el muro de verdad (barra, alacena larga): no se toca
+      m.x0 = r2(m.x0 + dx); m.x1 = r2(m.x1 + dx); m.z0 = r2(m.z0 + dz); m.z1 = r2(m.z1 + dz);
+      if (m.poly) m.poly = m.poly.map(([x, z]) => [r2(x + dx), r2(z + dz)]);
+    });
+    // si va de muro a muro (la ducha, la mesada) no entra corriéndolo: se recorta contra la cara del muro
+    murosCasa.forEach((w) => {
+      const ox = Math.min(m.x1, w.x1) - Math.max(m.x0, w.x0), oz = Math.min(m.z1, w.z1) - Math.max(m.z0, w.z0);
+      if (ox <= 0.001 || oz <= 0.001 || ox > 0.2 && oz > 0.2) return;
+      const recorta = (v) => r2(v);
+      if (ox < oz) { if ((m.x0 + m.x1) / 2 < (w.x0 + w.x1) / 2) m.x1 = recorta(w.x0); else m.x0 = recorta(w.x1); }
+      else { if ((m.z0 + m.z1) / 2 < (w.z0 + w.z1) / 2) m.z1 = recorta(w.z0); else m.z0 = recorta(w.z1); }
+      if (m.poly) m.poly = m.poly.map(([x, z]) => [Math.min(Math.max(x, m.x0), m.x1), Math.min(Math.max(z, m.z0), m.z1)]);
+    });
+  });
+
+  const datos = { escala: 'metros; x hacia la izquierda del plano es el Este, z hacia abajo del plano es el Norte', alturas, muros, pisos: ambientes, aberturas: aber, muebles };
   ultimosAvisos = avisos;
   const lote = pisos.find((p) => p.c === 'lot');
   datos.lote = { x0: lote.x0, z0: lote.z0, x1: lote.x1, z1: lote.z1 };
