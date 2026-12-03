@@ -186,7 +186,7 @@ module.exports = { AMBIENTES, FILAS, construir };
 if (require.main === module) {
   for (const n of Object.keys(AMBIENTES)) {
     const f = path.join(root, 'ambientes', n + '.html');
-    fs.writeFileSync(f, construir(n, fs.readFileSync(f, 'utf8')));
+    fs.writeFileSync(f, construir(n, fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n')));
   }
   console.log('Capas de electricidad de las fichas actualizadas.');
 }

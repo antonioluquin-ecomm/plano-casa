@@ -9,7 +9,7 @@ const root = path.resolve(__dirname, '..');
 const SECCIONES = { living: 'living-comedor', cocina: 'cocina', hab1: 'habitacion-1', hab2: 'habitacion-2', hab3: 'habitacion-3', pasillo: 'pasillo', humedo: 'bano-lavadero', galeria: 'galeria' };
 
 function dibujo(ambiente) {
-  const html = fs.readFileSync(path.join(root, 'ambientes', ambiente + '.html'), 'utf8');
+  const html = fs.readFileSync(path.join(root, 'ambientes', ambiente + '.html'), 'utf8').replace(/\r\n/g, '\n'); // sin CR: con autocrlf el checkout deja CRLF
   const m = html.match(/<div class="plano">\s*(<svg viewBox="[^"]*"[\s\S]*?<\/svg>)/);
   if (!m) throw new Error('no encontré el dibujo en ' + ambiente);
   const l = html.match(/<div class="room-leg" data-layer="electricidad"[^>]*>[\s\S]*?<\/div>/);
@@ -34,6 +34,6 @@ function construir(html) {
 module.exports = { construir };
 if (require.main === module) {
   const f = path.join(root, 'electricidad.html');
-  fs.writeFileSync(f, construir(fs.readFileSync(f, 'utf8')));
+  fs.writeFileSync(f, construir(fs.readFileSync(f, 'utf8').replace(/\r\n/g, '\n')));
   console.log('Planos de electricidad.html actualizados.');
 }
