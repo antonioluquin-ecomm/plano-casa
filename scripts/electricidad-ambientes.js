@@ -39,13 +39,13 @@ const AMBIENTES = {
     { t: 'aire', xe: 1.5, ys: 3.5 - 0.1, c: 'AC2', q: true, tip: 'Caja del aire (previsto, ~2,20 m) — TUE' },
   ] },
   'habitacion-3': { items: [
-    { t: 'luz', xe: 1.75, ys: 2, c: 'IUG2', tip: 'Luz central — IUG 2' },
-    { t: 'llave', xe: 1.2, ys: D, n: 1, q: true, tip: 'Llave simple (1,10 m), a definir por el ropero — IUG 2' },
+    { t: 'vent', xe: 1.75, ys: 2, c: 'IUG2', tip: 'Ventilador de techo con luz (reemplaza a la luz central) — IUG 2' },
+    { t: 'llave', xe: 1.0, ys: D, n: 1, pin: [57.2, 31.6], tip: 'Llave simple (1,10 m), entre el marco de la puerta y el ropero: ventilador con luz — IUG 2' },
+    { t: 'toma', xe: 1.125, ys: D, c: 'TUG2', pin: [63.8, 31.6], tip: 'Toma junto a la llave (1,10 m), para lo que haga falta (aspiradora, cargador) — TUG 2' },
     { t: 'toma', xe: 3.5 - D, ys: 1.5, c: 'TUG2', tip: 'Toma de mesa de luz (0,30 m) — TUG 2' },
     { t: 'toma', xe: 3.5 - D, ys: 3.3, c: 'TUG2', tip: 'Toma de mesa de luz (0,30 m) — TUG 2' },
     { t: 'toma', xe: D, ys: 2.4, c: 'TUG2', tip: 'Toma TV (0,30 m) — TUG 2' },
-    { t: 'toma', xe: 3, ys: 3.5 - D, c: 'TUG2', q: true, tip: 'Toma escritorio (0,30 m), a definir — TUG 2' },
-    { t: 'aire', xe: 3.5 - D, ys: 1.1, c: 'AC3', tip: 'Caja del aire 3000 fg (~2,20 m) — TUE' },
+    { t: 'aire', xe: 3.5 - D - 0.2, ys: 1.5, c: 'AC3', tip: 'Caja del aire 3000 fg (~2,20 m), en la misma línea que la toma de la mesa de luz sur y junto al equipo, que va entre las dos mesas de luz — TUE' },
   ] },
   'living-comedor': { items: [
     { t: 'vent', xe: 1.75, ys: 1.5, c: 'IUG1', tip: 'Ventilador de techo con luz, Comedor (reemplaza al colgante) — IUG 1' },
@@ -122,7 +122,7 @@ function dibujar(it) {
   const col = it.c ? CIRC[it.c][0] : '#5c5346';
   const dash = it.q ? ' stroke-dasharray="2 1.4"' : '';
   const tip = `<title>${it.tip}</title>`;
-  if (it.t === 'luz') return `<circle class="elec-luz" cx="${x}" cy="${y}" r="3" style="stroke:${col};stroke-width:1.4"${dash}>${tip}</circle>`;
+  if (it.t === 'luz') return `<circle class="elec-luz" cx="${x}" cy="${y}" r="3" style="stroke:${col};stroke-width:1.4"${dash}>${tip}</circle>` + (it.lbl ? `<text x="${f1(x - 5)}" y="${f1(y + 1.6)}" text-anchor="end" style="font-size:4.6px;font-style:italic;fill:#6a6a63">${it.lbl}</text>` : '');
   if (it.t === 'toma') return `<rect class="elec-toma" x="${f1(x - 3)}" y="${f1(y - 3)}" width="6" height="6" style="stroke:${col}"${dash}>${tip}</rect>`;
   if (it.t === 'vent') return `<circle class="elec-ext" cx="${x}" cy="${y}" r="7" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</circle><path d="M ${f1(x - 4.6)} ${f1(y - 4.6)} L ${f1(x + 4.6)} ${f1(y + 4.6)} M ${f1(x + 4.6)} ${f1(y - 4.6)} L ${f1(x - 4.6)} ${f1(y - 4.6 + 9.2)}" stroke="${col}" stroke-width="1.3" fill="none"/><circle cx="${x}" cy="${y}" r="1.6" fill="${col}"/>`;
   if (it.t === 'ext') return `<rect class="elec-ext" x="${f1(x - 3.5)}" y="${f1(y - 3.5)}" width="7" height="7" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</rect><text class="elec-sw-t" x="${x}" y="${f1(y + 1.8)}" style="fill:${col}">E</text>`;
@@ -133,7 +133,7 @@ function dibujar(it) {
 const FILAS = {
   'habitacion-1': [1, 1, 2, 4, 3],
   'habitacion-2': [1, 2, 3, 3, 4, 5],
-  'habitacion-3': [1, 2, 3, 3, 4, 5, 6],
+  'habitacion-3': [1, 2, 3, 4, 4, 5, 6],
   'living-comedor': [1, 3, 4, 2, 6, 7, 7, 8, 5, 9, 10],
   'galeria': [2, 3, 5, 5, 6, 7],
   'pasillo': [1, 1, 2, 3, 4, 4],
