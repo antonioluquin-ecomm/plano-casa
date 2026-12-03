@@ -104,7 +104,7 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
 {
   // el recorrido 3D se arma desde la planta: si cambió plano-general.html hay que regenerar los datos
   const { generar } = require('./generar-3d');
-  if (!fs.existsSync(path.join(root, 'recorrido-3d-datos.js')) || read('recorrido-3d-datos.js') !== generar()) {
+  if (!fs.existsSync(path.join(root, 'recorrido-3d-datos.js')) || read('recorrido-3d-datos.js').replace(/\r\n/g, '\n') !== generar()) {
     fail('recorrido-3d-datos.js', 'quedó desactualizado respecto de plano-general.html: correr node scripts/generar-3d.js');
   }
   // un tramo de muro del plano que tapa una abertura o deja un hueco de más (pasa cuando se cambia una ventana y no el muro)
