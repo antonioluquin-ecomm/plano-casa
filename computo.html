@@ -67,7 +67,7 @@ h2{scroll-margin-top:12px}
 @media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
 @media print{.gnav,.crumb{display:none!important}}
 </style></head><body><div class="wrap">
-<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a class="here" href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="recorrido-3d.html">Recorrido 3D</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a class="here" href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
 <h1>Cómputo de materiales</h1>
 <div class="sub">Cantidades para compra, calculadas a partir de la geometría del plano — se recalculan solas cuando el plano cambia</div>
 
@@ -79,11 +79,10 @@ h2{scroll-margin-top:12px}
 
 <div class="sheet">
 <h2>Mampostería <span class="badge badge-live">calculado desde el plano</span></h2>
-<p>Toda la casa en <b>ladrillo común, 0,15 m</b> — un solo mampuesto. Los metros lineales de cada tramo de muro se leen en vivo desde <a href="plano-general.html">plano-general.html</a> (clases <code>w-ext</code>, <code>w-inst</code>, <code>w-int</code> del SVG — misma pared, la clase solo indica si es de perímetro, interior o si lleva cañerías). Si se agranda un ambiente, se mueve una pared o se agrega un muro nuevo, esta tabla cambia sola al volver a abrir la página. El <b>Garage ya está construido</b> — sus muros se excluyen de esta compra (ver nota debajo de la tabla). La <b>Galería es semicubierta, sin paredes propias</b>. Como la pendiente del techo la dan los muros, el <b>perímetro no tiene una altura única</b>: va de 3,00 m en la pared norte a 3,85 m en la sur — se usa el promedio 3,43 m. Los muros interiores van a 2,70 m.</p>
+<p>Toda la casa en <b>ladrillo común, 0,15 m</b> — un solo mampuesto. Los muros salen de la planta de <a href="plano-general.html">plano-general.html</a>, procesada por <code>scripts/generar-3d.js</code> (la misma geometría del <a href="recorrido-3d.html">recorrido 3D</a>): cada tramo se clasifica como <b>perímetro o interior por lo que tiene a cada lado</b>, no por la clase del dibujo (<code>w-inst</code> solo dice que lleva cañerías: hay muros w-inst de perímetro y uno interior, Cocina ↔ Hab. 1). El alto se toma <b>en cada punta del tramo</b>: el perímetro va de 3,00 m al norte a 3,85 m al sur, los muros este y oeste en diagonal y pasando la chapa con su hilada de canto, y en el tramo del Lavadero el remate llega más al sur. Se suma el ladrillo <b>sobre y debajo de cada abertura</b> (dinteles y antepechos) y el que va <b>bajo el piso</b>, y se descuenta el hormigón del encadenado y de la viga de atado. El <b>Garage ya está construido</b> y la <b>Galería es semicubierta, sin paredes propias</b>: no entran.</p>
 
 <div class="params">
-  <label>Altura muro perímetro — promedio piso a encadenado (m)<input type="number" id="wallHeightExt" value="3.43" step="0.05" min="2.00" max="5.00"></label>
-  <label>Altura muros interiores — piso a encadenado (m)<input type="number" id="wallHeight" value="2.70" step="0.05" min="2.00" max="4.00"></label>
+  <label>Ladrillo bajo el piso — de la viga de arrastre al piso (m)<input type="number" id="bajoPiso" value="0.70" step="0.05" min="0" max="2.00"></label>
   <label>Rendimiento ladrillo común (un/m²)<input type="number" id="rendComun" value="62" step="1" min="1"></label>
   <label>Desperdicio (%)<input type="number" id="wasteComun" value="8" step="1" min="0"></label>
 </div>
@@ -94,6 +93,7 @@ h2{scroll-margin-top:12px}
 <tr class="tot" id="rowTotalComun"><td colspan="6">Total ladrillo común a comprar</td><td class="n" id="totComun">—</td></tr>
 </table>
 <p style="font-size:12.5px;color:#8a877e" id="existingNote"></p>
+<p style="font-size:12.5px;color:#8a877e">No se descuentan las columnas de hormigón: su cantidad y sección las define el cálculo estructural (en las fotos hay una en cada esquina y en cada encuentro de muros).</p>
 
 <div class="warn"><b>El rendimiento es de referencia</b> — depende del módulo exacto del ladrillo común (varía por ladrillera/corralón) y del espesor de junta usado en obra. Ajustalo en el campo de arriba cuando tengas el proveedor confirmado; la tabla se recalcula al instante. Toda la obra usa <b>un solo mampuesto: ladrillo común de 0,15 m</b>.</div>
 </div>
@@ -337,72 +337,71 @@ h2{scroll-margin-top:12px}
 <p style="font-size:12.5px;color:#8a877e;margin-top:14px">Anteproyecto de gestión de obra en construcción — igual que el resto del sitio, no reemplaza el cómputo y presupuesto final que debe elaborar un profesional matriculado.</p>
 </div>
 
+<script src="recorrido-3d-datos.js"></script>
 <iframe id="planoFrame" src="plano-general.html" style="display:none" title="datos del plano"></iframe>
 <iframe id="gastosFrame" src="gastos.html" style="display:none" title="gastos reales"></iframe>
 
 <script>
 const SCALE = 32; // px por metro en plano-general.html
-const WALL_TYPES = [
-  {cls:'w-ext',  label:'Perímetro',            heightId:'wallHeightExt', heightDefault:3.43},
-  {cls:'w-inst', label:'Con cañerías',         heightId:'wallHeight',    heightDefault:2.70},
-  {cls:'w-int',  label:'Interior',             heightId:'wallHeight',    heightDefault:2.70}
-];
-
-let wallLengthsPx = null;
-
-function readWallLengths(doc) {
-  const lengths = {};
-  WALL_TYPES.forEach(t => lengths[t.cls] = 0);
-  lengths.existingML = 0;
-  doc.querySelectorAll('rect').forEach(r => {
-    const classes = (r.getAttribute('class') || '').split(/\s+/);
-    const w = parseFloat(r.getAttribute('width'));
-    const h = parseFloat(r.getAttribute('height'));
-    const len = Math.max(w, h);
-    // w-existing = tramo ya construido (garage): se muestra aparte, no entra en la compra
-    if (classes.includes('w-existing')) {
-      lengths.existingML += len;
-      return;
-    }
-    WALL_TYPES.forEach(t => {
-      if (classes.includes(t.cls)) lengths[t.cls] += len;
-    });
-  });
-  return lengths;
-}
+const PD = window.PLANO3D;     // muros, aberturas y alturas de la casa (recorrido-3d-datos.js, generado desde el plano)
 
 function num(id, fallback) {
   const v = parseFloat(document.getElementById(id).value);
   return isNaN(v) ? fallback : v;
 }
 
+// superficie de ladrillo por grupo de muros
+function calcMamposteria() {
+  const A = PD.alturas;
+  const solapa = (a0, a1, b) => Math.max(0, Math.min(a1, b[1]) - Math.max(a0, b[0]));       // hormigón dentro de un tramo de alto
+  const largo = (m) => Math.max(m.x1 - m.x0, m.z1 - m.z0);
+  const suma = (xs, f) => xs.reduce((t, x) => t + f(x), 0);
+  const tope = (a) => a.tipo === 'ventana' ? a.tope : (a.alto || 2.0);
+  const casa = PD.muros.filter((m) => m.casa);
+  const per = casa.filter((m) => m.lado !== 0), int = casa.filter((m) => m.lado === 0);
+  const abP = PD.aberturas.filter((a) => a.lado !== 0), abI = PD.aberturas.filter((a) => a.lado === 0);
+  const muro = (m, viga) => { const h = (m.h0 + m.h1) / 2; return largo(m) * (h - solapa(0, h, viga)); };
+  const dintel = (a, viga) => a.ancho * ((a.muro - tope(a)) - solapa(tope(a), a.muro, viga));
+  const bajo = num('bajoPiso', A.bajoPiso);
+  const filas = [
+    { label: 'Perímetro — muros', len: suma(per, largo), area: suma(per, (m) => muro(m, A.banda)) },
+    { label: 'Perímetro — sobre y bajo las aberturas', len: suma(abP, (a) => a.ancho),
+      area: suma(abP, (a) => dintel(a, A.banda) + (a.tipo === 'ventana' ? a.ancho * a.alfeizar : 0)) },
+    { label: 'Interiores — muros y dinteles', len: suma(int, largo) + suma(abI, (a) => a.ancho),
+      area: suma(int, (m) => muro(m, A.vigaInterior)) + suma(abI, (a) => dintel(a, A.vigaInterior)) },
+    { label: 'Bajo el piso (perímetro e interiores)', len: suma(casa, largo) + suma(PD.aberturas, (a) => a.ancho), alto: bajo },
+  ];
+  filas[3].area = filas[3].len * bajo;
+  // fuera de la casa: muros nuevos de la rampa y de contención (alto no definido) y los ya construidos del garage
+  const otros = PD.muros.filter((m) => !m.casa && m.c !== 'w');
+  return { filas, nuevos: suma(otros.filter((m) => !m.existente), largo), existentes: suma(otros.filter((m) => m.existente), largo) };
+}
+
 function render() {
-  if (!wallLengthsPx) return;
   const rendComun = num('rendComun', 62);
   const wasteComun = num('wasteComun', 8);
+  const { filas, nuevos, existentes } = calcMamposteria();
 
   let rows = '';
   let totComun = 0;
   let totalAreaM2 = 0;
-  WALL_TYPES.forEach(t => {
-    const height = num(t.heightId, t.heightDefault);
-    const lenM = wallLengthsPx[t.cls] / SCALE;
-    const areaM2 = lenM * height;
-    totalAreaM2 += areaM2;
-    const net = areaM2 * rendComun;
+  filas.forEach((f) => {
+    const alto = f.alto !== undefined ? f.alto : (f.len ? f.area / f.len : 0);
+    totalAreaM2 += f.area;
+    const net = f.area * rendComun;
     const total = Math.ceil(net * (1 + wasteComun / 100));
     totComun += total;
-    rows += '<tr><td>' + t.label + '</td>' +
-      '<td class="n">' + lenM.toFixed(2) + ' m</td><td class="n">' + height.toFixed(2) + ' m</td>' +
-      '<td class="n">' + areaM2.toFixed(2) + ' m²</td>' +
+    rows += '<tr><td>' + f.label + '</td>' +
+      '<td class="n">' + f.len.toFixed(2) + ' m</td><td class="n">' + (f.alto !== undefined ? '' : '≈ ') + alto.toFixed(2) + ' m</td>' +
+      '<td class="n">' + f.area.toFixed(2) + ' m²</td>' +
       '<td class="n">' + Math.round(net) + '</td><td class="n">' + wasteComun + '%</td>' +
       '<td class="n"><b>' + total.toLocaleString('es-AR') + '</b></td></tr>';
   });
   document.getElementById('tbodyMamposteria').innerHTML = rows;
   document.getElementById('totComun').textContent = totComun.toLocaleString('es-AR') + ' un.';
-  const existingML = wallLengthsPx.existingML || 0;
   document.getElementById('existingNote').textContent =
-    'Muros del garage ya construidos, excluidos de esta compra: ' + (existingML / SCALE).toFixed(2) + ' ml de muro (no suman al total de arriba).';
+    'No suman al total: muros del garage ya construidos (' + existentes.toFixed(2) + ' ml) y muros nuevos fuera de la casa — rampa y contención de la galería norte — (' +
+    nuevos.toFixed(2) + ' ml), cuyo alto el diseño no define. La altura de cada fila es el promedio: el ladrillo se mide tramo por tramo.';
 
   mamposteriaAreaM2 = totalAreaM2;
   renderPresupuesto();
@@ -499,13 +498,6 @@ function renderAberturas() {
 
 document.getElementById('planoFrame').addEventListener('load', function () {
   try {
-    wallLengthsPx = readWallLengths(this.contentDocument);
-    render();
-  } catch (e) {
-    document.getElementById('tbodyMamposteria').innerHTML =
-      '<tr><td colspan="8">No se pudo leer plano-general.html (' + e.message + '). Si estás abriendo el archivo directamente (file://), probá con otro navegador o publicá el sitio con GitHub Pages.</td></tr>';
-  }
-  try {
     aberturas = readAberturas(this.contentDocument);
     renderAberturas();
   } catch (e) {
@@ -580,7 +572,7 @@ document.getElementById('gastosFrame').addEventListener('load', function () {
   document.getElementById(id).addEventListener('input', renderHierro);
 });
 
-['wallHeightExt','wallHeight','rendComun','wasteComun'].forEach(function (id) {
+['bajoPiso','rendComun','wasteComun'].forEach(function (id) {
   document.getElementById(id).addEventListener('input', render);
 });
 
