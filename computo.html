@@ -337,7 +337,7 @@ h2{scroll-margin-top:12px}
 <p style="font-size:12.5px;color:#8a877e;margin-top:14px">Anteproyecto de gestión de obra en construcción — igual que el resto del sitio, no reemplaza el cómputo y presupuesto final que debe elaborar un profesional matriculado.</p>
 </div>
 
-<script src="recorrido-3d-datos.js"></script>
+<script src="recorrido-3d-datos.js?v=06e6d58c56"></script>
 <iframe id="planoFrame" src="plano-general.html" style="display:none" title="datos del plano"></iframe>
 <iframe id="gastosFrame" src="gastos.html" style="display:none" title="gastos reales"></iframe>
 
@@ -357,9 +357,10 @@ function calcMamposteria() {
   const largo = (m) => Math.max(m.x1 - m.x0, m.z1 - m.z0);
   const suma = (xs, f) => xs.reduce((t, x) => t + f(x), 0);
   const tope = (a) => a.tipo === 'ventana' ? a.tope : (a.alto || 2.0);
-  const casa = PD.muros.filter((m) => m.casa);
+  const casa = PD.muros.filter((m) => m.casa && !m.etapa);                       // el Lavadero va con la galería
   const per = casa.filter((m) => m.lado !== 0), int = casa.filter((m) => m.lado === 0);
-  const abP = PD.aberturas.filter((a) => a.lado !== 0), abI = PD.aberturas.filter((a) => a.lado === 0);
+  const abs = PD.aberturas.filter((a) => !a.etapa);
+  const abP = abs.filter((a) => a.lado !== 0), abI = abs.filter((a) => a.lado === 0);
   const muro = (m, viga) => { const h = (m.h0 + m.h1) / 2; return largo(m) * (h - solapa(0, h, viga)); };
   const dintel = (a, viga) => a.ancho * ((a.muro - tope(a)) - solapa(tope(a), a.muro, viga));
   const bajo = num('bajoPiso', A.bajoPiso);
@@ -369,18 +370,18 @@ function calcMamposteria() {
       area: suma(abP, (a) => dintel(a, A.banda) + (a.tipo === 'ventana' ? a.ancho * a.alfeizar : 0)) },
     { label: 'Interiores — muros y dinteles', len: suma(int, largo) + suma(abI, (a) => a.ancho),
       area: suma(int, (m) => muro(m, A.vigaInterior)) + suma(abI, (a) => dintel(a, A.vigaInterior)) },
-    { label: 'Bajo el piso (perímetro e interiores)', len: suma(casa, largo) + suma(PD.aberturas, (a) => a.ancho), alto: bajo },
+    { label: 'Bajo el piso (perímetro e interiores)', len: suma(casa, largo) + suma(abs, (a) => a.ancho), alto: bajo },
   ];
   filas[3].area = filas[3].len * bajo;
   // fuera de la casa: muros nuevos de la rampa y de contención (alto no definido) y los ya construidos del garage
   const otros = PD.muros.filter((m) => !m.casa && m.c !== 'w');
-  return { filas, nuevos: suma(otros.filter((m) => !m.existente), largo), existentes: suma(otros.filter((m) => m.existente), largo) };
+  return { filas, nuevos: suma(otros.filter((m) => !m.existente), largo), existentes: suma(otros.filter((m) => m.existente), largo), lavadero: suma(PD.muros.filter((m) => m.etapa === 'galeria'), largo) };
 }
 
 function render() {
   const rendComun = num('rendComun', 62);
   const wasteComun = num('wasteComun', 8);
-  const { filas, nuevos, existentes } = calcMamposteria();
+  const { filas, nuevos, existentes, lavadero } = calcMamposteria();
 
   let rows = '';
   let totComun = 0;
@@ -401,7 +402,7 @@ function render() {
   document.getElementById('totComun').textContent = totComun.toLocaleString('es-AR') + ' un.';
   document.getElementById('existingNote').textContent =
     'No suman al total: muros del garage ya construidos (' + existentes.toFixed(2) + ' ml) y muros nuevos fuera de la casa — rampa y contención de la galería norte — (' +
-    nuevos.toFixed(2) + ' ml), cuyo alto el diseño no define. La altura de cada fila es el promedio: el ladrillo se mide tramo por tramo.';
+    nuevos.toFixed(2) + ' ml), cuyo alto el diseño no define, y los del Lavadero (' + lavadero.toFixed(2) + ' ml), que se hace con la galería. La altura de cada fila es el promedio: el ladrillo se mide tramo por tramo.';
 
   mamposteriaAreaM2 = totalAreaM2;
   renderPresupuesto();

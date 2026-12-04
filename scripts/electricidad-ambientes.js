@@ -32,7 +32,7 @@ const AMBIENTES = {
   ] },
   'habitacion-2': { items: [
     { t: 'luz', xe: 1.5, ys: 1.9, c: 'IUG2', tip: 'Luz central — IUG 2' },
-    { t: 'llave', xe: 2.8, ys: D, n: 1, tip: 'Llave simple (1,10 m) — IUG 2' },
+    { t: 'llave', xe: 1.73, ys: D, n: 1, tip: 'Llave simple (1,10 m), pared sur, entre el ropero y el marco de la puerta — IUG 2' },
     { t: 'toma', xe: D, ys: 1.55, c: 'TUG2', tip: 'Toma de cabecera (0,30 m) — TUG 2' },
     { t: 'toma', xe: D, ys: 3.3, c: 'TUG2', tip: 'Toma de cabecera (0,30 m) — TUG 2' },
     { t: 'toma', xe: 3 - D, ys: 2.5, c: 'TUG2', tip: 'Toma TV / escritorio (0,30 m) — TUG 2' },

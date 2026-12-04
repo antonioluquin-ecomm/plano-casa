@@ -27,7 +27,8 @@ for (const f of pages) {
   for (const m of html.matchAll(/\b(?:href|src)="([^"]+)"/g)) {
     const url = m[1];
     if (/^(https?:|mailto:|data:|javascript:)/.test(url) || url === '#' || /['+]/.test(url)) continue; // los armados por script no se revisan
-    const [file, anchor] = url.split('#');
+    const [conQuery, anchor] = url.split('#');
+    const file = conQuery.split('?')[0];
     const target = file ? path.normalize(path.join(dir, file)).replace(/\\/g, '/') : f;
     if (file && !fs.existsSync(path.join(root, target))) {
       fail(f, `link roto → ${url}`);
@@ -108,6 +109,11 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   if (!fs.existsSync(path.join(root, 'recorrido-3d-datos.js')) || read('recorrido-3d-datos.js') !== generar()) {
     fail('recorrido-3d-datos.js', 'quedó desactualizado respecto de plano-general.html: correr node scripts/generar-3d.js');
   }
+  // las páginas que cargan los datos piden la versión actual (si no, el navegador puede usar una copia vieja)
+  const g3 = require('./generar-3d'), datos3d = read('recorrido-3d-datos.js');
+  g3.PAGINAS_CON_DATOS.forEach((f) => {
+    if (g3.conVersion(read(f), datos3d) !== read(f)) fail(f, 'pide una versión vieja de recorrido-3d-datos.js: correr node scripts/generar-3d.js');
+  });
   // un tramo de muro del plano que tapa una abertura o deja un hueco de más (pasa cuando se cambia una ventana y no el muro)
   require('./generar-3d').avisos().forEach((a) => fail('plano-general.html', a));
 }

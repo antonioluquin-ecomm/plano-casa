@@ -130,23 +130,38 @@ function generar() {
 
   // Alturas de la casa (instructivo-obra-gruesa › Esquema de alturas). El encadenado a la vista y el coronamiento de los
   // muros este y oeste por encima de la chapa salen de las fotos de obra del 30/11 (ver obra.html).
+  // El Lavadero NO es parte de la casa construida: se hace junto con la galería y queda bajo su techo. El techo de la
+  // casa es un solo faldón desde el muro sur (z 13,3, Antebaño incluido) hasta el norte.
   const alturas = {
     interior: 2.70, cielorraso: 2.60, norte: 3.00, sur: 3.85, chapa: 0.10,
-    zNorte: 21.0, zSur: 13.3, zSurLav: 11.3, xLav: 12.0,     // ejes: muro norte, muro sur y muro sur del tramo del Lavadero
+    zNorte: 21.0, zSur: 13.3,                                // ejes de los muros norte y sur de la casa
     corona: 0.14,                                            // los muros este y oeste pasan la chapa con una hilada de canto
     banda: [2.15, 2.45], vigaInterior: [2.50, 2.70],         // hormigón: encadenado a la vista y viga de atado de los interiores
     bajoPiso: 0.70,                                          // ladrillo de la viga de arrastre al piso (relleno de +0,70)
+    // techo de la galería (etapa futura, cubre también el Lavadero): faldón propio contra la pared sur, cae al sur.
+    // El diseño no fija estas medidas: apoyo a 3,40 m en el remonte, 10 % de pendiente, alero hasta z 8,0.
+    galeria: { apoyo: 3.40, pendiente: 0.10, zBorde: 8.3, zAlero: 8.0 },
   };
-  // la pendiente la dan los muros: 3,00 al norte, 3,85 al sur; en el tramo del Lavadero el sur está en z 11,3
-  const remate = (x, z) => {
-    const zs = x < alturas.xLav ? alturas.zSur : alturas.zSurLav;
-    return r2(alturas.norte + (alturas.sur - alturas.norte) * (alturas.zNorte - Math.min(Math.max(z, zs), alturas.zNorte)) / (alturas.zNorte - zs));
-  };
+  // la pendiente la dan los muros: 3,00 al norte, 3,85 al sur
+  const remate = (x, z) => r2(alturas.norte + (alturas.sur - alturas.norte) * (alturas.zNorte - Math.min(Math.max(z, alturas.zSur), alturas.zNorte)) / (alturas.zNorte - alturas.zSur));
+  // muros del Lavadero: llegan hasta abajo del techo de la galería
+  const bajoGaleria = (z) => r2(alturas.galeria.apoyo - alturas.galeria.pendiente * (alturas.zSur - 0.075 - z) - 0.02);
+  const esLavadero = (x, z) => x > 11.85 && z < alturas.zSur - 0.05;
+
+  // El muro oeste corre de corrido desde el Lavadero hasta el Baño: se corta en el muro sur, para que cada parte sea de su etapa
+  muros.slice().forEach((m) => {
+    const vert = (m.z1 - m.z0) > (m.x1 - m.x0);
+    if (vert && m.z0 < alturas.zSur - 0.1 && m.z1 > alturas.zSur + 0.1 && (m.x0 + m.x1) / 2 > 11.85) {
+      muros.splice(muros.indexOf(m) + 1, 0, Object.assign({}, m, { z0: alturas.zSur }));
+      m.z1 = alturas.zSur;
+    }
+  });
 
   // Cada muro de la casa: interior (lado 0) o de perímetro (lado ±1 = hacia dónde queda el exterior, en x o en z), y el
   // alto de ladrillo en cada punta. Se decide por lo que hay a cada lado, no por la clase del dibujo: "w-inst" solo
-  // dice que lleva cañerías (el muro Cocina ↔ Hab. 1 es w-inst e interior).
-  const salas = ambientes.filter((a) => a.tipo === 'rmfill' || a.tipo === 'pasfill');
+  // dice que lleva cañerías (el muro Cocina ↔ Hab. 1 es w-inst e interior). El Lavadero no cuenta como ambiente de la
+  // casa: el muro Antebaño ↔ Lavadero es hoy el muro sur.
+  const salas = ambientes.filter((a) => (a.tipo === 'rmfill' || a.tipo === 'pasfill') && a.nombre !== 'Lavadero');
   const enSala = (x, z) => salas.some((a) => x > a.x0 && x < a.x1 && z > a.z0 && z < a.z1);
   const lado = (horiz, a0, a1, eje) => {
     const cuenta = (s) => [0.25, 0.5, 0.75].filter((t) => { const a = a0 + (a1 - a0) * t; return horiz ? enSala(a, eje + s * 0.3) : enSala(eje + s * 0.3, a); }).length;
@@ -162,15 +177,32 @@ function generar() {
     if (!esCasa(m)) return;
     const horiz = (m.x1 - m.x0) > (m.z1 - m.z0), cx = (m.x0 + m.x1) / 2, cz = (m.z0 + m.z1) / 2;
     m.casa = true;
+    if (esLavadero(cx, cz)) {                                                 // etapa de la galería
+      m.etapa = 'galeria'; m.lado = horiz ? (cz < 12 ? -1 : 1) : (cx < 13 ? -1 : 1);
+      m.h0 = bajoGaleria(horiz ? cz : m.z0); m.h1 = bajoGaleria(horiz ? cz : m.z1);
+      return;
+    }
     m.lado = horiz ? lado(true, m.x0, m.x1, cz) : lado(false, m.z0, m.z1, cx);
     m.h0 = topMuro(horiz, m.lado, horiz ? m.x0 : cx, horiz ? cz : m.z0);
     m.h1 = topMuro(horiz, m.lado, horiz ? m.x1 : cx, horiz ? cz : m.z1);
   });
   aber.forEach((o) => {
     const h = o.ancho / 2, horiz = o.eje === 'x';
+    if (esLavadero(o.cx, o.cz)) { o.etapa = 'galeria'; o.lado = horiz ? -1 : (o.cx < 13 ? -1 : 1); o.muro = bajoGaleria(o.cz); return; }
     o.lado = horiz ? lado(true, o.cx - h, o.cx + h, o.cz) : lado(false, o.cz - h, o.cz + h, o.cx);
     o.muro = topMuro(horiz, o.lado, o.cx, o.cz);                                // alto del muro sobre el vano
   });
+  // Paso Antebaño → Lavadero: mientras no esté el Lavadero, ahí va su puerta vidriada (provisoria, sólo en la obra de hoy).
+  // Es un hueco del muro sur entre el muro x 12 y el tramo que arranca en x 12,93.
+  {
+    const tramo = muros.find((m) => m.casa && !m.etapa && Math.abs((m.z0 + m.z1) / 2 - alturas.zSur) < 0.06 && m.x0 > 12.5 && m.x0 < 13.2);
+    if (tramo) {
+      const a0 = 12.075, a1 = tramo.x0, cx = r2((a0 + a1) / 2);
+      aber.push({ eje: 'x', cx, cz: alturas.zSur, ancho: r2(a1 - a0), etiqueta: 'P 0.80 vidriada (provisoria)', tipo: 'puerta', alto: 2.0,
+        vidriada: true, provisoria: true, lado: -1, muro: topMuro(true, -1, cx, alturas.zSur),
+        hoja: { hx: r2(a0 + 0.02), hz: alturas.zSur, ex: r2(a0 + 0.02), ez: r2(alturas.zSur + 0.8) } });
+    }
+  }
 
   // ───────── Amoblamiento: la capa "amoblamiento" del esquema de cada ficha de ambiente ─────────
   // Los esquemas van a 50 px/m, con el mismo norte que el plano, y el punto (14, 14) cae en el eje de los muros del
@@ -291,11 +323,22 @@ function generar() {
     'window.PLANO3D = ' + JSON.stringify(datos) + ';\n';
 }
 
-module.exports = { generar, avisos: () => { generar(); return ultimosAvisos; } };
+// Las páginas cargan los datos como recorrido-3d-datos.js?v=<huella del contenido>: así el navegador (o GitHub Pages)
+// no sirve una copia vieja después de regenerarlos.
+const PAGINAS_CON_DATOS = ['recorrido-3d.html', 'computo.html'];
+const huella = (texto) => require('crypto').createHash('sha1').update(texto).digest('hex').slice(0, 10);
+const conVersion = (html, texto) => html.replace(/recorrido-3d-datos\.js(\?v=[0-9a-f]+)?"/g, 'recorrido-3d-datos.js?v=' + huella(texto) + '"');
+
+module.exports = { generar, avisos: () => { generar(); return ultimosAvisos; }, PAGINAS_CON_DATOS, conVersion };
 
 if (require.main === module) {
   const out = path.join(RAIZ, 'recorrido-3d-datos.js');
-  fs.writeFileSync(out, generar());
+  const texto = generar();
+  fs.writeFileSync(out, texto);
   console.log('Escribí ' + path.relative(RAIZ, out));
+  PAGINAS_CON_DATOS.forEach((f) => {
+    const ruta = path.join(RAIZ, f), html = fs.readFileSync(ruta, 'utf8'), nuevo = conVersion(html, texto);
+    if (nuevo !== html) { fs.writeFileSync(ruta, nuevo); console.log('Actualicé la versión de los datos en ' + f); }
+  });
   ultimosAvisos.forEach((a) => console.log('Ojo: ' + a));
 }
