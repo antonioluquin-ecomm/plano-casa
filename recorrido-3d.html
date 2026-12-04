@@ -35,6 +35,11 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;ma
 #chips b{font-size:11.5px;font-weight:600;color:#8a877e;align-self:center;margin-right:2px}
 #chips button{font:inherit;border:1px solid #d9d6cb;background:#fff;color:#23231f;border-radius:999px;padding:4px 11px;cursor:pointer;flex:none}
 #chips button:hover{background:#f1efe8}
+.btn-ocultar{font:inherit;font-size:12px;margin-top:8px;width:100%;padding:5px 8px;border:1px solid #cfccc1;border-radius:7px;background:#fff;color:#4f4d47;cursor:pointer}
+.btn-ocultar:hover{background:#f1efe8}
+#mostrar{position:absolute;top:12px;left:12px;display:none;font:inherit;font-size:12.5px;padding:7px 11px;border:1px solid #dedbd1;border-radius:999px;background:rgba(255,255,255,.88);color:#23231f;cursor:pointer;box-shadow:0 1px 4px rgba(0,0,0,.12)}
+#stage.sin-controles .panel{display:none}
+#stage.sin-controles #mostrar{display:block}
 #carga,#error{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;color:#4f4d47;font-size:14px;background:#f4f3ef;z-index:5}
 #error{display:none}
 #ocultar{display:none}
@@ -60,9 +65,11 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;ma
     <div class="seg" title="Obra hoy: como está al 30/11 (ladrillo a la vista, sin pisos ni cielorraso). Terminada: con las terminaciones del diseño."><button id="bObra" class="on" type="button">Obra hoy</button><button id="bFinal" type="button">Terminada</button></div>
     <div class="fila"><label><input type="checkbox" id="cTecho"> Techo</label><label><input type="checkbox" id="cEtiq"> Nombres</label></div>
     <div class="fila">Sol <input type="range" id="rHora" min="7" max="19" step="0.25" value="11"><span id="tHora" style="min-width:3.2em;text-align:right">11:00</span></div>
+    <button type="button" class="btn-ocultar" id="bOcultar" title="Ocultar los paneles para ver la casa limpia (tecla H)">Ocultar controles <kbd>H</kbd></button>
     <div class="ayuda" id="ayuda"><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> o flechas para moverte · <kbd>Shift</kbd> corre · arrastrá con el mouse para mirar. En el celular: arrastrá a la izquierda para caminar y a la derecha para mirar. Tocá el mini-plano para ir a ese punto.</div>
   </div>
 
+  <button type="button" id="mostrar" title="Mostrar los controles (tecla H)">☰ Controles</button>
   <div class="panel" id="mini"><canvas id="miniCv"></canvas><div class="t">Norte hacia abajo, como en el plano</div></div>
   <div class="panel" id="chips"><b>Ir a</b></div>
 </div>
@@ -759,6 +766,75 @@ destino = grupoCasa;
   grupoTecho.add(new THREE.Mesh(g, mat.chapa));
 }
 
+// ───────── galería trasera (etapa futura — solapa «Techo y canaletas» del plano) ─────────
+// Faldón propio de chapa, más bajo, apoyado contra la pared sur y con caída al sur; canaleta en el borde sur y bajada B2
+// al oeste, que corre por el muro oeste y se une al caño de la casa en B1. El diseño no fija alturas ni estructura: se
+// supone el apoyo a 3,40 m (dentro del remonte de la pared sur, donde se dejan anclajes y babeta), 10 % de pendiente y
+// columnas cada ~3,10 m en el borde sur.
+const grupoTechoGal = new THREE.Group(); scene.add(grupoTechoGal);
+{
+  const zPared = Z_SUR - T / 2, zBorde = 8.3, zAlero = 8.0, yApoyo = 3.40, pend = 0.10;
+  const yG = (z) => yApoyo - pend * (zPared - z);
+  const pano = (x0, x1, z0, z1) => {
+    const g = new THREE.PlaneGeometry(x1 - x0, z1 - z0, 1, 4);
+    g.rotateX(-Math.PI / 2); g.translate((x0 + x1) / 2, 0, (z0 + z1) / 2);
+    const p = g.attributes.position;
+    for (let i = 0; i < p.count; i++) p.setY(i, yG(p.getZ(i)));
+    g.computeVertexNormals();
+    const r = new THREE.Mesh(g, chapaAcanalada(x1 - x0)); r.castShadow = true; r.receiveShadow = true; grupoTechoGal.add(r);
+  };
+  pano(3.5, X_LAV, zAlero, zPared);                               // frente al Comedor, la Cocina y la Hab. 1
+  pano(X_LAV, L.x1, zAlero, Z_SUR_LAV - T / 2);                   // frente al Lavadero y al asador
+  pano(14.5 + T / 2, L.x1, Z_SUR_LAV - T / 2, zPared);            // cabecera del pasillo oeste
+  destino = grupoFinal;
+  // viga y columnas en el borde sur
+  const zc = zBorde + 0.06, yv = yG(zc);
+  caja(3.5, zc - 0.06, L.x1 - 0.1, zc + 0.06, yv - 0.20, yv - 0.01, mat.blanco);
+  const n = 4;
+  for (let i = 0; i <= n; i++) {
+    const x = 3.56 + (L.x1 - 0.2 - 3.56) * i / n;
+    caja(x - 0.06, zc - 0.06, x + 0.06, zc + 0.06, N.galeria, yv - 0.20, mat.blanco);
+    colisionesFinal.push([x - 0.08, zc - 0.08, x + 0.08, zc + 0.08]);
+  }
+  // canaleta del borde sur y bajada B2 (Ø110) por el muro oeste hasta la T de B1
+  const yc = yG(zAlero);
+  caja(3.5, zAlero - 0.13, L.x1 - 0.1, zAlero, yc - 0.13, yc, mat.negro);
+  const tubo = (x0, y0, z0, x1, y1, z1) => {
+    const v = new THREE.Vector3(x1 - x0, y1 - y0, z1 - z0), len = v.length();
+    const m = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.055, len, 12), mat.negro);
+    m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2);
+    m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), v.normalize());
+    m.castShadow = true; grupoFinal.add(m);
+  };
+  const xb = L.x1 - 0.12, zb0 = zAlero - 0.06, zT = Z_NORTE + T / 2 + 0.19, yT = N.calle + 0.5;
+  tubo(xb, yc - 0.1, zb0, xb, 1.20, zb0);                         // bajada
+  tubo(xb, 1.20, zb0, xb, yT + 0.08, zT);                         // por el muro oeste, con caída hacia el norte
+  tubo(xb, yT + 0.08, zT, xb, yT, zT);                            // empalme en la T de B1
+  destino = grupoCasa;
+}
+
+// ───────── ventiladores de techo (capa de electricidad de las fichas: Comedor, Living y Hab. 3) ─────────
+// Ventilador con luz colgado del cielorraso: barral, motor con plafón y cuatro aspas de ~1,30 m de diámetro, girando.
+const aspas = [];
+{
+  const blanco = M(0xf4f3ef, { roughness: 0.45 }), madera = M(0x8f6b48, { roughness: 0.6 }), vidrioLuz = M(0xfaf6ea, { roughness: 0.3, emissive: 0x6b6250 });
+  D.ventiladores.forEach((v) => {
+    const g = new THREE.Group(); g.position.set(v.x, 0, v.z); grupoCielo.add(g);
+    const cil = (r0, r1, y0, y1, m) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r0, r1, y1 - y0, 24), m); c.position.y = (y0 + y1) / 2; c.castShadow = true; g.add(c); };
+    cil(0.06, 0.06, H_CIELO - 0.03, H_CIELO, blanco);                // florón
+    cil(0.012, 0.012, 2.40, H_CIELO - 0.03, blanco);                 // barral
+    cil(0.12, 0.13, 2.26, 2.40, blanco);                             // motor
+    cil(0.10, 0.07, 2.18, 2.26, vidrioLuz);                          // plafón
+    const rotor = new THREE.Group(); rotor.position.y = 2.30; g.add(rotor);
+    for (let i = 0; i < 4; i++) {
+      const a = new THREE.Mesh(new THREE.BoxGeometry(0.54, 0.012, 0.13), madera);
+      a.position.set(Math.cos(i * Math.PI / 2) * 0.39, 0, Math.sin(i * Math.PI / 2) * 0.39);
+      a.rotation.y = -i * Math.PI / 2; a.rotation.x = 0.12; a.castShadow = true; rotor.add(a);
+    }
+    aspas.push(rotor);
+  });
+}
+
 // luces de relleno interiores (suaves, sin sombra) para que los ambientes no queden planos
 ambientes.filter((a) => a.tipo === 'rmfill' || a.tipo === 'pasfill').forEach((a) => {
   const l = new THREE.PointLight(0xfff4e6, 6, 9, 1.3);
@@ -862,7 +938,7 @@ function setModo(m) {
     camera.position.set(pos.x + 4, 17, 40); orbit.target.set(8, 0, 16); orbit.update();
   }
 }
-function aplicarTecho() { grupoTecho.visible = $('cTecho').checked; grupoCielo.visible = $('cTecho').checked && estado === 'final'; }
+function aplicarTecho() { const t = $('cTecho').checked; grupoTecho.visible = t; grupoCielo.visible = t && estado === 'final'; grupoTechoGal.visible = t && estado === 'final'; }
 
 // estado de la casa: obra hoy (fotos del 30/11) o terminada (diseño)
 let estado = 'obra';
@@ -878,6 +954,18 @@ function setEstado(e) {
   grupoObra.visible = obra; grupoFinal.visible = !obra; grupoPuertasInt.visible = !obra;
   aplicarTecho();
 }
+// ocultar / mostrar los paneles del recorrido (se recuerda en este navegador)
+function setControles(ver) {
+  stage.classList.toggle('sin-controles', !ver);
+  try { localStorage.setItem('recorrido3d:controles', ver ? '1' : '0'); } catch (e) {}
+}
+$('bOcultar').onclick = () => setControles(false);
+$('mostrar').onclick = () => setControles(true);
+addEventListener('keydown', (e) => {
+  if (e.target && /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+  if (e.key === 'h' || e.key === 'H') setControles(stage.classList.contains('sin-controles'));
+});
+try { if (localStorage.getItem('recorrido3d:controles') === '0') setControles(false); } catch (e) {}
 $('bObra').onclick = () => setEstado('obra');
 $('bFinal').onclick = () => setEstado('final');
 $('bCaminar').onclick = () => setModo('caminar');
@@ -953,6 +1041,7 @@ new ResizeObserver(ajustar).observe(stage); ajustar();
 let ultimo = performance.now(), cada = 0;
 function frame(ahora) {
   const dt = Math.min(0.05, (ahora - ultimo) / 1000); ultimo = ahora;
+  if (grupoCielo.visible) aspas.forEach((r) => { r.rotation.y += dt * 2.4; });
   if (modo === 'caminar') {
     let f = 0, s = 0;
     if (teclas.has('w') || teclas.has('arrowup')) f += 1;

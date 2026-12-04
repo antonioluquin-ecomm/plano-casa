@@ -187,9 +187,19 @@ function generar() {
     { archivo: 'garage', x0: 6.0, z0: 24.0 },
   ];
   const PXM = 50;
-  const muebles = [];
+  const muebles = [], ventiladores = [];
   FICHAS.forEach((f) => {
     const h = fs.readFileSync(path.join(RAIZ, 'ambientes', f.archivo + '.html'), 'utf8');
+    // ventiladores de techo: puntos de la capa de electricidad cuyo rótulo dice "Ventilador de techo"
+    const ie = h.indexOf('data-layer="electricidad"');
+    if (ie >= 0) {
+      const capaE = h.slice(ie, h.indexOf('</g>', ie));
+      capaE.replace(/<circle([^>]*)><title>([^<]*)<\/title>/g, (_, at, tit) => {
+        if (!/^Ventilador de techo/.test(tit)) return;
+        const a = atributos(at), x = r2(f.x0 + (+a.cx - 14) / PXM);
+        ventiladores.push({ x, z: r2(f.z0 + (+a.cy - 14) / PXM), ficha: f.archivo });
+      });
+    }
     const i = h.indexOf('data-layer="amoblamiento"');
     if (i < 0) return;
     const capa = h.slice(i, h.indexOf('</g>', i));
@@ -271,7 +281,7 @@ function generar() {
     });
   });
 
-  const datos = { escala: 'metros; x hacia la izquierda del plano es el Este, z hacia abajo del plano es el Norte', alturas, muros, pisos: ambientes, aberturas: aber, muebles };
+  const datos = { escala: 'metros; x hacia la izquierda del plano es el Este, z hacia abajo del plano es el Norte', alturas, muros, pisos: ambientes, aberturas: aber, muebles, ventiladores };
   ultimosAvisos = avisos;
   const lote = pisos.find((p) => p.c === 'lot');
   datos.lote = { x0: lote.x0, z0: lote.z0, x1: lote.x1, z1: lote.z1 };
