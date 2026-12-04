@@ -252,9 +252,12 @@ const zona = (x0, z0, x1, z1, f, material, soloFinal) => zonas.push({ x0, z0, x1
 let ESTADO = 'obra';       // 'obra' | 'final' (lo cambia setEstado): hay zonas que existen sólo en la versión terminada
 const L = D.lote;
 
-// galería, pasillo oeste y espacio garage-casa: +0,55 de relleno = −0,15 respecto de la casa
-D.pisos.filter((a) => a.tipo === 'galfill').forEach((a) => zona(a.x0, a.z0, a.x1, a.z1, N.galeria, piso.galfill));
-zona(14.5, 13.3, L.x1, 24, N.galeria, piso.galfill);                          // pasillo lateral oeste (retiro 1,50) y su prolongación
+// galería y espacio garage-casa: +0,55 de relleno = −0,15 respecto de la casa (los pasillos laterales no se rellenan)
+// la galería trasera (base, piso y techo) es la etapa que viene: hoy ahí está el terreno natural; la galería norte, entre
+// la casa y el garage, ya está hecha
+D.pisos.filter((a) => a.tipo === 'galfill').forEach((a) => zona(a.x0, a.z0, a.x1, a.z1, N.galeria, piso.galfill, a.z1 <= Z_SUR + 0.1));
+zona(14.5, 21, L.x1, 24, N.galeria, piso.galfill);                            // el espacio garage-casa llega hasta el muro oeste
+// el pasillo lateral oeste (retiro 1,50, de la galería al espacio garage-casa) queda a terreno natural, sin relleno
 // la casa: platea a ±0,00 (los pisos de cada ambiente van encima)
 zona(4.45, 13.25, 14.55, 21.05, N.casa, mat.contrapiso);                     // por dentro de la cara exterior: el ladrillo de cimiento queda a la vista
 // el Lavadero todavía no está hecho (se hace con la galería): su platea existe sólo en la versión terminada
@@ -472,7 +475,7 @@ D.aberturas.forEach((a) => {
     const g = nivel(X ? a.cx : a.cx + s * 0.35, X ? a.cz + s * 0.35 : a.cz);
     if (!lav) sobreCara(t, s, A0, A1, g - 0.02, g + 0.12, mat.asfalto, grupoObra);
     (lav ? colisionesFinal : colisiones).push([x0, z0, x1, z1]);
-    ventana(a, t, s, A0, A1);
+    ventana(a, t, s, A0, A1, lav);
   } else if (a.tipo === 'corrediza') {
     // dos hojas corredizas, una abierta sobre la otra: queda libre la mitad del vano
     const mitad = a.ancho / 2;
@@ -501,7 +504,7 @@ D.aberturas.forEach((a) => {
 
 // Ventana: marco de aluminio blanco de dos hojas corredizas, reja del lado de afuera, alféizar y (en obra) el
 // revoque gris que enmarca el vano — como en las fotos del 30/11.
-function ventana(a, t, s, A0, A1) {
+function ventana(a, t, s, A0, A1, lav) {
   marcoVidrio(a, a.alfeizar, a.tope, true);
   const X = t.H, y0 = a.alfeizar, y1 = a.tope, cara = t.eje + s * T / 2;
   const enCara = (b0, b1, ya, yb, sal, material, grupo) => {
@@ -509,14 +512,16 @@ function ventana(a, t, s, A0, A1) {
     const m = X ? caja(b0, p, b1, q, ya, yb, material, false) : caja(p, b0, q, b1, ya, yb, material, false);
     if (grupo) grupo.add(m); return m;
   };
-  // alféizar exterior: hormigón en obra, piedra clara terminado
-  enCara(A0 - 0.05, A1 + 0.05, y0 - 0.04, y0, 0.04, mat.mortero, grupoObra);
+  // alféizar exterior: hormigón en obra, piedra clara terminado (las ventanas del Lavadero sólo existen terminadas)
+  if (!lav) enCara(A0 - 0.05, A1 + 0.05, y0 - 0.04, y0, 0.04, mat.mortero, grupoObra);
   enCara(A0 - 0.05, A1 + 0.05, y0 - 0.04, y0, 0.04, mat.alfeizar, grupoFinal);
   // mocheta de revoque alrededor del vano (obra)
   const w = 0.045;
-  enCara(A0 - w, A0, y0, y1 + w, 0.008, mat.mortero, grupoObra);
-  enCara(A1, A1 + w, y0, y1 + w, 0.008, mat.mortero, grupoObra);
-  enCara(A0 - w, A1 + w, y1, y1 + w, 0.008, mat.mortero, grupoObra);
+  if (!lav) {
+    enCara(A0 - w, A0, y0, y1 + w, 0.008, mat.mortero, grupoObra);
+    enCara(A1, A1 + w, y0, y1 + w, 0.008, mat.mortero, grupoObra);
+    enCara(A0 - w, A1 + w, y1, y1 + w, 0.008, mat.mortero, grupoObra);
+  }
   // reja: barrotes verticales cada ~0,11 m y tres planchuelas horizontales, a 2 cm de la cara del muro hacia adentro
   const r = t.eje + s * (T / 2 - 0.02), b = 0.012;
   const barra = (p0, p1, ya, yb) => X ? caja(p0, r - b / 2, p1, r + b / 2, ya, yb, mat.reja, false) : caja(r - b / 2, p0, r + b / 2, p1, ya, yb, mat.reja, false);
