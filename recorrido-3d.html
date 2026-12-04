@@ -274,6 +274,9 @@ zona(6.1, 24, 6.9, 27.4, N.casa, piso.rampfill);
 [[4.5, -0.517], [4.9, -0.333], [5.3, -0.15]].forEach(([x, n]) => zona(x, 21, x + 0.4, 22.5, n, piso.rampfill));
 zona(3.7, 22.5, 5.7, 24, (z, x) => N.terreno + (N.galeria - N.terreno) * (x - 3.7) / 2.0, piso.rampfill);
 
+// nivel del suelo en un estado dado (los muebles y lo de la galería son de la versión terminada, aunque la escena se
+// arme mientras se muestra la obra de hoy)
+function nivelEn(estado, x, z) { const antes = ESTADO; ESTADO = estado; const n = nivel(x, z); ESTADO = antes; return n; }
 function nivel(x, z) {
   let n = BASE;
   for (const q of zonas) if ((!q.soloFinal || ESTADO === 'final') && x >= q.x0 && x <= q.x1 && z >= q.z0 && z <= q.z1) n = typeof q.f === 'function' ? q.f(z, x) : q.f;
@@ -619,7 +622,7 @@ destino = grupoFinal;
   const tubo = (x, z, r, y0, y1, mat) => { const c = new THREE.Mesh(new THREE.CylinderGeometry(r, r, y1 - y0, 20), mat); c.position.set(x, (y0 + y1) / 2, z); c.castShadow = true; destino.add(c); return c; };
 
   D.muebles.forEach((m) => {
-    const cx = (m.x0 + m.x1) / 2, cz = (m.z0 + m.z1) / 2, y = nivel(cx, cz);
+    const cx = (m.x0 + m.x1) / 2, cz = (m.z0 + m.z1) / 2, y = nivelEn('final', cx, cz);
     switch (m.tipo) {
       case 'cama': {
         const cab = contraPared(m, 'cortos');
