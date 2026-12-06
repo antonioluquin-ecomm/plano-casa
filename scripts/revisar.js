@@ -71,7 +71,9 @@ const prohibidos = [
   [/tomas zona húmeda|TUE ext|TUE — Heladera|TUE — Tomas exteriores/i, 'circuito viejo: ahora la heladera va en TUG 3 (Cocina), las tomas de Antebaño y Baño en TUG 2 y las de la galería en TUG 4'],
   [/condensadora afuera, del lado (del patio|norte)/i, 'condensadora en el frente (ahora va en el muro este)'],
 ];
-for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(f, msg);
+// la versión original guardada para comparar (circuitos.html) puede nombrar los circuitos viejos
+const sinOriginal = (f) => read(f).replace(/<!--version-original-->[\s\S]*?<!--\/version-original-->/g, '').replace(/<[^>]*>/g, '');
+for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOriginal(f))) fail(f, msg);
 
 // ---------- 4. planos de electricidad al día ----------
 {
