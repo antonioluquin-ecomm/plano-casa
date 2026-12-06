@@ -57,6 +57,9 @@ const canos = CANOS.map((k) => ({ ...k, d: k.c.length ? diametro(k.c) : 20, cabl
 // Zonas: Baño/Antebaño/Lavadero comparten ficha (de sur a norte: Lavadero 2,00 · Antebaño 1,40 · Baño 2,80).
 const NOMBRES = { 'living-comedor': 'Living-Comedor', cocina: 'Cocina', 'habitacion-1': 'Hab. 1', 'habitacion-2': 'Hab. 2', 'habitacion-3': 'Hab. 3', pasillo: 'Pasillo', galeria: 'Galería' };
 const ORDEN = ['living-comedor', 'cocina', 'pasillo', 'habitacion-1', 'habitacion-2', 'habitacion-3', 'bano-lavadero', 'galeria'];
+// Dónde cae el origen de cada ficha (su rincón sureste) en la casa: metros desde el muro este y desde el muro sur.
+// La ficha del Pasillo incluye el recodo (arranca 1,40 al norte del muro sur); la de Baño/Antebaño/Lavadero arranca en el Lavadero, 2,00 al sur.
+const ORIGEN = { 'living-comedor': [0, 0], cocina: [3.5, 0], 'habitacion-1': [5.5, 0], 'habitacion-2': [3.5, 4.2], 'habitacion-3': [6.5, 4.2], pasillo: [3.5, 1.4], 'bano-lavadero': [7.5, -2] };
 function metros(it) {
   if (it.px) return [(it.px[0] - 14) / 50, (it.px[1] - 14) / 50]; // las fichas dibujan 50 px por metro desde 14 px
   return [it.xe, it.ys];
@@ -83,7 +86,8 @@ function puntosDePared() {
       if (!TIPO[it.t]) continue;
       const [x, y] = metros(it);
       const [que, circ] = partes(it);
-      out.push({ amb, zona: zona(amb, y), x, y, t: it.t, que, circ, h: altura(it), q: !!it.q, mismaCaja: /misma caja/.test(it.tip), caja: it.t !== 'ext' });
+      const o = ORIGEN[amb]; // posición en la casa: metros desde el muro este (ax) y desde el muro sur (ay)
+      out.push({ amb, zona: zona(amb, y), x, y, ax: o ? o[0] + x : null, ay: o ? o[1] + y : null, t: it.t, que, circ, h: altura(it), q: !!it.q, mismaCaja: /misma caja/.test(it.tip), caja: it.t !== 'ext' });
     }
   }
   return out;
@@ -113,7 +117,8 @@ function cuentas() {
   const faltan = canos.filter((k) => !k.hecho && k.sube !== false);
   const porDiam = {};
   for (const k of faltan) porDiam[k.d] = (porDiam[k.d] || 0) + 1;
-  return { puntos, grupos, ahora, ptsAhora, cajas, metrosBajada, faltan, porDiam };
+  const techo = require('./canalizacion-techo').modelo(ahora);
+  return { puntos, grupos, ahora, ptsAhora, cajas, metrosBajada, faltan, porDiam, techo };
 }
 
 // ---------- HTML ----------
@@ -134,17 +139,19 @@ function tablaElectricidad() {
   return h + '</table></div>';
 }
 function tablaBajadas(c) {
-  let h = '<div class="tablewrap"><table>\n<tr><th>Bajada</th><th>Qué hay en la pared</th><th>Altura</th><th>Circuito</th><th>Caño</th></tr>\n';
+  let h = '<div class="tablewrap"><table>\n<tr><th>Bajada</th><th>Qué hay en la pared</th><th>Altura</th><th>Circuito</th><th>Caño</th><th>Viene de (techo)</th></tr>\n';
   let zonaActual = '', n = 0;
   for (const g of c.ahora) {
-    if (g.zona !== zonaActual) { zonaActual = g.zona; h += `<tr class="amb"><td colspan="5">${g.zona}</td></tr>\n`; }
+    if (g.zona !== zonaActual) { zonaActual = g.zona; h += `<tr class="amb"><td colspan="6">${g.zona}</td></tr>\n`; }
     n++;
     g.puntos.forEach((p, i) => {
       const alto = p.h == null ? 'a definir' : coma(p.h) + ' m';
       const que = `${p.que}${p.q && !/previsto/.test(p.que) ? ' <span class="mut">(previsto)</span>' : ''}${p.mismaCaja ? ' <span class="mut">— misma caja</span>' : ''}`;
       const celdaN = i === 0 ? `<td class="num" rowspan="${g.puntos.length}">${n}</td>` : '';
       const celdaC = i === 0 ? `<td class="c" rowspan="${g.puntos.length}">≈ ${coma(g.largo, 1)} m</td>` : '';
-      h += `<tr>${celdaN}<td>${que}</td><td class="c">${alto}</td><td>${p.circ}</td>${celdaC}</tr>\n`;
+      const desde = (g.desde || []).map((a) => `<b>${a.desde}</b> (≈ ${coma(a.m, 1)} m)`).join('<br>') || (g.puntos[0].t === 'aire' ? 'Caño propio desde el tablero' : '—');
+      const celdaD = i === 0 ? `<td rowspan="${g.puntos.length}">${desde}</td>` : '';
+      h += `<tr>${celdaN}<td>${que}</td><td class="c">${alto}</td><td>${p.circ}</td>${celdaC}${celdaD}</tr>\n`;
     });
   }
   return h + '</table></div>';
@@ -176,6 +183,120 @@ function materiales(c) {
   return h + '</table></div>';
 }
 
+// ---------- techo ----------
+const COLOR = { social: '#1e88e5', privada: '#e8710a', humedo: '#00897b', fondo: '#8d6e63', aire: '#6a1b9a', tablero: '#546e7a' };
+const NOMBRE_RED = { social: 'Zona social', privada: 'Zona privada', humedo: 'Sector húmedo', fondo: 'Fondo (galería)', aire: 'Aires', tablero: 'Directo del tablero' };
+const lleva = (cs) => cs.map((c) => CIRC[c][0]).join(' + ');
+// Ambientes de la casa leídos del plano general (32 px por metro; rincón sureste del Comedor en x 236, y 517,6).
+function ambientes() {
+  const html = fs.readFileSync(path.join(root, 'plano-general.html'), 'utf8');
+  const m = (v, o) => (+v - o) / 32;
+  const rects = [...html.matchAll(/<rect class="(rmfill|pasfill)" x="([\d.]+)" y="([\d.]+)" width="([\d.]+)" height="([\d.]+)"\/>/g)]
+    .map((r) => ({ pas: r[1] === 'pasfill', x: m(r[2], 236), y: m(r[3], 517.6), w: +r[4] / 32, h: +r[5] / 32 }))
+    .filter((r) => r.x >= -0.01 && r.x < 10 && r.y >= -2.01 && r.y < 7.7);
+  if (!rects.some((r) => Math.abs(r.x - 3.5) < 0.01 && Math.abs(r.y) < 0.01 && Math.abs(r.w - 2) < 0.01 && Math.abs(r.h - 3) < 0.01)) throw new Error('no encontré la Cocina en plano-general.html: cambió la escala o el origen del dibujo');
+  const nombres = [...html.matchAll(/<text class="rn" x="([\d.]+)" y="([\d.]+)"[^>]*>([^<]+)<\/text>/g)]
+    .map((t) => ({ x: m(t[1], 236), y: m(t[2], 517.6), n: t[3] })).filter((t) => t.x > 0 && t.x < 10 && t.y > -2 && t.y < 7.7);
+  return { rects, nombres };
+}
+function planoTecho(c) {
+  const T = c.techo, S = 56, X = (x) => +(34 + x * S).toFixed(1), Y = (y) => +(24 + (y + 2.1) * S).toFixed(1);
+  const linea = (pts) => pts.map((p) => X(p[0]) + ',' + Y(p[1])).join(' ');
+  const { rects, nombres } = ambientes();
+  let g = '';
+  for (const r of rects) g += `<rect x="${X(r.x)}" y="${Y(r.y)}" width="${+(r.w * S).toFixed(1)}" height="${+(r.h * S).toFixed(1)}" class="${r.pas ? 'ct-pas' : 'ct-amb'}"${r.y < 0 ? ' stroke-dasharray="6 4"' : ''}/>`;
+  for (const t of nombres) {
+    // el nombre va en el rincón suroeste del ambiente, para no tapar las cajas del centro ni las de paso
+    const r = rects.find((r) => t.x > r.x && t.x < r.x + r.w && t.y > r.y && t.y < r.y + r.h);
+    if (r) g += `<text x="${X(r.x + r.w) - 5}" y="${Y(r.y) + 13}" class="ct-nom">${t.n}</text>`;
+  }
+  g += `<text x="${X(8.75)}" y="${Y(-1) + 14}" class="ct-nota">se hace con la galería</text>`;
+  for (const a of T.alimentaciones) g += `<polyline points="${linea(a.pts)}" class="ct-al" style="stroke:${COLOR[a.red]}"/>`;
+  for (const r of T.ramales) g += `<polyline points="${linea(r.pts)}" class="ct-ra" style="stroke:${COLOR[r.red]}"/>`;
+  for (const t of T.troncales) g += `<polyline points="${linea(t.pts)}" class="ct-tr" style="stroke:${COLOR[t.red]}"><title>${CANOS.find((k) => k.id === t.cano).nombre}</title></polyline>`;
+  for (const a of T.alimentaciones) { const p = a.pts[a.pts.length - 1]; g += `<rect x="${X(p[0]) - 3}" y="${Y(p[1]) - 3}" width="6" height="6" class="ct-baj"/>`; }
+  for (const k of T.cajas) {
+    const x = X(k.x), y = Y(k.y), tip = `<title>${k.id} — ${k.nombre}: ${lleva([...k.circ]) || 'solo paso'}</title>`;
+    if (k.t === 'paso') g += `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" class="ct-paso">${tip}</rect>`;
+    else g += `<circle cx="${x}" cy="${y}" r="${k.t === 'vent' ? 9 : 6.5}" class="ct-oct${k.t === 'vent' ? ' ct-vent' : ''}">${tip}</circle>`;
+    g += `<text x="${x + 10}" y="${y - 8}" class="ct-id">${k.id}</text>`;
+  }
+  g += `<rect x="${X(0.05)}" y="${Y(7.35)}" width="${0.4 * S}" height="${0.3 * S}" class="ct-tab"><title>Tablero general</title></rect><text x="${X(0.05)}" y="${Y(7.95)}" class="ct-id">Tablero</text>`;
+  const w = X(10.4), h = Y(8.05);
+  const ley = Object.entries(NOMBRE_RED).map(([r, n]) => `<span><i style="background:${COLOR[r]}"></i>${n}</span>`).join('');
+  return `<div class="ct-wrap"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Caños del techo sobre la planta">${g}</svg></div>
+<div class="ct-ley">${ley}<span><i class="g"></i>Troncal (grueso), ramal (fino), hasta la bajada (punteado)</span><span><b class="o"></b>Caja octogonal · doble: ventilador</span><span><b class="p"></b>Caja de paso</span></div>`;
+}
+function tramos(c) {
+  const T = c.techo;
+  const filas = [];
+  for (const t of T.troncales) {
+    const k = canos.find((x) => x.id === t.cano);
+    filas.push({ tipo: 'Troncal', nombre: k.nombre, de: 'Tablero', a: t.a, red: t.red, circ: k.c, m: t.m, curvas: t.curvas, conectores: 1 });
+  }
+  for (const r of T.ramales) filas.push({ tipo: 'Ramal', nombre: '', de: r.de, a: r.a, red: r.red, circ: r.circ, m: r.m, curvas: r.curvas, conectores: 2 });
+  for (const f of filas) { f.d = f.circ.length ? diametro(f.circ) : 20; f.occ = f.circ.length ? ocupacion(f.circ, f.d) : 0; }
+  return filas;
+}
+function tablaTramos(c) {
+  let h = '<div class="tablewrap"><table>\n<tr><th>Tramo</th><th>De → a</th><th>Lleva</th><th>Cables</th><th>Ø</th><th>Largo</th></tr>\n';
+  let red = '';
+  for (const f of tramos(c)) {
+    if (f.red !== red) { red = f.red; h += `<tr class="amb"><td colspan="6"><i class="sw" style="background:${COLOR[red]}"></i>${NOMBRE_RED[red]}</td></tr>\n`; }
+    h += `<tr><td>${f.tipo}${f.nombre ? ' — ' + f.nombre : ''}</td><td>${f.de} → ${f.a}</td><td>${lleva(f.circ) || '—'}</td><td class="c">${3 * f.circ.length}</td><td class="c"><b>${f.d} mm</b><br><span class="mut">${f.occ} %</span></td><td class="c">${coma(f.m, 1)} m</td></tr>\n`;
+  }
+  return h + '</table></div>';
+}
+function tablaCajas(c) {
+  const TIPO_CAJA = { luz: 'Octogonal', vent: 'Octogonal + gancho para ventilador', paso: 'Caja de paso con tapa de registro' };
+  let h = '<div class="tablewrap"><table>\n<tr><th>Caja</th><th>Qué es</th><th>Tipo</th><th>Posición</th><th>Pasan</th></tr>\n';
+  for (const k of c.techo.cajas) h += `<tr><td class="num">${k.id}</td><td>${k.nombre}</td><td>${TIPO_CAJA[k.t]}</td><td class="c">${coma(k.x)} · ${coma(k.y)}</td><td>${lleva([...k.circ]) || '<span class="mut">— (sigue con la galería)</span>'}</td></tr>\n`;
+  return h + '</table></div>';
+}
+function materialesTecho(c) {
+  const T = c.techo, fs_ = tramos(c);
+  const al = T.alimentaciones.map((a) => ({ ...a, d: diametro(a.circ) }));
+  const porD = {};
+  for (const f of [...fs_, ...al]) porD[f.d] = (porD[f.d] || 0) + f.m;
+  const total = Object.values(porD).reduce((a, b) => a + b, 0);
+  const curvas = fs_.reduce((t, f) => t + f.curvas, 0) + al.filter((a) => a.pts.length > 2).length;
+  const uniones = [...fs_, ...al].reduce((t, f) => t + Math.max(0, Math.ceil(f.m / 3) - 1) + Math.floor(f.m / 6), 0) + al.length;
+  const dil = [...fs_, ...al].reduce((t, f) => t + Math.floor(f.m / 6), 0);
+  const conectores = {};
+  for (const f of fs_) conectores[f.d] = (conectores[f.d] || 0) + f.conectores;
+  for (const a of al) conectores[a.d] = (conectores[a.d] || 0) + 1;
+  const n = (t) => T.cajas.filter((k) => k.t === t).length;
+  // cable: troncales (con la subida del tablero), ramales, tramos a las bajadas y bajadas
+  const cable = { 1.5: 0, 2.5: 0 };
+  const sumar = (cs, m) => cs.forEach((x) => { cable[CIRC[x][1]] += 3 * m; });
+  for (const f of fs_) sumar(f.circ, f.m + (f.tipo === 'Troncal' ? SUBIDA_TABLERO : 0));
+  for (const a of al) sumar(a.circ, a.m);
+  const AIRE = { 'living-comedor': 'AC6', 'habitacion-2': 'AC2', 'habitacion-3': 'AC3' };
+  const circGrupo = require('./canalizacion-techo').circuitosDe;
+  for (const g of c.ahora) {
+    const cs = new Set(g.puntos.flatMap(circGrupo));
+    if (g.puntos[0].t === 'aire') cs.add(AIRE[g.amb]);
+    sumar([...cs], g.largo);
+  }
+  const filas = [];
+  for (const d of Object.keys(porD).sort()) filas.push([`Caño PVC rígido de ${d} mm (IRAM 62386, no propagante de llama)`, Math.ceil((porD[d] * (1 + DESPERDICIO)) / 3) + ' barras de 3 m', `≈ ${Math.round(porD[d])} m + ${DESPERDICIO * 100} %`]);
+  filas.push(['Curva de 90°', curvas, 'Una por cada cambio de dirección; casi todas de 20 mm']);
+  filas.push(['Unión (cupla)', uniones, `Entre barras, al empalmar con cada bajada, y ${dil} de dilatación (una cada ≈ 6 m, sin pegar)`]);
+  for (const d of Object.keys(conectores).sort()) filas.push([`Conector caño-caja de ${d} mm`, conectores[d], '']);
+  filas.push(['Caja octogonal', n('luz') + n('vent') + 1, `${n('luz') + n('vent')} + 1 de repuesto`]);
+  filas.push(['Gancho o soporte de ventilador a la estructura del techo', n('vent'), 'Comedor, Living y Hab. 3. El peso no va a la caja ni al Durlock']);
+  filas.push(['Caja de paso con tapa, para dejar registro en el cielorraso', n('paso'), 'La del pasillo grande (≈ 20×20); las 2 del Antebaño estancas (siguen con la galería)']);
+  filas.push(['Fijación de cada caja a la estructura del Durlock (travesaño de perfil)', T.cajas.length, 'No colgarlas con varillas de largo fijo: el techo es inclinado']);
+  filas.push(['Corrugado de 20 mm para los spots y la tira LED de la Cocina', '≈ 6 m', 'Desde K1 hasta cada spot y la tira']);
+  filas.push(['Abrazadera para caño de 20/25 mm', Math.ceil(total), 'Una cada ≈ 1 m, con un poco de juego para la dilatación']);
+  filas.push(['Tornillo autoperforante para las abrazaderas', 2 * Math.ceil(total), '2 por abrazadera']);
+  filas.push(['Cable de 1,5 mm² (luces)', `≈ ${Math.ceil((cable[1.5] * 1.1) / 10) * 10} m`, 'Fase, neutro y tierra de IUG 1, 2 y 3, + 10 %. Sin contar retornos de llaves ni viajeros de combinación']);
+  filas.push(['Cable de 2,5 mm² (tomas y equipos)', `≈ ${Math.ceil((cable[2.5] * 1.1) / 10) * 10} m`, 'Fase, neutro y tierra de los TUG y TUE hasta el Antebaño, + 10 %. Repartir por colores']);
+  let h = '<div class="tablewrap"><table>\n<tr><th>Material</th><th>Cantidad</th><th>Cómo sale</th></tr>\n';
+  for (const f of filas) h += `<tr><td>${f[0]}</td><td class="c"><b>${f[1]}</b></td><td>${f[2]}</td></tr>\n`;
+  return h + '</table></div>';
+}
+
 // ---------- escribir ----------
 function reemplazar(html, marca, contenido) {
   const re = new RegExp(`<!--${marca}-->[\\s\\S]*?<!--/${marca}-->`);
@@ -188,6 +309,10 @@ function construirPagina(html) {
   out = reemplazar(out, 'GEN:bajadas', tablaBajadas(c));
   out = reemplazar(out, 'GEN:materiales', materiales(c));
   out = reemplazar(out, 'GEN:galeria', listaGaleria(c));
+  out = reemplazar(out, 'GEN:techo-plano', planoTecho(c));
+  out = reemplazar(out, 'GEN:techo-tramos', tablaTramos(c));
+  out = reemplazar(out, 'GEN:techo-cajas', tablaCajas(c));
+  out = reemplazar(out, 'GEN:techo-materiales', materialesTecho(c));
   out = reemplazar(out, 'GEN:resumen', `<b>${c.cajas} cajas</b> en las paredes, <b>${c.ahora.length} bajadas</b> (≈ ${Math.round(c.metrosBajada)} m de caño) y <b>${c.faltan.length} caños</b> que faltan subir desde el tablero.`);
   return out;
 }
@@ -195,7 +320,24 @@ function construirElectricidad(html) {
   return reemplazar(html, 'GEN:canos', tablaElectricidad());
 }
 
-module.exports = { construirPagina, construirElectricidad, CANOS, cuentas, ocupacion, OCUP_MAX };
+// Luces y ventiladores de las fichas que no tienen caja en el techo a menos de 30 cm (los spots de la mesada y la tira
+// cuelgan de la caja de la Cocina; el Lavadero y la galería son de otra etapa).
+function lucesSinCaja() {
+  const { CAJAS } = require('./canalizacion-techo');
+  const faltan = [];
+  for (const amb of Object.keys(ORIGEN)) {
+    for (const it of AMBIENTES[amb].items) {
+      if (!['luz', 'vent'].includes(it.t) || /mesada/i.test(it.tip)) continue;
+      const [x, y] = metros(it);
+      if (ETAPA_GALERIA.has(zona(amb, y))) continue;
+      const ax = ORIGEN[amb][0] + x, ay = ORIGEN[amb][1] + y;
+      if (!CAJAS.some((k) => k.t !== 'paso' && Math.hypot(k.x - ax, k.y - ay) < 0.3)) faltan.push(`${NOMBRES[amb] || zona(amb, y)}: ${partes(it)[0]} (${coma(ax)} · ${coma(ay)})`);
+    }
+  }
+  return faltan;
+}
+
+module.exports = { construirPagina, construirElectricidad, CANOS, cuentas, ocupacion, OCUP_MAX, lucesSinCaja };
 if (require.main === module) {
   const leer = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
   fs.writeFileSync(path.join(root, 'canalizacion.html'), construirPagina(leer('canalizacion.html')));
