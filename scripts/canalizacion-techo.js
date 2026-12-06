@@ -28,9 +28,11 @@ const CAJAS = [
   { id: 'B3', nombre: 'Luz del Baño, espejo', t: 'luz', red: 'privada', x: 9.8, y: 1.76, c: 'IUG2', padre: 'B1', via: [[9.25, 1.76]] },
   { id: 'A1', nombre: 'Luz central del Antebaño', t: 'luz', red: 'privada', x: 8.75, y: 0.7, c: 'IUG2', padre: 'B1', via: [[8.75, 2.72]] },
   { id: 'A2', nombre: 'Luz del espejo del Antebaño', t: 'luz', red: 'privada', x: 9.72, y: 0.72, c: 'IUG2', padre: 'A1' },
-  // sector húmedo y fondo: llegan al muro sur del Antebaño y siguen con la galería
-  { id: 'S1', nombre: 'Caja de paso del sector húmedo (muro sur del Antebaño)', t: 'paso', red: 'humedo', x: 7.8, y: 0.15 },
-  { id: 'S2', nombre: 'Caja de paso del fondo (muro sur del Antebaño)', t: 'paso', red: 'fondo', x: 8.2, y: 0.15 },
+  // Cocina y Lavadero: reparte las tomas de la Cocina en C y sigue al muro sur del Antebaño. Fondo: llega al Antebaño.
+  // sigue: circuitos que pasan por la caja hacia la etapa de la galería (todavía sin bocas).
+  { id: 'C', nombre: 'Caja de paso de las tomas de la Cocina', t: 'paso', red: 'cocina', x: 5.3, y: 2.6 },
+  { id: 'S1', nombre: 'Caja de paso del Lavadero (muro sur del Antebaño)', t: 'paso', red: 'cocina', x: 7.8, y: 0.15, padre: 'C', via: [[7.8, 2.6]], sigue: ['LAV'] },
+  { id: 'S2', nombre: 'Caja de paso del fondo (muro sur del Antebaño)', t: 'paso', red: 'fondo', x: 8.2, y: 0.15, sigue: ['IUG3', 'TUG4'] },
 ];
 
 // Troncales: del tablero a la primera caja de cada red (o a la caja del aire, que está en la pared).
@@ -38,7 +40,7 @@ const CAJAS = [
 const TRONCALES = [
   { cano: 'zona-social', red: 'social', a: 'L3', pts: [TABLERO, [0.4, 7.6], [0.4, 5.55], [1.75, 5.55]] },
   { cano: 'zona-privada', red: 'privada', a: 'G', pts: [TABLERO, [0.5, 7.6], [0.5, 3.75], [6.0, 3.75]] },
-  { cano: 'sector-humedo', red: 'humedo', a: 'S1', pts: [TABLERO, [0.6, 7.6], [0.6, 3.9], [7.8, 3.9], [7.8, 0.15]] },
+  { cano: 'sector-humedo', red: 'cocina', a: 'C', pts: [TABLERO, [0.6, 7.6], [0.6, 3.9], [5.3, 3.9], [5.3, 2.6]] },
   { cano: 'fondo-galeria', red: 'fondo', a: 'S2', pts: [TABLERO, [0.7, 7.6], [0.7, 4.0], [8.2, 4.0], [8.2, 0.15]] },
   { cano: 'aire-living-comedor', red: 'aire', a: 'aire Living', pts: [TABLERO, [0.25, 7.5], [1.25, 7.5], [1.25, 7.6]] },
   { cano: 'aire-hab-2-previsto', red: 'aire', a: 'aire Hab. 2', pts: [TABLERO, [0.3, 7.45], [5.0, 7.45], [5.0, 7.6]] },
@@ -46,11 +48,10 @@ const TRONCALES = [
 ];
 
 // A qué red va cada circuito de una caja de pared. IUG 3 (botón de la tapia y el frente) sale directo del tablero.
-const RED = { IUG1: 'social', TUG1: 'social', HEL: 'social', IUG2: 'privada', TUG2: 'privada', TUG3: 'humedo', IUG3: 'tablero' };
+const RED = { IUG1: 'social', TUG1: 'social', IUG2: 'privada', TUG2: 'privada', TUG3: 'cocina', TUG4: 'fondo', IUG3: 'tablero' };
 function circuitosDe(p) {
   const out = [];
   for (const m of p.circ.matchAll(/(IUG|TUG) (\d)/g)) out.push(m[1] + m[2]);
-  if (/heladera/i.test(p.que)) out.push('HEL');
   return out;
 }
 
@@ -68,7 +69,7 @@ const enL = (a, b) => (a[0] === b[0] || a[1] === b[1] ? [a, b] : [a, [b[0], a[1]
 
 // grupos: las bajadas de la etapa 1 (con ax, ay de cada caja de pared).
 function modelo(grupos) {
-  const cajas = CAJAS.map((k) => ({ ...k, circ: new Set(k.c ? [k.c] : []), hijos: [], alim: [] }));
+  const cajas = CAJAS.map((k) => ({ ...k, circ: new Set([...(k.c ? [k.c] : []), ...(k.sigue || [])]), hijos: [], alim: [] }));
   const porId = Object.fromEntries(cajas.map((k) => [k.id, k]));
   for (const k of cajas) if (k.padre) porId[k.padre].hijos.push(k);
 

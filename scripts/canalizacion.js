@@ -19,8 +19,8 @@ const OCUP_MAX = 35; // % máximo de la sección del caño ocupada por cables
 const CIRC = {
   IUG1: ['IUG 1', 1.5], IUG2: ['IUG 2', 1.5], IUG3: ['IUG 3', 1.5],
   TUG1: ['TUG 1', 2.5], TUG2: ['TUG 2', 2.5], TUG3: ['TUG 3', 2.5],
-  HEL: ['TUE heladera', 2.5], AC6: ['TUE aire 6000 fg', 2.5], AC3: ['TUE aire 3000 fg', 2.5], AC2: ['TUE aire Hab. 2', 2.5],
-  TERMO: ['TUE termotanque', 2.5], LAVA: ['TUE lavarropas', 2.5], TUEX: ['TUE tomas de la galería', 2.5],
+  TUG4: ['TUG 4', 2.5], AC6: ['TUE aire 6000 fg', 2.5], AC3: ['TUE aire 3000 fg', 2.5], AC2: ['TUE aire Hab. 2', 2.5],
+  LAV: ['TUE Lavadero', 2.5],
 };
 // Caños que salen del tablero. id = identificador fijo de la casilla en electricidad.html (las marcas guardadas dependen de eso).
 // hecho: ya está puesto. lleva: el texto de la hoja del electricista.
@@ -28,11 +28,11 @@ const CANOS = [
   { id: 'medidor', nombre: 'Medidor', c: [], hecho: true, sube: false, lleva: 'Cable que viene del medidor (ya está)', va: 'Al medidor, en la línea municipal' },
   { id: 'aire-living-comedor', nombre: 'Aire Living-Comedor', c: ['AC6'], hecho: true, lleva: 'TUE aire 6000 fg. El caño de los aires que ya está hecho sirve para uno de los 3', va: 'Caja del aire, muro norte arriba de la ventana del Living' },
   { id: 'aire-hab-3', nombre: 'Aire Hab. 3', c: ['AC3'], lleva: 'TUE aire 3000 fg', va: 'Caja del aire, muro oeste de Hab. 3' },
-  { id: 'aire-hab-2-previsto', nombre: 'Aire Hab. 2 (previsto)', c: ['AC2'], lleva: 'TUE aire 3000 fg — cable y térmica listos, sin equipo', va: 'Caja del aire, muro norte de Hab. 2' },
-  { id: 'zona-social', nombre: 'Zona social', c: ['IUG1', 'TUG1', 'HEL'], lleva: 'IUG 1 + TUG 1 + TUE heladera', va: 'Living-Comedor, Cocina y pasillo' },
-  { id: 'zona-privada', nombre: 'Zona privada', c: ['IUG2', 'TUG2'], lleva: 'IUG 2 + TUG 2', va: 'Hab. 1, 2 y 3, Antebaño y Baño' },
-  { id: 'sector-humedo', nombre: 'Sector húmedo', c: ['TUG3', 'TERMO', 'LAVA'], lleva: 'TUG 3 + TUE termotanque + TUE lavarropas. Cruza la casa por el entretecho (~15 m)', va: 'Antebaño y Baño; el tramo al Lavadero, con la galería', galeria: true },
-  { id: 'fondo-galeria', nombre: 'Fondo (galería)', c: ['IUG3', 'TUEX'], lleva: 'IUG 3 + TUE tomas de la galería (asador y mesa). Va por adentro hasta el Lavadero y sale por su muro: no va por fuera', va: 'Hoy hasta el muro sur del Antebaño; sigue con la galería', galeria: true },
+  { id: 'aire-hab-2-previsto', nombre: 'Aire Hab. 2', c: ['AC2'], lleva: 'TUE aire 3000 fg — cableado y con térmica, listo para enchufar el equipo cuando se compre', va: 'Caja del aire, muro norte de Hab. 2' },
+  { id: 'zona-social', nombre: 'Zona social', c: ['IUG1', 'TUG1'], lleva: 'IUG 1 (luces de Living-Comedor, Cocina y pasillo) + TUG 1 (tomas de Living-Comedor)', va: 'Living-Comedor, Cocina y pasillo' },
+  { id: 'zona-privada', nombre: 'Zona privada', c: ['IUG2', 'TUG2'], lleva: 'IUG 2 + TUG 2 (tomas de las habitaciones, el pasillo, el Antebaño y el Baño)', va: 'Hab. 1, 2 y 3, Antebaño y Baño' },
+  { id: 'sector-humedo', nombre: 'Cocina y Lavadero', c: ['TUG3', 'LAV'], lleva: 'TUG 3 (tomas de la Cocina, con la heladera) + TUE Lavadero (termotanque y lavarropas). Deja la Cocina en una caja de paso y sigue por el entretecho hasta el Antebaño', va: 'Tomas de la Cocina; el tramo al Lavadero, con la galería', galeria: true },
+  { id: 'fondo-galeria', nombre: 'Fondo (galería)', c: ['IUG3', 'TUG4'], lleva: 'IUG 3 + TUG 4 (tomas del Lavadero y de la galería). Va por adentro hasta el Lavadero y sale por su muro: no va por fuera', va: 'Hoy hasta el muro sur del Antebaño; sigue con la galería', galeria: true },
   { id: 'tapia-este', nombre: 'Tapia este', c: ['IUG3'], sube: false, lleva: 'IUG 3 (4 focos bidireccionales). Sale de la caja hacia el este, enterrado o por la tapia', va: 'Tapia este, por afuera (enterrado o por la tapia)' },
   { id: 'reserva', nombre: 'Reserva', c: [], lleva: 'Vacío, con guía', va: 'Hasta el entretecho, con guía' },
 ];
@@ -191,8 +191,8 @@ function filasEtapa1(c) {
 const materiales = (c) => tablaMateriales(filasEtapa1(c));
 
 // ---------- techo ----------
-const COLOR = { social: '#1e88e5', privada: '#e8710a', humedo: '#00897b', fondo: '#8d6e63', aire: '#6a1b9a', tablero: '#546e7a' };
-const NOMBRE_RED = { social: 'Zona social', privada: 'Zona privada', humedo: 'Sector húmedo', fondo: 'Fondo (galería)', aire: 'Aires', tablero: 'Directo del tablero' };
+const COLOR = { social: '#1e88e5', privada: '#e8710a', cocina: '#00897b', fondo: '#8d6e63', aire: '#6a1b9a', tablero: '#546e7a' };
+const NOMBRE_RED = { social: 'Zona social', privada: 'Zona privada', cocina: 'Cocina y Lavadero', fondo: 'Fondo (galería)', aire: 'Aires', tablero: 'Directo del tablero' };
 const lleva = (cs) => cs.map((c) => CIRC[c][0]).join(' + ');
 // Ambientes de la casa leídos del plano general (32 px por metro; rincón sureste del Comedor en x 236, y 517,6).
 function ambientes() {

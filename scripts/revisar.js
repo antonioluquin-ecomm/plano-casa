@@ -68,6 +68,7 @@ const prohibidos = [
   [/instructivo\.html#fachada-norte/, 'link viejo a la fachada (ahora es instructivo-fachada-norte.html)'],
   [/tortuga|arbotante/i, 'quedó la luz de la puerta como tortuga o arbotante (ahora es un spot bajo la visera)'],
   [/chapa trapezoidal/i, 'la chapa es acanalada, no trapezoidal'],
+  [/tomas zona húmeda|TUE ext|TUE — Heladera|TUE — Tomas exteriores/i, 'circuito viejo: ahora la heladera va en TUG 3 (Cocina), las tomas de Antebaño y Baño en TUG 2 y las de la galería en TUG 4'],
   [/condensadora afuera, del lado (del patio|norte)/i, 'condensadora en el frente (ahora va en el muro este)'],
 ];
 for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(f, msg);
@@ -114,6 +115,14 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   if (can.construirComputo(comp) !== comp) fail('computo.html', 'las cantidades de la instalación eléctrica quedaron desactualizadas: correr node scripts/canalizacion.js');
   const total = (elec.replace(/<[^>]*>/g, '').match(/Caños que salen de la caja: (\d+) en total/) || [])[1];
   if (+total !== can.CANOS.length) fail('electricidad.html', `dice ${total} caños en el tablero y scripts/canalizacion.js define ${can.CANOS.length}`);
+  // cada circuito de luces o tomas que usan las fichas figura en la tabla de circuitos
+  const circ = read('circuitos.html');
+  for (const a of Object.values(require('./electricidad-ambientes').AMBIENTES)) {
+    for (const it of a.items) {
+      const m = (it.c || '').match(/^(IUG|TUG)(\d)$/);
+      if (m && !circ.includes(`${m[1]} ${m[2]} —`)) fail('circuitos.html', `falta el circuito ${m[1]} ${m[2]} que usan las fichas`);
+    }
+  }
   // cada luz o ventilador de las fichas tiene su caja en el techo (si se mueve una luz, hay que mover la caja)
   can.lucesSinCaja().forEach((l) => fail('scripts/canalizacion-techo.js', 'luz sin caja en el techo → ' + l));
 }
