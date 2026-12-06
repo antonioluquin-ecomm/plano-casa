@@ -162,26 +162,33 @@ function listaGaleria(c) {
   for (const p of pts) (porZona[p.zona] = porZona[p.zona] || []).push(p.que);
   return '<ul>' + Object.entries(porZona).map(([z, l]) => `<li><b>${z}:</b> ${l.length} cajas — ${l.join(' · ')}</li>`).join('') + '</ul>';
 }
-function materiales(c) {
+// Una fila de material: k = qué es (para el precio en Cómputo), cant + unidad, o txt cuando no se puede contar.
+const fila = (k, nombre, cant, unidad, nota, txt) => ({ k, nombre, cant, unidad, nota: nota || '', txt });
+function tablaMateriales(filas) {
+  let h = '<div class="tablewrap"><table>\n<tr><th>Material</th><th>Cantidad</th><th>Cómo sale</th></tr>\n';
+  for (const f of filas) h += `<tr><td>${f.nombre}</td><td class="c"><b>${f.txt || f.cant + (f.unidad ? ' ' + f.unidad : '')}</b></td><td>${f.nota}</td></tr>\n`;
+  return h + '</table></div>';
+}
+function filasEtapa1(c) {
   const conRep = (n) => Math.ceil(n * 1.1);
   const mBaj = c.metrosBajada * (1 + DESPERDICIO);
   const filas = [
-    ['Caja rectangular de embutir 5×10 (llaves, tomas y aires)', conRep(c.cajas), `${c.cajas} en las paredes + 10 % de repuesto`],
-    ['Caño de 20 mm para las bajadas', Math.ceil(mBaj / 3) + ' barras de 3 m', `${c.ahora.length} bajadas, ≈ ${coma(c.metrosBajada, 1)} m + ${DESPERDICIO * 100} % de desperdicio = ${Math.ceil(mBaj)} m. Rígido o corrugado: lo decide el electricista`],
-    ['Curva de 90° de 20 mm (salida de cada bajada al entretecho)', c.ahora.length, 'Solo si las bajadas van en caño rígido; el corrugado se dobla'],
-    ['Conector caño-caja de 20 mm', c.cajas, 'Uno por caja'],
+    fila('cajaRect', 'Caja rectangular de embutir 5×10 (llaves, tomas y aires)', conRep(c.cajas), '', `${c.cajas} en las paredes + 10 % de repuesto`),
+    fila('cano20', 'Caño de 20 mm para las bajadas', Math.ceil(mBaj / 3), 'barras de 3 m', `${c.ahora.length} bajadas, ≈ ${coma(c.metrosBajada, 1)} m + ${DESPERDICIO * 100} % de desperdicio = ${Math.ceil(mBaj)} m. Rígido o corrugado: lo decide el electricista`),
+    fila('curva20', 'Curva de 90° de 20 mm (salida de cada bajada al entretecho)', c.ahora.length, '', 'Solo si las bajadas van en caño rígido; el corrugado se dobla'),
+    fila('conector20', 'Conector caño-caja de 20 mm', c.cajas, '', 'Uno por caja'),
   ];
   for (const d of Object.keys(c.porDiam).sort()) {
     const n = c.porDiam[d];
-    filas.push([`Caño de ${d} mm para los caños del tablero`, Math.ceil((n * SUBIDA_TABLERO) / 3) + ' barras de 3 m', `${n} caños × ≈ ${coma(SUBIDA_TABLERO, 1)} m, desde el tablero hasta el entretecho. Después siguen por el techo`]);
-    filas.push([`Conector caño-caja de ${d} mm (en el tablero)`, n, '']);
+    filas.push(fila('cano' + d, `Caño de ${d} mm para los caños del tablero`, Math.ceil((n * SUBIDA_TABLERO) / 3), 'barras de 3 m', `${n} caños × ≈ ${coma(SUBIDA_TABLERO, 1)} m, desde el tablero hasta el entretecho. Después siguen por el techo`));
+    filas.push(fila('conector' + d, `Conector caño-caja de ${d} mm (en el tablero)`, n, ''));
   }
-  filas.push(['Caño para la tapia este', 'medir en obra', 'Sale del tablero hacia el este, enterrado o por la tapia']);
-  filas.push(['Frente norte: caja exterior del aplique + caño embutido por afuera', '1 caja + medir', 'Desde el caño que ya salió sobre el dintel. Ver más abajo']);
-  let h = '<div class="tablewrap"><table>\n<tr><th>Material</th><th>Cantidad</th><th>Cómo sale</th></tr>\n';
-  for (const f of filas) h += `<tr><td>${f[0]}</td><td class="c"><b>${f[1]}</b></td><td>${f[2]}</td></tr>\n`;
-  return h + '</table></div>';
+  filas.push(fila('adhesivo', 'Adhesivo para PVC 125 cc', 1, '', 'Para las uniones de las bajadas y del tablero'));
+  filas.push(fila(null, 'Caño para la tapia este', null, '', 'Sale del tablero hacia el este, enterrado o por la tapia', 'medir en obra'));
+  filas.push(fila(null, 'Frente norte: caja exterior del aplique + caño embutido por afuera', null, '', 'Desde el caño que ya salió sobre el dintel. Ver más abajo', '1 caja + medir'));
+  return filas;
 }
+const materiales = (c) => tablaMateriales(filasEtapa1(c));
 
 // ---------- techo ----------
 const COLOR = { social: '#1e88e5', privada: '#e8710a', humedo: '#00897b', fondo: '#8d6e63', aire: '#6a1b9a', tablero: '#546e7a' };
@@ -253,7 +260,7 @@ function tablaCajas(c) {
   for (const k of c.techo.cajas) h += `<tr><td class="num">${k.id}</td><td>${k.nombre}</td><td>${TIPO_CAJA[k.t]}</td><td class="c">${coma(k.x)} · ${coma(k.y)}</td><td>${lleva([...k.circ]) || '<span class="mut">— (sigue con la galería)</span>'}</td></tr>\n`;
   return h + '</table></div>';
 }
-function materialesTecho(c) {
+function filasTecho(c) {
   const T = c.techo, fs_ = tramos(c);
   const al = T.alimentaciones.map((a) => ({ ...a, d: diametro(a.circ) }));
   const porD = {};
@@ -279,22 +286,92 @@ function materialesTecho(c) {
     sumar([...cs], g.largo);
   }
   const filas = [];
-  for (const d of Object.keys(porD).sort()) filas.push([`Caño PVC rígido de ${d} mm (IRAM 62386, no propagante de llama)`, Math.ceil((porD[d] * (1 + DESPERDICIO)) / 3) + ' barras de 3 m', `≈ ${Math.round(porD[d])} m + ${DESPERDICIO * 100} %`]);
-  filas.push(['Curva de 90°', curvas, 'Una por cada cambio de dirección; casi todas de 20 mm']);
-  filas.push(['Unión (cupla)', uniones, `Entre barras, al empalmar con cada bajada, y ${dil} de dilatación (una cada ≈ 6 m, sin pegar)`]);
-  for (const d of Object.keys(conectores).sort()) filas.push([`Conector caño-caja de ${d} mm`, conectores[d], '']);
-  filas.push(['Caja octogonal', n('luz') + n('vent') + 1, `${n('luz') + n('vent')} + 1 de repuesto`]);
-  filas.push(['Gancho o soporte de ventilador a la estructura del techo', n('vent'), 'Comedor, Living y Hab. 3. El peso no va a la caja ni al Durlock']);
-  filas.push(['Caja de paso con tapa, para dejar registro en el cielorraso', n('paso'), 'La del pasillo grande (≈ 20×20); las 2 del Antebaño estancas (siguen con la galería)']);
-  filas.push(['Fijación de cada caja a la estructura del Durlock (travesaño de perfil)', T.cajas.length, 'No colgarlas con varillas de largo fijo: el techo es inclinado']);
-  filas.push(['Corrugado de 20 mm para los spots y la tira LED de la Cocina', '≈ 6 m', 'Desde K1 hasta cada spot y la tira']);
-  filas.push(['Abrazadera para caño de 20/25 mm', Math.ceil(total), 'Una cada ≈ 1 m, con un poco de juego para la dilatación']);
-  filas.push(['Tornillo autoperforante para las abrazaderas', 2 * Math.ceil(total), '2 por abrazadera']);
-  filas.push(['Cable de 1,5 mm² (luces)', `≈ ${Math.ceil((cable[1.5] * 1.1) / 10) * 10} m`, 'Fase, neutro y tierra de IUG 1, 2 y 3, + 10 %. Sin contar retornos de llaves ni viajeros de combinación']);
-  filas.push(['Cable de 2,5 mm² (tomas y equipos)', `≈ ${Math.ceil((cable[2.5] * 1.1) / 10) * 10} m`, 'Fase, neutro y tierra de los TUG y TUE hasta el Antebaño, + 10 %. Repartir por colores']);
-  let h = '<div class="tablewrap"><table>\n<tr><th>Material</th><th>Cantidad</th><th>Cómo sale</th></tr>\n';
-  for (const f of filas) h += `<tr><td>${f[0]}</td><td class="c"><b>${f[1]}</b></td><td>${f[2]}</td></tr>\n`;
-  return h + '</table></div>';
+  for (const d of Object.keys(porD).sort()) filas.push(fila('cano' + d, `Caño PVC rígido de ${d} mm (IRAM 62386, no propagante de llama)`, Math.ceil((porD[d] * (1 + DESPERDICIO)) / 3), 'barras de 3 m', `≈ ${Math.round(porD[d])} m + ${DESPERDICIO * 100} %`));
+  filas.push(fila('curva20', 'Curva de 90°', curvas, '', 'Una por cada cambio de dirección; casi todas de 20 mm'));
+  filas.push(fila('union', 'Unión (cupla)', uniones, '', `Entre barras, al empalmar con cada bajada, y ${dil} de dilatación (una cada ≈ 6 m, sin pegar)`));
+  for (const d of Object.keys(conectores).sort()) filas.push(fila('conector' + d, `Conector caño-caja de ${d} mm`, conectores[d], ''));
+  filas.push(fila('adhesivo', 'Adhesivo para PVC 125 cc', 2, ''));
+  filas.push(fila('octogonal', 'Caja octogonal', n('luz') + n('vent') + 1, '', `${n('luz') + n('vent')} + 1 de repuesto`));
+  filas.push(fila('gancho', 'Gancho o soporte de ventilador a la estructura del techo', n('vent'), '', 'Comedor, Living y Hab. 3. El peso no va a la caja ni al Durlock'));
+  filas.push(fila('paso', 'Caja de paso con tapa, para dejar registro en el cielorraso', n('paso'), '', 'La del pasillo grande (≈ 20×20); las 2 del Antebaño estancas (siguen con la galería)'));
+  filas.push(fila('fijacion', 'Fijación de cada caja a la estructura del Durlock (travesaño de perfil)', T.cajas.length, '', 'No colgarlas con varillas de largo fijo: el techo es inclinado'));
+  filas.push(fila('corrugado', 'Corrugado de 20 mm para los spots y la tira LED de la Cocina', 6, 'm', 'Desde K1 hasta cada spot y la tira', '≈ 6 m'));
+  filas.push(fila('abrazadera', 'Abrazadera para caño de 20/25 mm', Math.ceil(total), '', 'Una cada ≈ 1 m, con un poco de juego para la dilatación'));
+  filas.push(fila('tornillo', 'Tornillo autoperforante para las abrazaderas', 2 * Math.ceil(total), '', '2 por abrazadera'));
+  for (const [sec, k, nota] of [[1.5, 'cable15', 'Fase, neutro y tierra de IUG 1, 2 y 3, + 10 %. Sin contar retornos de llaves ni viajeros de combinación'], [2.5, 'cable25', 'Fase, neutro y tierra de los TUG y TUE hasta el Antebaño, + 10 %. Repartir por colores']]) {
+    const m = Math.ceil((cable[sec] * 1.1) / 10) * 10;
+    filas.push(fila(k, `Cable de ${coma(sec, 1)} mm² (${sec === 1.5 ? 'luces' : 'tomas y equipos'})`, Math.ceil(m / 100), 'rollos de 100 m', nota, `≈ ${m} m`));
+  }
+  return filas;
+}
+const materialesTecho = (c) => tablaMateriales(filasTecho(c));
+
+// ---------- precios para Cómputo ----------
+// Precio unitario de referencia (pesos, consultado en diciembre de 2026). 0 = sin precio confiable: no suma al total.
+// Se editan en Cómputo; acá queda el valor inicial y de dónde salió.
+const PRECIOS = {
+  cano20: ['Caño PVC 20 mm (3/4″) × 3 m', 'barras', 2400, 'Easy: tubo semipesado Genrod'],
+  cano25: ['Caño PVC 25 mm (1″) × 3 m', 'barras', 4000, 'Easy: tubo semipesado Genrod'],
+  curva20: ['Curva PVC de 90°', 'un.', 850, 'Easy, según la lista del electricista'],
+  union: ['Unión (cupla) PVC', 'un.', 400, 'estimado del electricista'],
+  conector20: ['Conector caño-caja 20 mm', 'un.', 400, 'Easy: $2.000 el pack de 5, según la lista del electricista'],
+  conector25: ['Conector caño-caja 25 mm', 'un.', 0, 'sin precio'],
+  adhesivo: ['Adhesivo para PVC 125 cc', 'latas', 10150, 'Easy (Amanco), según la lista del electricista'],
+  cajaRect: ['Caja rectangular de embutir 5×10', 'un.', 500, 'Easy: Genrod 10×5×5'],
+  octogonal: ['Caja octogonal', 'un.', 1000, 'estimado del electricista'],
+  gancho: ['Gancho o soporte de ventilador', 'un.', 0, 'sin precio'],
+  paso: ['Caja de paso con tapa de registro', 'un.', 0, 'sin precio: el electricista estimó $12.000 la grande y $8.000 la estanca'],
+  fijacion: ['Fijación de caja a la estructura del Durlock', 'un.', 0, 'sin precio'],
+  corrugado: ['Corrugado 20 mm', 'm', 0, 'sin precio'],
+  abrazadera: ['Abrazadera para caño', 'un.', 350, 'estimado del electricista'],
+  tornillo: ['Tornillo autoperforante', 'un.', 50, 'estimado del electricista'],
+  cable15: ['Cable unipolar 1,5 mm², rollo de 100 m', 'rollos', 74995, 'Easy: Prysmian Pirastic'],
+  cable25: ['Cable unipolar 2,5 mm², rollo de 100 m', 'rollos', 118995, 'Easy: Prysmian Pirastic'],
+};
+const pesos = (v) => '$ ' + Math.round(v).toLocaleString('es-AR');
+function bloqueComputo(c) {
+  const suma = {};
+  for (const [etapa, filas] of [[1, filasEtapa1(c)], [2, filasTecho(c)]]) {
+    for (const f of filas) {
+      if (!f.k || f.cant == null) continue;
+      if (!PRECIOS[f.k]) throw new Error('falta el precio de ' + f.k + ' en PRECIOS');
+      suma[f.k] = suma[f.k] || [0, 0];
+      suma[f.k][etapa - 1] += f.cant;
+    }
+  }
+  const ks = Object.keys(PRECIOS).filter((k) => suma[k]);
+  let h = '<table>\n<tr><th>Material</th><th style="text-align:right">Etapa 1<br><span style="font-weight:400">paredes</span></th><th style="text-align:right">Etapa 2<br><span style="font-weight:400">techo y cable</span></th><th>Unidad</th><th style="text-align:right">Precio unitario</th><th style="text-align:right">Subtotal</th></tr>\n';
+  for (const k of ks) {
+    const [nombre, unidad, precio, fuente] = PRECIOS[k];
+    const [e1, e2] = suma[k];
+    h += `<tr><td>${nombre} <span style="color:#8a877e;font-size:11.5px">${fuente}</span></td><td class="n">${e1 || '—'}</td><td class="n">${e2 || '—'}</td><td>${unidad}</td><td class="n"><input class="pin" type="number" id="elecPrecio_${k}" value="${precio}" step="${precio >= 10000 ? 500 : 10}" min="0"></td><td class="n" id="elecSub_${k}">${pesos((e1 + e2) * precio)}</td></tr>\n`;
+  }
+  h += '<tr class="tot"><td colspan="5">Etapa 1 — antes del revoque (con precio cargado)</td><td class="n" id="elecTot1">—</td></tr>\n';
+  h += '<tr class="tot"><td colspan="5">Etapa 2 — techo y cable (con precio cargado)</td><td class="n" id="elecTot2">—</td></tr>\n';
+  h += '<tr class="tot"><td colspan="5">Total materiales de canalización y cable</td><td class="n" id="elecTotal">—</td></tr>\n</table>\n';
+  const datos = JSON.stringify(Object.fromEntries(ks.map((k) => [k, suma[k]])));
+  h += `<script>
+// Cantidades de scripts/canalizacion.js (no editar a mano). Los precios se editan en la tabla.
+var ELEC_CANT = ${datos};
+function renderElectrica() {
+  var t = [0, 0];
+  Object.keys(ELEC_CANT).forEach(function (k) {
+    var p = parseFloat(document.getElementById('elecPrecio_' + k).value) || 0, q = ELEC_CANT[k];
+    t[0] += q[0] * p; t[1] += q[1] * p;
+    document.getElementById('elecSub_' + k).textContent = '$ ' + Math.round((q[0] + q[1]) * p).toLocaleString('es-AR');
+  });
+  var f = function (v) { return '$ ' + Math.round(v).toLocaleString('es-AR'); };
+  document.getElementById('elecTot1').textContent = f(t[0]);
+  document.getElementById('elecTot2').textContent = f(t[1]);
+  document.getElementById('elecTotal').textContent = f(t[0] + t[1]);
+}
+Object.keys(ELEC_CANT).forEach(function (k) { document.getElementById('elecPrecio_' + k).addEventListener('input', renderElectrica); });
+renderElectrica();
+</script>`;
+  return h;
+}
+function construirComputo(html) {
+  return reemplazar(html, 'GEN:electrica', bloqueComputo(cuentas()));
 }
 
 // ---------- escribir ----------
@@ -337,11 +414,12 @@ function lucesSinCaja() {
   return faltan;
 }
 
-module.exports = { construirPagina, construirElectricidad, CANOS, cuentas, ocupacion, OCUP_MAX, lucesSinCaja };
+module.exports = { construirPagina, construirElectricidad, construirComputo, CANOS, cuentas, ocupacion, OCUP_MAX, lucesSinCaja };
 if (require.main === module) {
   const leer = (f) => fs.readFileSync(path.join(root, f), 'utf8').replace(/\r\n/g, '\n');
   fs.writeFileSync(path.join(root, 'canalizacion.html'), construirPagina(leer('canalizacion.html')));
   fs.writeFileSync(path.join(root, 'electricidad.html'), construirElectricidad(leer('electricidad.html')));
+  fs.writeFileSync(path.join(root, 'computo.html'), construirComputo(leer('computo.html')));
   const c = cuentas();
-  console.log(`canalizacion.html y electricidad.html al día: ${c.cajas} cajas, ${c.ahora.length} bajadas, ${c.faltan.length} caños del tablero por subir.`);
+  console.log(`canalizacion.html, electricidad.html y computo.html al día: ${c.cajas} cajas, ${c.ahora.length} bajadas, ${c.faltan.length} caños del tablero por subir.`);
 }

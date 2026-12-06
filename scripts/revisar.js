@@ -110,6 +110,8 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   if (can.construirPagina(pag) !== pag) fail('canalizacion.html', 'quedó desactualizada: correr node scripts/canalizacion.js');
   const elec = read('electricidad.html');
   if (can.construirElectricidad(elec) !== elec) fail('electricidad.html', 'la tabla de caños del tablero quedó desactualizada: correr node scripts/canalizacion.js');
+  const comp = read('computo.html');
+  if (can.construirComputo(comp) !== comp) fail('computo.html', 'las cantidades de la instalación eléctrica quedaron desactualizadas: correr node scripts/canalizacion.js');
   const total = (elec.replace(/<[^>]*>/g, '').match(/Caños que salen de la caja: (\d+) en total/) || [])[1];
   if (+total !== can.CANOS.length) fail('electricidad.html', `dice ${total} caños en el tablero y scripts/canalizacion.js define ${can.CANOS.length}`);
   // cada luz o ventilador de las fichas tiene su caja en el techo (si se mueve una luz, hay que mover la caja)
