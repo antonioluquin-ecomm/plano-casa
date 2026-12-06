@@ -1,0 +1,197 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caños y cajas — canalización eléctrica</title><style>
+body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;margin:0;padding:26px}
+.wrap{max-width:1080px;margin:0 auto}
+h1{font-size:21px;font-weight:600;margin:0 0 2px}
+.sub{color:#6a6a63;font-size:13px;margin-bottom:18px;line-height:1.6}
+h2{font-size:16px;font-weight:700;margin:32px 0 8px;border-top:2px solid #e6e3da;padding-top:16px;scroll-margin-top:12px}
+h2:first-of-type{border-top:none;padding-top:0;margin-top:6px}
+h3{font-size:13.5px;font-weight:700;margin:18px 0 4px;color:#3a3a36}
+.capnote{color:#6a6a63;font-size:12.5px;margin:2px 0 12px;line-height:1.6}
+.mut{color:#8a877e;font-size:12px}
+table{border-collapse:collapse;width:100%;font-size:13px;margin-top:12px}
+th,td{border:1px solid #e3e0d7;padding:6px 9px;text-align:left;vertical-align:top}
+th{background:#f4f2ec;font-weight:600}
+td.c{text-align:center;white-space:nowrap}
+td.num{text-align:center;font-weight:700;white-space:nowrap}
+tr.amb td{background:#f8f6f0;font-weight:700;font-size:12.5px;color:#3a3a36}
+.tag{display:inline-block;font-size:11.5px;padding:1px 8px;border-radius:10px;font-weight:600}
+.tag.ok{background:#e6f0da;color:#27500a}
+.tag.now{background:#fbeccd;color:#633806}
+.tag.no{background:#ece9df;color:#5f5e5a}
+.warn{background:#fff8e9;border-left:3px solid #d8a93c;padding:11px 14px;border-radius:0 6px 6px 0;font-size:13px;line-height:1.65;margin-top:10px}
+.warn b{color:#8a6410}
+.lead{background:#f8f6f0;border:1px solid #e6e3da;border-radius:8px;padding:12px 16px;margin-top:12px;font-size:13px;line-height:1.6}
+.lead ul,.lead ol{margin:6px 0 0;padding-left:20px}.lead li{margin:3px 0}
+.etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:10px;margin-top:12px}
+.etapas div{border:1px solid #e3e0d7;border-radius:8px;padding:10px 12px;font-size:13px;line-height:1.55;background:#fff}
+.etapas div.now{border-color:#d99a1a;box-shadow:inset 3px 0 0 #d99a1a}
+.etapas b{display:block;margin-bottom:2px}
+ul.lista{margin:6px 0 0;padding-left:20px;font-size:13px;line-height:1.6}
+ul.lista li{margin:4px 0}
+p{font-size:13px;line-height:1.65}
+.sheet{background:#fff;border:1px solid #dedbd1;border-radius:10px;padding:22px;box-shadow:0 1px 3px rgba(0,0,0,.05)}
+.tablewrap{overflow-x:auto}
+.foot{font-size:11.5px;color:#6a6a63;margin-top:22px;line-height:1.6;border-top:1px solid #e6e3da;padding-top:12px}
+.foot a{color:#8a877e}
+@media (max-width:640px){body{padding:16px}.sheet{padding:14px}}
+@media print{body{background:#fff;padding:12px}.sheet{box-shadow:none;border:none;padding:0}h2{break-after:avoid}tr{break-inside:avoid}}
+.gnav{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:13px;margin:0 0 16px;padding-bottom:10px;border-bottom:1px solid #e6e3da}
+.gnav a{color:#6a6a63;text-decoration:none}
+.gnav a:hover{text-decoration:underline}
+.gnav .here{color:#23231f;font-weight:600}
+.gnav .g{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding-left:16px;border-left:1px solid #e0ddd3}
+.gnav .g>b{font-size:11.5px;font-weight:600;color:#8a877e;margin-right:2px}
+.crumb{font-size:12.5px;color:#8a877e;margin:-6px 0 12px}
+.crumb a{color:#6a6a63}
+@media (max-width:640px){.gnav .g{border-left:0;padding-left:0;width:100%}}
+@media print{.gnav,.crumb{display:none!important}}
+</style></head><body><div class="wrap">
+<nav class="gnav" aria-label="Menú principal"><a href="index.html">Inicio</a><a href="obra.html">Obra</a><span class="g"><b>Para la obra</b><a href="plomeria.html">Plomería</a><a href="electricidad.html">Electricidad</a><a href="circuitos.html">Circuitos</a><a class="here" href="canalizacion.html">Caños</a></span><span class="g"><b>Diseño</b><a href="plano-general.html">Plano general</a><a href="recorrido-3d.html">Recorrido 3D</a><a href="index.html#ambientes">Ambientes</a><a href="instructivo-fachada-norte.html">Fachada norte</a><a href="instructivo.html">Instructivo</a></span><span class="g"><b>Plata</b><a href="gastos.html">Gastos</a><a href="computo.html">Cómputo</a><a href="compras-pisos.html">Compra de pisos</a></span></nav>
+<div class="sheet">
+<h1>Caños y cajas</h1>
+<div class="sub">Por dónde van los caños de la instalación eléctrica y qué hay que comprar para entubar. <b>Qué</b> va en cada lugar y a qué altura está en la <a href="electricidad.html">hoja del electricista</a>; <b>a qué circuito</b> va cada boca, en <a href="circuitos.html">Circuitos</a>. Acá, el caño.</div>
+
+<div class="lead"><b>Lo urgente es lo de las paredes, no el techo.</b> El techo ya está puesto y los revoques están por empezar: las canaletas, las cajas embutidas y los caños del tablero tienen que estar antes del revoque grueso. Los caños del entretecho se pueden poner después, siempre antes del cielorraso de Durlock.</div>
+<div class="etapas">
+<div class="now"><b>1 · Ahora, antes del revoque</b>Canaletas, cajas de llaves, tomas y aires, bajadas hasta el entretecho y los caños que salen del tablero. <a href="#bajadas">Ver abajo</a>.</div>
+<div><b>2 · Antes del Durlock</b>Caños por el entretecho: troncales, ramales y cajas de paso. <a href="#techo">En revisión</a>.</div>
+<div><b>3 · Con la galería trasera</b>Lavadero, luces y tomas de la galería. Hoy no hay muros ni techo ahí. <a href="#galeria">Qué queda para esa etapa</a>.</div>
+</div>
+<p class="capnote" style="margin-top:12px">En resumen, para la etapa 1: <!--GEN:resumen-->
+<b>36 cajas</b> en las paredes, <b>32 bajadas</b> (≈ 59 m de caño) y <b>7 caños</b> que faltan subir desde el tablero.
+<!--/GEN:resumen--></p>
+
+<h2 id="tablero">Caños que salen del tablero</h2>
+<p class="capnote">Tablero general en el Living, rincón noreste, muro norte (<a href="electricidad.html#tablero">ver posición</a>). Un caño por aire, para que los cables no se calienten entre sí. Cada circuito lleva 3 cables (fase, neutro y tierra). El diámetro es el menor que deja el caño con hasta 35 % de su sección ocupada (criterio de la AEA 90364). La tabla de la hoja del electricista se arma desde esta.</p>
+<!--GEN:tablero-->
+<div class="tablewrap"><table>
+<tr><th>Caño</th><th>Lleva</th><th>Cables</th><th>Ø</th><th>Va a</th><th>Estado</th></tr>
+<tr><td><b>Medidor</b></td><td>Cable que viene del medidor (ya está)</td><td class="c">—</td><td class="c">—</td><td>Al medidor, en la línea municipal</td><td><span class="tag ok">Ya está</span></td></tr>
+<tr><td><b>Aire Living-Comedor</b></td><td>TUE aire 6000 fg</td><td class="c">3</td><td class="c"><b>20 mm</b><br><span class="mut">15 % ocupado</span></td><td>Caja del aire, muro norte arriba de la ventana del Living</td><td><span class="tag ok">Ya está</span></td></tr>
+<tr><td><b>Aire Hab. 3</b></td><td>TUE aire 3000 fg</td><td class="c">3</td><td class="c"><b>20 mm</b><br><span class="mut">15 % ocupado</span></td><td>Caja del aire, muro oeste de Hab. 3</td><td><span class="tag now">Falta</span></td></tr>
+<tr><td><b>Aire Hab. 2 (previsto)</b></td><td>TUE aire Hab. 2</td><td class="c">3</td><td class="c"><b>20 mm</b><br><span class="mut">15 % ocupado</span></td><td>Caja del aire, muro norte de Hab. 2</td><td><span class="tag now">Falta</span></td></tr>
+<tr><td><b>Zona social</b></td><td>IUG 1 + TUG 1 + TUE heladera</td><td class="c">9</td><td class="c"><b>25 mm</b><br><span class="mut">24 % ocupado (en 20 mm sería 41 %)</span></td><td>Living-Comedor, Cocina y pasillo</td><td><span class="tag now">Falta</span></td></tr>
+<tr><td><b>Zona privada</b></td><td>IUG 2 + TUG 2</td><td class="c">6</td><td class="c"><b>20 mm</b><br><span class="mut">26 % ocupado</span></td><td>Hab. 1, 2 y 3, Antebaño y Baño</td><td><span class="tag now">Falta</span></td></tr>
+<tr><td><b>Sector húmedo</b></td><td>TUG 3 + TUE termotanque + TUE lavarropas</td><td class="c">9</td><td class="c"><b>25 mm</b><br><span class="mut">27 % ocupado (en 20 mm sería 46 %)</span></td><td>Antebaño y Baño; el tramo al Lavadero, con la galería</td><td><span class="tag now">Falta</span><br><span class="mut">sigue con la galería</span></td></tr>
+<tr><td><b>Fondo (galería)</b></td><td>IUG 3 + TUE tomas de la galería</td><td class="c">6</td><td class="c"><b>20 mm</b><br><span class="mut">26 % ocupado</span></td><td>Hoy hasta el muro sur del Antebaño; sigue con la galería</td><td><span class="tag now">Falta</span><br><span class="mut">sigue con la galería</span></td></tr>
+<tr><td><b>Tapia este</b></td><td>IUG 3</td><td class="c">3</td><td class="c"><b>20 mm</b><br><span class="mut">11 % ocupado</span></td><td>Tapia este, por afuera (enterrado o por la tapia)</td><td><span class="tag now">Falta</span></td></tr>
+<tr><td><b>Reserva</b></td><td>Vacío, con guía</td><td class="c">—</td><td class="c"><b>20 mm</b></td><td>Hasta el entretecho, con guía</td><td><span class="tag now">Falta</span></td></tr>
+</table></div>
+<!--/GEN:tablero-->
+<div class="warn"><b>Para decidir con el electricista:</b> <b>zona social</b> y <b>sector húmedo</b> llevan 9 cables y no entran en 20 mm. O van en 25 mm, o se parten en dos caños. El electricista propone partir el sector húmedo en dos: TUG 3 + termotanque por un lado y el lavarropas por otro. En la zona social, la heladera podría ir en un caño propio.</div>
+
+<h2 id="bajadas">Bajadas por las paredes (antes del revoque)</h2>
+<p class="capnote">Cada caja de llave, toma o aire necesita un caño que baje desde el entretecho. Los muros interiores llegan a 2,70 m (0,10 arriba del cielorraso), así que la bajada sale por arriba del muro. Dos cajas en la misma pared a menos de 45 cm comparten la bajada. La caja del aire siempre baja sola. Las posiciones y la descripción de cada caja salen de la hoja del electricista: si se cambia algo allá, se actualiza acá.</p>
+<!--GEN:bajadas-->
+<div class="tablewrap"><table>
+<tr><th>Bajada</th><th>Qué hay en la pared</th><th>Altura</th><th>Circuito</th><th>Caño</th></tr>
+<tr class="amb"><td colspan="5">Living-Comedor</td></tr>
+<tr><td class="num" rowspan="1">1</td><td>Toma del aparador (0,30 m), al lado de la ventana, hacia el muro sur</td><td class="c">0,30 m</td><td>TUG 1</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">2</td><td>Toma TV / audio (0,30 m)</td><td class="c">0,30 m</td><td>TUG 1</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">3</td><td>Toma del sillón (0,30 m)</td><td class="c">0,30 m</td><td>TUG 1</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">4</td><td>Toma del sillón (0,30 m)</td><td class="c">0,30 m</td><td>TUG 1</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">5</td><td>Toma de reserva (0,30 m), entre el mueble de TV y la puerta norte</td><td class="c">0,30 m</td><td>TUG 1</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">6</td><td>Caja del aire 6000 fg, arriba de la ventana</td><td class="c">2,20 m</td><td>TUE</td><td class="c" rowspan="1">≈ 0,5 m</td></tr>
+<tr><td class="num" rowspan="1">7</td><td>Llave triple de entrada (1,10 m), del lado oeste de la corrediza, hacia la Cocina: 1 ventilador del Comedor · 2 luz del medio (combinación) · 3 ventilador del Living (combinación)</td><td class="c">1,10 m</td><td>IUG 1</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr><td class="num" rowspan="1">8</td><td>Llave triple, puerta norte (1,10 m): ventilador del Living (combinación) · luz del medio (combinación) · tapia y frente</td><td class="c">1,10 m</td><td>IUG 1 + IUG 3</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr class="amb"><td colspan="5">Cocina</td></tr>
+<tr><td class="num" rowspan="1">9</td><td>Toma sobre mesada (~1,10 m), a un lado de la ventana</td><td class="c">1,10 m</td><td>TUG 1</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr><td class="num" rowspan="1">10</td><td>Toma sobre mesada (~1,10 m), al otro lado de la ventana</td><td class="c">1,10 m</td><td>TUG 1</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr><td class="num" rowspan="2">11</td><td>Toma sobre mesada (~1,10 m), antes del anafe</td><td class="c">1,10 m</td><td>TUG 1</td><td class="c" rowspan="2">≈ 1,7 m</td></tr>
+<tr><td>Llave B (~1,05 m): tira LED</td><td class="c">1,05 m</td><td>IUG 1</td></tr>
+<tr><td class="num" rowspan="2">12</td><td>Toma sobre mesada (~1,10 m), después del anafe</td><td class="c">1,10 m</td><td>TUG 1</td><td class="c" rowspan="2">≈ 2,4 m</td></tr>
+<tr><td>Toma de la heladera (0,30 m), circuito propio</td><td class="c">0,30 m</td><td>TUE</td></tr>
+<tr><td class="num" rowspan="1">13</td><td>Llave A doble (1,10 m): 1 luz central · 2 spots de la mesada</td><td class="c">1,10 m</td><td>IUG 1</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr class="amb"><td colspan="5">Pasillo</td></tr>
+<tr><td class="num" rowspan="1">14</td><td>Llave doble (1,10 m), pared sur, al entrar desde la zona social: 1 luz del pasillo (combinación) · 2 luz del medio del Living</td><td class="c">1,10 m</td><td>IUG 1</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr><td class="num" rowspan="2">15</td><td>Toma a mitad del tramo largo, para la aspiradora (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="2">≈ 2,4 m</td></tr>
+<tr><td>Llave intermedia (1,10 m), en la misma caja que la toma: luz del pasillo, para prenderla al salir de una habitación <span class="mut">— misma caja</span></td><td class="c">1,10 m</td><td>IUG 1</td></tr>
+<tr class="amb"><td colspan="5">Hab. 1</td></tr>
+<tr><td class="num" rowspan="2">16</td><td>Llave simple (1,10 m)</td><td class="c">1,10 m</td><td>IUG 2</td><td class="c" rowspan="2">≈ 2,4 m</td></tr>
+<tr><td>Toma general, debajo de la llave (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td></tr>
+<tr><td class="num" rowspan="1">17</td><td>Toma de la mesa de luz (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr class="amb"><td colspan="5">Hab. 2</td></tr>
+<tr><td class="num" rowspan="1">18</td><td>Llave simple (1,10 m), pared sur, entre el ropero y el marco de la puerta</td><td class="c">1,10 m</td><td>IUG 2</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr><td class="num" rowspan="1">19</td><td>Toma de cabecera (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">20</td><td>Toma de cabecera (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">21</td><td>Toma TV / escritorio (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">22</td><td>Caja del aire (previsto, ~2,20 m)</td><td class="c">2,20 m</td><td>TUE</td><td class="c" rowspan="1">≈ 0,5 m</td></tr>
+<tr class="amb"><td colspan="5">Hab. 3</td></tr>
+<tr><td class="num" rowspan="2">23</td><td>Llave simple (1,10 m), entre el marco de la puerta y el ropero: ventilador con luz</td><td class="c">1,10 m</td><td>IUG 2</td><td class="c" rowspan="2">≈ 1,6 m</td></tr>
+<tr><td>Toma junto a la llave (1,10 m), para lo que haga falta (aspiradora, cargador)</td><td class="c">1,10 m</td><td>TUG 2</td></tr>
+<tr><td class="num" rowspan="1">24</td><td>Toma de mesa de luz (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">25</td><td>Toma de mesa de luz (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">26</td><td>Toma TV (0,30 m)</td><td class="c">0,30 m</td><td>TUG 2</td><td class="c" rowspan="1">≈ 2,4 m</td></tr>
+<tr><td class="num" rowspan="1">27</td><td>Caja del aire 3000 fg (~2,20 m), en la misma línea que la toma de la mesa de luz sur y junto al equipo, que va entre las dos mesas de luz</td><td class="c">2,20 m</td><td>TUE</td><td class="c" rowspan="1">≈ 0,5 m</td></tr>
+<tr class="amb"><td colspan="5">Antebaño</td></tr>
+<tr><td class="num" rowspan="1">28</td><td>Llave A (1,10 m), junto al paso al pasillo</td><td class="c">1,10 m</td><td>IUG 2</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr><td class="num" rowspan="1">29</td><td>Llave de combinación (1,10 m), pared sur frente a la puerta del Baño: luz del pasillo, desde el otro extremo del recodo</td><td class="c">1,10 m</td><td>IUG 1</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr><td class="num" rowspan="1">30</td><td>Toma del secador (IP44, ~1,10 m), junto al espejo</td><td class="c">1,10 m</td><td>TUG 3</td><td class="c" rowspan="1">≈ 1,6 m</td></tr>
+<tr class="amb"><td colspan="5">Baño</td></tr>
+<tr><td class="num" rowspan="2">31</td><td>Llave B (1,10 m): luz y extractor</td><td class="c">1,10 m</td><td>IUG 2</td><td class="c" rowspan="2">≈ 1,6 m</td></tr>
+<tr><td>Toma del baño (IP44, ~1,10 m), lejos de la ducha</td><td class="c">1,10 m</td><td>TUG 3</td></tr>
+<tr><td class="num" rowspan="1">32</td><td>Extractor, muro oeste arriba sobre la ducha (sale directo afuera)</td><td class="c">2,30 m</td><td>IUG 2</td><td class="c" rowspan="1">≈ 0,4 m</td></tr>
+</table></div>
+<!--/GEN:bajadas-->
+<p class="capnote">El largo es desde arriba del muro (2,70 m) hasta la caja más baja de la bajada. Supone que cada bajada viene del techo. Si el electricista une tomas vecinas por abajo, hay menos bajadas y algo más de caño horizontal. El Baño y el Antebaño se calan con cuidado: la pared oeste es la misma del plomero (<a href="plomeria.html">ver su hoja</a>).</p>
+
+<h3 id="frente">Frente norte (afuera, antes del revoque exterior)</h3>
+<ul class="lista">
+<li><b>Aplique entre las ventanas de Hab. 2 y Hab. 3:</b> caja exterior a 1,50 m. Va pegado a una columna de hormigón: no calar la columna.</li>
+<li><b>Spot bajo la visera de la puerta:</b> va en la visera, que todavía no está hecha. Dejar el caño hasta ahí.</li>
+<li><b>Caño:</b> embutido por el lado de afuera, desde el caño que ya salió sobre el dintel (entre la puerta y la ventana de Hab. 2). Entra por el pase del aire del Living. Medir el recorrido en obra. Detalle en la <a href="electricidad.html#frente">hoja del electricista</a>.</li>
+</ul>
+
+<h2 id="materiales">Materiales para la etapa 1</h2>
+<p class="capnote">Solo lo que hay que tener antes del revoque. No incluye el cable (se pasa al final), ni llaves y tomas (están en la <a href="electricidad.html#comprar">lista de la hoja del electricista</a>), ni el techo ni la galería. Los precios van en <a href="computo.html">Cómputo</a> cuando estén las cantidades definitivas, y lo que se compre, en <a href="gastos.html">Gastos</a>.</p>
+<!--GEN:materiales-->
+<div class="tablewrap"><table>
+<tr><th>Material</th><th>Cantidad</th><th>Cómo sale</th></tr>
+<tr><td>Caja rectangular de embutir 5×10 (llaves, tomas y aires)</td><td class="c"><b>40</b></td><td>36 en las paredes + 10 % de repuesto</td></tr>
+<tr><td>Caño de 20 mm para las bajadas</td><td class="c"><b>23 barras de 3 m</b></td><td>32 bajadas, ≈ 58,8 m + 15 % de desperdicio = 68 m. Rígido o corrugado: lo decide el electricista</td></tr>
+<tr><td>Curva de 90° de 20 mm (salida de cada bajada al entretecho)</td><td class="c"><b>32</b></td><td>Solo si las bajadas van en caño rígido; el corrugado se dobla</td></tr>
+<tr><td>Conector caño-caja de 20 mm</td><td class="c"><b>36</b></td><td>Uno por caja</td></tr>
+<tr><td>Caño de 20 mm para los caños del tablero</td><td class="c"><b>3 barras de 3 m</b></td><td>5 caños × ≈ 1,2 m, desde el tablero hasta el entretecho. Después siguen por el techo</td></tr>
+<tr><td>Conector caño-caja de 20 mm (en el tablero)</td><td class="c"><b>5</b></td><td></td></tr>
+<tr><td>Caño de 25 mm para los caños del tablero</td><td class="c"><b>1 barras de 3 m</b></td><td>2 caños × ≈ 1,2 m, desde el tablero hasta el entretecho. Después siguen por el techo</td></tr>
+<tr><td>Conector caño-caja de 25 mm (en el tablero)</td><td class="c"><b>2</b></td><td></td></tr>
+<tr><td>Caño para la tapia este</td><td class="c"><b>medir en obra</b></td><td>Sale del tablero hacia el este, enterrado o por la tapia</td></tr>
+<tr><td>Frente norte: caja exterior del aplique + caño embutido por afuera</td><td class="c"><b>1 caja + medir</b></td><td>Desde el caño que ya salió sobre el dintel. Ver más abajo</td></tr>
+</table></div>
+<!--/GEN:materiales-->
+
+<h2 id="techo">Caños del techo — en revisión</h2>
+<p>El electricista armó un plano de los caños del entretecho con su lista de compra: 8 troncales y 8 ramales, ≈ 129 m de caño, 15 cajas octogonales, una caja de paso grande en el pasillo y una chica al final. Las cuentas internas están bien hechas, pero antes de pasarlo acá hay que corregir:</p>
+<ul class="lista">
+<li><b>La zona húmeda está dibujada con una distribución vieja:</b> Baño de 1,5 × 1,2 en vez de 1,5 × 2,8, Antebaño de 1,5 × 1 en vez de 2,5 × 1,4, y el Lavadero adentro de la casa. Por eso las luces del Antebaño caen en el Baño y el Lavadero no tiene luces.</li>
+<li><b>Falta la heladera:</b> pone la zona social con 6 cables y son 9.</li>
+<li><b>Su plano pone 4 caños en 25 mm y su lista compra todo en 20 mm.</b></li>
+<li><b>Ventiladores (Comedor, Living y Hab. 3):</b> necesitan gancho o soporte a la estructura, no la caja plástica colgada de varillas.</li>
+<li><b>Cajas en el Durlock:</b> el techo es inclinado y la distancia hasta la correa va de ≈ 0,4 a 1,3 m. Las cajas se fijan a la estructura del cielorraso, no con varillas de 25 cm. La caja de paso grande y la chica necesitan una tapa de registro.</li>
+<li><b>Posiciones:</b> las luces del pasillo van en 4,75 y 7,25 m del muro este (él puso 3,85 y 6,65). El aire de Hab. 3 va a 5,70 m del muro sur (él puso 5,30). La Hab. 1 tiene 2 spots (él puso 1).</li>
+<li><b>Su lista no incluye el cable (≈ 560 m solo en el techo) ni las bajadas.</b></li>
+</ul>
+
+<h2 id="galeria">Lo que queda para la etapa de la galería</h2>
+<p class="capnote">El Lavadero se hace con la galería trasera, bajo su techo. Los caños del sector húmedo y del fondo llegan ahora hasta el muro sur del Antebaño, con una caja de paso y las puntas tapadas, con guía, para seguir después.</p>
+<!--GEN:galeria-->
+<ul><li><b>Lavadero:</b> 4 cajas — Llave L (1,10 m), junto a la puerta a la galería · Toma general para la plancha (0,30 m) · Toma del lavarropas (~1,10 m), junto a la pileta · Toma del termotanque, a la altura del equipo</li><li><b>Galería:</b> 4 cajas — Toma del asador (1,10 m, IP44) · Toma del asador (1,10 m, IP44) · Toma zona mesa (0,30 m, IP44), junto a la corrediza · Llave doble junto a la corrediza (1,10 m): galería · tapia</li></ul>
+<!--/GEN:galeria-->
+
+<h2 id="pendientes">Para preguntarle al electricista</h2>
+<ul class="lista">
+<li>Zona social y sector húmedo: ¿caños de 25 mm o partidos en dos? ¿La heladera va con la zona social o en un caño propio?</li>
+<li>Bajadas: ¿caño rígido o corrugado? ¿Canaletea antes del revoque grueso o ya están hechas?</li>
+<li>¿Une tomas vecinas por abajo o baja cada una desde el techo?</li>
+<li>Techo: ¿cómo sostiene los ventiladores y las cajas en el Durlock?</li>
+<li>¿Hasta dónde llegan hoy los caños del sector húmedo y del fondo, si el Lavadero todavía no existe?</li>
+<li>¿Va a corregir el plano de techos él, o te pasa los cambios?</li>
+</ul>
+
+<div class="foot">
+Las tablas se arman con <code>node scripts/canalizacion.js</code> desde los puntos de la <a href="electricidad.html">hoja del electricista</a> y los caños del tablero definidos en ese script. Secciones de cable y de caño aproximadas. Es un anteproyecto: el recorrido, los diámetros y las secciones los define y firma el electricista matriculado (AEA 90364).
+</div>
+</div>
+</div>
+</body></html>

@@ -1,7 +1,7 @@
 // Deja la hoja de electricidad (y lo que usa) disponible sin internet.
 // Primero intenta la red; si no hay señal, usa la última copia guardada.
-const CACHE = 'plano-casa-v1';
-const BASE = ['./', './electricidad.html', './circuitos.html', './index.html'];
+const CACHE = 'plano-casa-v2';
+const BASE = ['./', './electricidad.html', './circuitos.html', './canalizacion.html', './index.html'];
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(BASE)).then(() => self.skipWaiting()).catch(() => self.skipWaiting()));
 });

@@ -9,7 +9,8 @@ Anteproyecto de una vivienda de una planta con galería, garage y pileta, en un 
 - **[Recorrido 3D](recorrido-3d.html)** — la casa en 3D para caminarla en primera persona o verla desde arriba; se genera desde la planta del plano general (`node scripts/generar-3d.js` después de tocar muros o aberturas)
 - **[Instructivo](instructivo.html)** — criterios de puertas/ventanas, techo, tanque de agua, materiales de muros y observaciones técnicas
 - **[Plomería — hoja para el plomero](plomeria.html)** — agua y desagües boca por boca, con alturas, orden de trabajo y reparto de tareas
-- **[Electricidad — hoja para el electricista](electricidad.html)** — luces, llaves, tomas y cajas de aire por ambiente, con medidas para marcar en obra
+- **[Electricidad — hoja para el electricista](electricidad.html)** — luces, llaves, tomas y cajas de aire por ambiente, con medidas para marcar
+- **[Caños y cajas](canalizacion.html)** — caños del tablero, bajadas por las paredes y materiales para dejar antes del revoque en obra
 - **[Cómputo de materiales](computo.html)** — cantidad de ladrillo común, calculada en vivo desde el plano
 - **Por ambiente:** [Living-Comedor](ambientes/living-comedor.html) · [Cocina](ambientes/cocina.html) · [Habitación 1 (visitas)](ambientes/habitacion-1.html) · [Habitación 2 (secundaria)](ambientes/habitacion-2.html) · [Habitación 3 (principal)](ambientes/habitacion-3.html) · [Baño, Antebaño y Lavadero](ambientes/bano-lavadero.html) · [Galería](ambientes/galeria.html) · [Garage](ambientes/garage.html)
 
@@ -25,7 +26,7 @@ Cada decisión se escribe en un solo lugar y las otras hojas la enlazan o la rep
 
 - Alturas, niveles, muros y techo: `instructivo-obra-gruesa.html`
 - Aberturas: tabla del `plano-general.html`
-- Electricidad: criterios en `instructivo-electrica.html`, posiciones en `electricidad.html`, esquema en `circuitos.html`
+- Electricidad: criterios en `instructivo-electrica.html`, posiciones en `electricidad.html`, esquema en `circuitos.html`, caños, cajas y bajadas en `canalizacion.html` (se arma con `node scripts/canalizacion.js`)
 - Agua y desagües: `plomeria.html`
 - Aire acondicionado: `instructivo-aire.html`
 - Frente: `instructivo-fachada-norte.html`

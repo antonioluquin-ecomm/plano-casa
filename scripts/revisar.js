@@ -102,6 +102,18 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (has(f, re)) fail(
   if (rep.length) fail('electricidad.html', 'identificadores de casilla repetidos: ' + [...new Set(rep)].join(', '));
 }
 
+// ---------- caños y cajas ----------
+{
+  // canalizacion.html y la tabla del tablero de electricidad.html salen de scripts/canalizacion.js y de los puntos de cada ambiente
+  const can = require('./canalizacion');
+  const pag = read('canalizacion.html');
+  if (can.construirPagina(pag) !== pag) fail('canalizacion.html', 'quedó desactualizada: correr node scripts/canalizacion.js');
+  const elec = read('electricidad.html');
+  if (can.construirElectricidad(elec) !== elec) fail('electricidad.html', 'la tabla de caños del tablero quedó desactualizada: correr node scripts/canalizacion.js');
+  const total = (elec.replace(/<[^>]*>/g, '').match(/Caños que salen de la caja: (\d+) en total/) || [])[1];
+  if (+total !== can.CANOS.length) fail('electricidad.html', `dice ${total} caños en el tablero y scripts/canalizacion.js define ${can.CANOS.length}`);
+}
+
 // ---------- 3D ----------
 {
   // el recorrido 3D se arma desde la planta: si cambió plano-general.html hay que regenerar los datos
