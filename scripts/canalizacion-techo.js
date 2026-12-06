@@ -23,11 +23,11 @@ const CAJAS = [
   { id: 'H1b', nombre: 'Spot Hab. 1 (sur)', t: 'luz', red: 'privada', x: 6.5, y: 0.75, c: 'IUG2', padre: 'H1' },
   { id: 'H2', nombre: 'Luz de Hab. 2', t: 'luz', red: 'privada', x: 5.0, y: 6.1, c: 'IUG2', padre: 'G', via: [[6.0, 4.6], [5.0, 4.6]] },
   { id: 'H3', nombre: 'Ventilador de Hab. 3', t: 'vent', red: 'privada', x: 8.25, y: 6.2, c: 'IUG2', padre: 'G', via: [[6.0, 4.6], [8.25, 4.6]] },
-  { id: 'B1', nombre: 'Luz del Baño, zona inodoro (IP44)', t: 'luz', red: 'privada', x: 9.25, y: 2.72, c: 'IUG2', padre: 'G', via: [[8.3, 3.75], [8.3, 2.72]] },
-  { id: 'B2', nombre: 'Luz del Baño, ducha (IP65)', t: 'luz', red: 'privada', x: 9.25, y: 3.8, c: 'IUG2', padre: 'B1' },
-  { id: 'B3', nombre: 'Luz del Baño, espejo', t: 'luz', red: 'privada', x: 9.8, y: 1.76, c: 'IUG2', padre: 'B1', via: [[9.25, 1.76]] },
-  { id: 'A1', nombre: 'Luz central del Antebaño', t: 'luz', red: 'privada', x: 8.75, y: 0.7, c: 'IUG2', padre: 'B1', via: [[8.75, 2.72]] },
-  { id: 'A2', nombre: 'Luz del espejo del Antebaño', t: 'luz', red: 'privada', x: 9.72, y: 0.72, c: 'IUG2', padre: 'A1' },
+  { id: 'B1', nombre: 'Luz del Baño, zona inodoro (IP44)', t: 'luz', red: 'privada', x: 9.25, y: 2.72, c: 'IUG4', padre: 'G', via: [[8.3, 3.75], [8.3, 2.72]] },
+  { id: 'B2', nombre: 'Luz del Baño, ducha (IP65)', t: 'luz', red: 'privada', x: 9.25, y: 3.8, c: 'IUG4', padre: 'B1' },
+  { id: 'B3', nombre: 'Luz del Baño, espejo', t: 'luz', red: 'privada', x: 9.8, y: 1.76, c: 'IUG4', padre: 'B1', via: [[9.25, 1.76]] },
+  { id: 'A1', nombre: 'Luz central del Antebaño', t: 'luz', red: 'privada', x: 8.75, y: 0.7, c: 'IUG4', padre: 'B1', via: [[8.75, 2.72]] },
+  { id: 'A2', nombre: 'Luz del espejo del Antebaño', t: 'luz', red: 'privada', x: 9.72, y: 0.72, c: 'IUG4', padre: 'A1' },
   // Cocina y Lavadero: reparte las tomas de la Cocina en C y sigue al muro sur del Antebaño. Fondo: llega al Antebaño.
   // sigue: circuitos que pasan por la caja hacia la etapa de la galería (todavía sin bocas).
   { id: 'C', nombre: 'Caja de paso de las tomas de la Cocina', t: 'paso', red: 'cocina', x: 5.3, y: 2.6 },
@@ -48,7 +48,7 @@ const TRONCALES = [
 ];
 
 // A qué red va cada circuito de una caja de pared. IUG 3 (botón de la tapia y el frente) sale directo del tablero.
-const RED = { IUG1: 'social', TUG1: 'social', IUG2: 'privada', TUG2: 'privada', TUG3: 'cocina', TUG4: 'fondo', IUG3: 'tablero' };
+const RED = { IUG1: 'social', TUG1: 'social', IUG2: 'privada', IUG4: 'privada', TUG2: 'privada', TUG3: 'cocina', TUG4: 'fondo', IUG3: 'tablero' };
 function circuitosDe(p) {
   const out = [];
   for (const m of p.circ.matchAll(/(IUG|TUG) (\d)/g)) out.push(m[1] + m[2]);

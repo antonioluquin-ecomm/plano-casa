@@ -17,7 +17,8 @@ const DI = { 20: 16.4, 25: 21.4, 32: 27.8 };
 const OCUP_MAX = 35; // % máximo de la sección del caño ocupada por cables
 // Cada circuito lleva fase, neutro y tierra (3 cables de la misma sección).
 const CIRC = {
-  IUG1: ['IUG 1', 1.5], IUG2: ['IUG 2', 1.5], IUG3: ['IUG 3', 1.5],
+  // IUG 1, 2 y 4 llevan además las tomas de entrada (en la caja de la llave): van en 2,5 mm²
+  IUG1: ['IUG 1', 2.5], IUG2: ['IUG 2', 2.5], IUG3: ['IUG 3', 1.5], IUG4: ['IUG 4', 2.5],
   TUG1: ['TUG 1', 2.5], TUG2: ['TUG 2', 2.5], TUG3: ['TUG 3', 2.5],
   TUG4: ['TUG 4', 2.5], AC6: ['TUE aire 6000 fg', 2.5], AC3: ['TUE aire 3000 fg', 2.5], AC2: ['TUE aire Hab. 2', 2.5],
   LAV: ['TUE Lavadero', 2.5],
@@ -29,8 +30,8 @@ const CANOS = [
   { id: 'aire-living-comedor', nombre: 'Aire Living-Comedor', c: ['AC6'], hecho: true, lleva: 'TUE aire 6000 fg. El caño de los aires que ya está hecho sirve para uno de los 3', va: 'Caja del aire, muro norte arriba de la ventana del Living' },
   { id: 'aire-hab-3', nombre: 'Aire Hab. 3', c: ['AC3'], lleva: 'TUE aire 3000 fg', va: 'Caja del aire, muro oeste de Hab. 3' },
   { id: 'aire-hab-2-previsto', nombre: 'Aire Hab. 2', c: ['AC2'], lleva: 'TUE aire 3000 fg — cableado y con térmica, listo para enchufar el equipo cuando se compre', va: 'Caja del aire, muro norte de Hab. 2' },
-  { id: 'zona-social', nombre: 'Zona social', c: ['IUG1', 'TUG1'], lleva: 'IUG 1 (luces de Living-Comedor, Cocina y pasillo) + TUG 1 (tomas de Living-Comedor)', va: 'Living-Comedor, Cocina y pasillo' },
-  { id: 'zona-privada', nombre: 'Zona privada', c: ['IUG2', 'TUG2'], lleva: 'IUG 2 + TUG 2 (tomas de las habitaciones, el pasillo, el Antebaño y el Baño)', va: 'Hab. 1, 2 y 3, Antebaño y Baño' },
+  { id: 'zona-social', nombre: 'Zona social', c: ['IUG1', 'TUG1'], lleva: 'IUG 1 (luces y tomas de entrada de Living-Comedor, Cocina y pasillo) + TUG 1 (tomas de Living-Comedor)', va: 'Living-Comedor, Cocina y pasillo' },
+  { id: 'zona-privada', nombre: 'Zona privada', c: ['IUG2', 'TUG2', 'IUG4'], lleva: 'IUG 2 (luces y tomas de entrada de las habitaciones) + TUG 2 (tomas de las habitaciones, el pasillo y el secador del Antebaño) + IUG 4 (luces y tomas de entrada de Baño, Antebaño y Lavadero)', va: 'Hab. 1, 2 y 3, Antebaño y Baño' },
   { id: 'sector-humedo', nombre: 'Cocina y Lavadero', c: ['TUG3', 'LAV'], lleva: 'TUG 3 (tomas de la Cocina, con la heladera) + TUE Lavadero (termotanque y lavarropas). Deja la Cocina en una caja de paso y sigue por el entretecho hasta el Antebaño', va: 'Tomas de la Cocina; el tramo al Lavadero, con la galería', galeria: true },
   { id: 'fondo-galeria', nombre: 'Fondo (galería)', c: ['IUG3', 'TUG4'], lleva: 'IUG 3 + TUG 4 (tomas del Lavadero y de la galería). Va por adentro hasta el Lavadero y sale por su muro: no va por fuera', va: 'Hoy hasta el muro sur del Antebaño; sigue con la galería', galeria: true },
   { id: 'tapia-este', nombre: 'Tapia este', c: ['IUG3'], sube: false, lleva: 'IUG 3 (4 focos bidireccionales). Sale de la caja hacia el este, enterrado o por la tapia', va: 'Tapia este, por afuera (enterrado o por la tapia)' },
@@ -87,7 +88,7 @@ function puntosDePared() {
       const [x, y] = metros(it);
       const [que, circ] = partes(it);
       const o = ORIGEN[amb]; // posición en la casa: metros desde el muro este (ax) y desde el muro sur (ay)
-      out.push({ amb, zona: zona(amb, y), x, y, ax: o ? o[0] + x : null, ay: o ? o[1] + y : null, t: it.t, que, circ, h: altura(it), q: !!it.q, mismaCaja: /misma caja/.test(it.tip), caja: it.t !== 'ext' });
+      out.push({ amb, zona: zona(amb, y), x, y, ax: o ? o[0] + x : null, ay: o ? o[1] + y : null, t: it.t, n: it.n || 0, que, circ, h: altura(it), q: !!it.q, mismaCaja: /misma caja/.test(it.tip), caja: it.t !== 'ext', caja10: !!it.caja10 });
     }
   }
   return out;
@@ -113,12 +114,13 @@ function cuentas() {
   const ahora = grupos.filter((g) => !g.galeria);
   const ptsAhora = ahora.flatMap((g) => g.puntos);
   const cajas = ptsAhora.filter((p) => p.caja && !p.mismaCaja).length;
+  const cajas10 = ptsAhora.filter((p) => p.caja10).length; // llave triple + toma: no entra en 5×10
   const metrosBajada = ahora.reduce((t, g) => t + g.largo, 0);
   const faltan = canos.filter((k) => !k.hecho && k.sube !== false);
   const porDiam = {};
   for (const k of faltan) porDiam[k.d] = (porDiam[k.d] || 0) + 1;
   const techo = require('./canalizacion-techo').modelo(ahora);
-  return { puntos, grupos, ahora, ptsAhora, cajas, metrosBajada, faltan, porDiam, techo };
+  return { puntos, grupos, ahora, ptsAhora, cajas, cajas10, metrosBajada, faltan, porDiam, techo };
 }
 
 // ---------- HTML ----------
@@ -173,7 +175,8 @@ function filasEtapa1(c) {
   const conRep = (n) => Math.ceil(n * 1.1);
   const mBaj = c.metrosBajada * (1 + DESPERDICIO);
   const filas = [
-    fila('cajaRect', 'Caja rectangular de embutir 5×10 (llaves, tomas y aires)', conRep(c.cajas), '', `${c.cajas} en las paredes + 10 % de repuesto`),
+    fila('cajaRect', 'Caja rectangular de embutir 5×10 (llaves, tomas y aires)', conRep(c.cajas - c.cajas10), '', `${c.cajas - c.cajas10} en las paredes + 10 % de repuesto`),
+    fila('caja10', 'Caja cuadrada de embutir 10×10 (llaves triples del Living con su toma: 4 módulos)', c.cajas10, '', 'En una de 5×10 entran 3 módulos'),
     fila('cano20', 'Caño de 20 mm para las bajadas', Math.ceil(mBaj / 3), 'barras de 3 m', `${c.ahora.length} bajadas, ≈ ${coma(c.metrosBajada, 1)} m + ${DESPERDICIO * 100} % de desperdicio = ${Math.ceil(mBaj)} m. Rígido o corrugado: lo decide el electricista`),
     fila('curva20', 'Curva de 90° de 20 mm (salida de cada bajada al entretecho)', c.ahora.length, '', 'Solo si las bajadas van en caño rígido; el corrugado se dobla'),
     fila('conector20', 'Conector caño-caja de 20 mm', c.cajas, '', 'Uno por caja'),
@@ -285,6 +288,22 @@ function filasTecho(c) {
     if (g.puntos[0].t === 'aire') cs.add(AIRE[g.amb]);
     sumar([...cs], g.largo);
   }
+  // Retornos: cada botón de una llave lleva un cable desde la llave hasta su luz (bajada + tramo hasta la caja del techo),
+  // de la sección del circuito de luces. Viajeros: 2 cables entre las llaves de cada combinación (estimado: ventilador del
+  // Living ≈ 9 m, luz del medio ≈ 9 + 6 m, luz del pasillo ≈ 6 + 6 m).
+  let retornos = 0;
+  for (const g of c.ahora) {
+    for (const p of g.puntos) {
+      if (p.t !== 'llave' || !p.n) continue;
+      const iug = (p.circ.match(/IUG (d)/) || [])[1];
+      if (!iug) continue;
+      const al = (g.desde || []).find((a) => a.circ.includes('IUG' + iug));
+      const m = p.n * (g.largo + (al ? al.m : 2));
+      cable[CIRC['IUG' + iug][1]] += m; retornos += m;
+    }
+  }
+  const VIAJEROS = 2 * (9 + 15 + 12);
+  cable[CIRC.IUG1[1]] += VIAJEROS;
   const filas = [];
   for (const d of Object.keys(porD).sort()) filas.push(fila('cano' + d, `Caño PVC rígido de ${d} mm (IRAM 62386, no propagante de llama)`, Math.ceil((porD[d] * (1 + DESPERDICIO)) / 3), 'barras de 3 m', `≈ ${Math.round(porD[d])} m + ${DESPERDICIO * 100} %`));
   filas.push(fila('curva20', 'Curva de 90°', curvas, '', 'Una por cada cambio de dirección; casi todas de 20 mm'));
@@ -298,9 +317,9 @@ function filasTecho(c) {
   filas.push(fila('corrugado', 'Corrugado de 20 mm para los spots y la tira LED de la Cocina', 6, 'm', 'Desde K1 hasta cada spot y la tira', '≈ 6 m'));
   filas.push(fila('abrazadera', 'Abrazadera para caño de 20/25 mm', Math.ceil(total), '', 'Una cada ≈ 1 m, con un poco de juego para la dilatación'));
   filas.push(fila('tornillo', 'Tornillo autoperforante para las abrazaderas', 2 * Math.ceil(total), '', '2 por abrazadera'));
-  for (const [sec, k, nota] of [[1.5, 'cable15', 'Fase, neutro y tierra de IUG 1, 2 y 3, + 10 %. Sin contar retornos de llaves ni viajeros de combinación'], [2.5, 'cable25', 'Fase, neutro y tierra de los TUG y TUE hasta el Antebaño, + 10 %. Repartir por colores']]) {
+  for (const [sec, k, nota] of [[1.5, 'cable15', 'Fase, neutro y tierra de IUG 3 (luces exteriores) hasta donde llega hoy, + 10 %'], [2.5, 'cable25', `Fase, neutro y tierra de los circuitos de luces con tomas (IUG 1, 2 y 4) y de los TUG y TUE hasta el Antebaño, más ≈ ${Math.round(retornos)} m de retornos de llaves y ≈ ${VIAJEROS} m de viajeros de combinación (estimados), + 10 %. Repartir por colores`]]) {
     const m = Math.ceil((cable[sec] * 1.1) / 10) * 10;
-    filas.push(fila(k, `Cable de ${coma(sec, 1)} mm² (${sec === 1.5 ? 'luces' : 'tomas y equipos'})`, Math.ceil(m / 100), 'rollos de 100 m', nota, `≈ ${m} m`));
+    filas.push(fila(k, `Cable de ${coma(sec, 1)} mm² (${sec === 1.5 ? 'luces exteriores' : 'luces con tomas, tomas y equipos'})`, Math.ceil(m / 100), 'rollos de 100 m', nota, `≈ ${m} m`));
   }
   return filas;
 }
@@ -318,6 +337,7 @@ const PRECIOS = {
   conector25: ['Conector caño-caja 25 mm', 'un.', 0, 'sin precio'],
   adhesivo: ['Adhesivo para PVC 125 cc', 'latas', 10150, 'Easy (Amanco), según la lista del electricista'],
   cajaRect: ['Caja rectangular de embutir 5×10', 'un.', 500, 'Easy: Genrod 10×5×5'],
+  caja10: ['Caja cuadrada de embutir 10×10', 'un.', 0, 'sin precio'],
   octogonal: ['Caja octogonal', 'un.', 1000, 'estimado del electricista'],
   gancho: ['Gancho o soporte de ventilador', 'un.', 0, 'sin precio'],
   paso: ['Caja de paso con tapa de registro', 'un.', 0, 'sin precio: el electricista estimó $12.000 la grande y $8.000 la estanca'],

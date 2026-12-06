@@ -82,11 +82,11 @@ p{font-size:13px;line-height:1.65}
 
 <h3>Criterio general y tablero</h3>
 <p>Vivienda <b>monofásica 220V</b>, sin gas para climatización (todo con splits). Circuitos <b>IUG/TUG/TUE separados</b> (ver Glosario), cada uno con su llave térmica, más un <b>disyuntor diferencial general</b> que corta ante una fuga de corriente. Criterio según la norma eléctrica argentina AEA 90364.</p>
-<div class="porque"><b>Por qué pesa el tablero:</b> las cargas especiales de esta casa son los 3 equipos de aire acondicionado (el de Hab. 2 queda cableado y con térmica, listo para el equipo) y el Lavadero (termotanque eléctrico + lavarropas, juntos en un circuito TUE). Luces y tomas van siempre en circuitos separados: así una toma en falla no deja sin luz. En total son 11 circuitos.</div>
+<div class="porque"><b>Por qué pesa el tablero:</b> las cargas especiales de esta casa son los 3 equipos de aire acondicionado (el de Hab. 2 queda cableado y con térmica, listo para el equipo) y el Lavadero (termotanque eléctrico + lavarropas, juntos en un circuito TUE). Las tomas de entrada de cada ambiente (en la caja de la llave) van en el mismo circuito que la luz: si una salta, se apagan esas luces. Por eso los circuitos de luces con tomas van en 2,5 mm² y 16 A. En total son 12 circuitos.</div>
 <table>
 <tr><th>Ítem del tablero</th><th>Criterio</th></tr>
 <tr><td>Interruptor general</td><td>Termomagnético bipolar, capacidad según demanda total calculada por el electricista (orientativo: 3x36 o categoría similar para esta superficie y carga de A/C)</td></tr>
-<tr><td>Protección diferencial</td><td>Dos disyuntores diferenciales de 30 mA: uno para luces, Living, Cocina y aires; otro para las tomas de dormitorios y baño (TUG 2), las del fondo (TUG 4) y el Lavadero. Así una fuga en una zona húmeda no deja sin luz la casa</td></tr>
+<tr><td>Protección diferencial</td><td>Tres disyuntores diferenciales de 30 mA: uno para la zona social, las habitaciones, la Cocina y los aires; otro para Baño y Antebaño (IUG 4) y las tomas de las habitaciones (TUG 2); y otro para el Lavadero (termotanque y lavarropas) y las tomas del fondo (TUG 4). Así una fuga en una zona húmeda no deja sin luz el resto de la casa, y las fugas normales del termotanque y el lavarropas no apagan el Baño</td></tr>
 <tr><td>Puesta a tierra</td><td>Jabalina + conductor de protección (PAT) a todos los circuitos — no solo a los tomas, también a la estructura metálica del techo si queda al alcance</td></tr>
 <tr><td>Ubicación del tablero</td><td>Living, rincón noreste: muro norte, en el tramo macizo de 0,50 m entre el rincón y la ventana del Living (la caja ya está embutida ahí), a ~1,50–1,80 m de altura. El tramo libre es de ~0,42 m y la caja de 24 módulos mide ~30 cm de ancho: entra con poca holgura. Queda del lado de la calle (por donde llega la acometida) y a mano desde la zona social. Los circuitos del sector húmedo (termotanque, eventual bomba elevadora) cruzan la casa por el entretecho</td></tr>
 <tr><td>Caja y caños</td><td>Caja embutida de <b>24 módulos</b>: general y diferenciales bipolares, térmicas de los circuitos unipolares (si se prefieren todas bipolares, la caja pasa a 36). Desde la caja salen <b>10 caños</b>: medidor, 3 aires (uno por cada uno, para que los cables no se calienten juntos), 4 hacia adentro por zonas (social, privada, Cocina y Lavadero, y fondo/galería), 1 hacia la tapia este (focos exteriores) y 1 de reserva. Se dejan antes del fino de esa pared: después ya no se puede calar. El Garage tiene instalación propia y no cuelga de este tablero</td></tr>
@@ -105,8 +105,9 @@ p{font-size:13px;line-height:1.65}
 <h3>Circuitos</h3>
 <table>
 <tr><th>Circuito</th><th>Cubre</th><th style="text-align:right">Protección</th><th style="text-align:right">Sección mínima</th></tr>
-<tr><td>IUG 1 — Iluminación zona social</td><td>Living, Comedor, Cocina, Pasillo</td><td class="n">10 A</td><td class="n">1,5 mm²</td></tr>
-<tr><td>IUG 2 — Iluminación zona privada</td><td>Hab. 1, Hab. 2, Hab. 3, Baño, Antebaño, Lavadero</td><td class="n">10 A</td><td class="n">1,5 mm²</td></tr>
+<tr><td>IUG 1 — Iluminación zona social + tomas de entrada</td><td>Living, Comedor, Cocina, Pasillo; y las tomas en las cajas de llave del Living (2) y de la entrada de la Cocina</td><td class="n">16 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>IUG 2 — Iluminación habitaciones + tomas de entrada</td><td>Hab. 1, Hab. 2, Hab. 3, con la toma de la caja de cada llave</td><td class="n">16 A</td><td class="n">2,5 mm²</td></tr>
+<tr><td>IUG 4 — Iluminación Baño, Antebaño y Lavadero + tomas de entrada</td><td>Luces y extractor del Baño, luces del Antebaño y del Lavadero, y las tomas en las cajas de llave (la del Baño IP44). Bajo el diferencial 2</td><td class="n">16 A</td><td class="n">2,5 mm²</td></tr>
 <tr><td>IUG 3 — Iluminación exterior</td><td>Galería, tapia este (4 focos bidireccionales) y frente norte (spot bajo la visera + aplique bidireccional)</td><td class="n">10 A</td><td class="n">1,5 mm²</td></tr>
 <tr><td>TUG 1 — Tomas Living-Comedor</td><td>Living y Comedor</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
 <tr><td>TUG 2 — Tomas habitaciones y baño</td><td>Hab. 1, Hab. 2, Hab. 3, Pasillo, Antebaño y Baño (IP44, bajo el diferencial 2)</td><td class="n">20 A</td><td class="n">2,5 mm²</td></tr>
@@ -148,19 +149,19 @@ p{font-size:13px;line-height:1.65}
 <h3>Tomacorrientes por ambiente</h3>
 <table>
 <tr><th>Ambiente</th><th style="text-align:right">Tomas</th><th>Criterio</th></tr>
-<tr><td>Living</td><td class="n">4</td><td>TV/equipo de audio, zona de sillones (2), una de reserva</td></tr>
+<tr><td>Living</td><td class="n">6</td><td>TV/equipo de audio, zona de sillones (2), una de reserva y una en cada caja de llave (entrada y puerta norte)</td></tr>
 <tr><td>Comedor</td><td class="n">1</td><td>Aparador, al lado de la ventana</td></tr>
-<tr><td>Cocina</td><td class="n">5</td><td>4 sobre la mesada (electrodomésticos, IP44 cerca de la bacha) + 1 para la heladera, todas en su propio circuito (TUG 3)</td></tr>
-<tr><td>Habitación 1</td><td class="n">2</td><td>Uno junto a la mesa de luz (muro sur, lado este) y uno debajo de la llave (muro norte)</td></tr>
-<tr><td>Habitación 2</td><td class="n">3</td><td>Veladores (2) + escritorio/TV</td></tr>
-<tr><td>Habitación 3</td><td class="n">4</td><td>Veladores (2) + TV + una junto a la llave de la entrada</td></tr>
-<tr><td>Baño</td><td class="n">1</td><td>IP44, junto a la puerta — lejos de la ducha y del bidet. El vanitory con toma para secador sigue en el Antebaño</td></tr>
-<tr><td>Antebaño</td><td class="n">1</td><td>Junto al espejo/vanitory (secador de pelo), IP44</td></tr>
-<tr><td>Lavadero</td><td class="n">1 general + 2 dedicadas</td><td>1 general (plancha, en TUG 4) + lavarropas + termotanque (juntos en el TUE del Lavadero)</td></tr>
+<tr><td>Cocina</td><td class="n">6</td><td>4 sobre la mesada (electrodomésticos, IP44 cerca de la bacha; la de antes del anafe en la caja de la llave de la mesada) + 1 para la heladera + 1 en la caja de la llave de la entrada, todas en su propio circuito (TUG 3)</td></tr>
+<tr><td>Habitación 1</td><td class="n">2</td><td>Uno junto a la mesa de luz (muro sur, lado este) y uno en la caja de la llave (muro norte)</td></tr>
+<tr><td>Habitación 2</td><td class="n">4</td><td>Veladores (2) + escritorio/TV + una en la caja de la llave</td></tr>
+<tr><td>Habitación 3</td><td class="n">4</td><td>Veladores (2) + TV + una en la caja de la llave de la entrada</td></tr>
+<tr><td>Baño</td><td class="n">1</td><td>IP44, en caja propia al lado de la llave (la llave no queda detrás de la tapa), junto a la puerta — lejos de la ducha y del bidet. El vanitory con toma para secador sigue en el Antebaño</td></tr>
+<tr><td>Antebaño</td><td class="n">2</td><td>Junto al espejo/vanitory (secador de pelo), IP44, y una IP44 con tapa al lado de la llave A</td></tr>
+<tr><td>Lavadero</td><td class="n">2 generales + 2 dedicadas</td><td>1 general (plancha, en TUG 4) y 1 IP44 al lado de la llave (en IUG 4), + lavarropas + termotanque (juntos en el TUE del Lavadero)</td></tr>
 <tr><td>Pasillo</td><td class="n">1</td><td>Uso ocasional (aspiradora)</td></tr>
 <tr><td>Galería</td><td class="n">3</td><td>IP44 — zona asador (heladerita, parrilla eléctrica opcional) y zona mesa</td></tr>
 </table>
-<p style="font-size:12.5px;color:#8a877e">Cantidades y circuitos de anteproyecto (el Garage tiene su instalación propia y no figura). La demanda total (para dimensionar el interruptor general y confirmar la categoría de suministro con la distribuidora), los recorridos de cañería/cable y la sección final de cada tramo quedan a cargo del electricista matriculado — acá se define qué necesita cada ambiente, no el tendido.</p>
+<p style="font-size:12.5px;color:#8a877e">Criterio: en cada ambiente, la caja de la llave lleva también una toma, a 1,10 m, para lo que haga falta, en el mismo circuito que la luz (la de la mesada de la Cocina y la del pasillo siguen en su circuito de tomas). En las llaves triples del Living la caja es de 10×10. En Baño, Antebaño y Lavadero la toma es IP44 y va en caja propia, al lado de la llave, para que la llave no quede detrás de la tapa. Cantidades y circuitos de anteproyecto (el Garage tiene su instalación propia y no figura). La demanda total (para dimensionar el interruptor general y confirmar la categoría de suministro con la distribuidora), los recorridos de cañería/cable y la sección final de cada tramo quedan a cargo del electricista matriculado — acá se define qué necesita cada ambiente, no el tendido.</p>
 
 
 </div>

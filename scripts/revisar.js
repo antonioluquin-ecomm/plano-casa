@@ -125,6 +125,26 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOrigin
       if (m && !circ.includes(`${m[1]} ${m[2]} —`)) fail('circuitos.html', `falta el circuito ${m[1]} ${m[2]} que usan las fichas`);
     }
   }
+  // el plano de Circuitos (dibujado a mano) tiene las mismas tomas por circuito que las fichas (sin contar la heladera ni los equipos)
+  {
+    const fichas = {}, plano = {};
+    for (const a of Object.values(require('./electricidad-ambientes').AMBIENTES)) {
+      for (const it of a.items) if (it.t === 'toma' && /^(IUG|TUG)\d$/.test(it.c) && !/heladera/i.test(it.tip)) fichas[it.c] = (fichas[it.c] || 0) + 1;
+    }
+    const vivo = circ.replace(/<!--version-original-->[\s\S]*?<!--\/version-original-->/g, '');
+    for (const m of vivo.matchAll(/class="bk" data-c="((?:IUG|TUG)\d)"[^>]*><title>Toma/g)) plano[m[1]] = (plano[m[1]] || 0) + 1;
+    for (const c of new Set([...Object.keys(fichas), ...Object.keys(plano)])) {
+      if ((fichas[c] || 0) !== (plano[c] || 0)) fail('circuitos.html', `el plano tiene ${plano[c] || 0} tomas en ${c} y las fichas ${fichas[c] || 0}`);
+    }
+  }
+  // el total de tomas de "Cantidades por ambiente" de la hoja coincide con las fichas (sin la galería)
+  {
+    let fichas = 0;
+    const AMB = require('./electricidad-ambientes').AMBIENTES;
+    for (const [k, a] of Object.entries(AMB)) if (k !== 'galeria') fichas += a.items.filter((it) => it.t === 'toma').length;
+    const tot = (elec.match(/Total embutido \(sin Galería\)<\/th><th class="c">[^<]*<\/th><th class="c">\d+<\/th><th class="c">(\d+)<\/th>/) || [])[1];
+    if (+tot !== fichas) fail('electricidad.html', `"Cantidades por ambiente" suma ${tot} tomas y las fichas tienen ${fichas}`);
+  }
   // cada luz o ventilador de las fichas tiene su caja en el techo (si se mueve una luz, hay que mover la caja)
   can.lucesSinCaja().forEach((l) => fail('scripts/canalizacion-techo.js', 'luz sin caja en el techo → ' + l));
 }
