@@ -8,6 +8,7 @@ const fs = require('fs');
 const path = require('path');
 const root = path.resolve(__dirname, '..');
 const { AMBIENTES } = require('./electricidad-ambientes');
+const BT = require('./canalizacion-bt');
 
 // ---------- datos ----------
 // Sección exterior aproximada de cada cable (mm²), con aislación: 1,5 mm² ≈ 3,1 mm de diámetro, 2,5 mm² ≈ 3,7 mm.
@@ -28,12 +29,9 @@ const CIRC = {
 const CANOS = [
   { id: 'medidor', nombre: 'Medidor', c: [], hecho: true, sube: false, lleva: 'Cable que viene del medidor (ya está)', va: 'Al medidor, en la línea municipal' },
   { id: 'aire-living-comedor', nombre: 'Aire Living-Comedor', c: ['AC6'], hecho: true, lleva: 'TUE aire 6000 fg. El caño de los aires que ya está hecho sirve para uno de los 3', va: 'Caja del aire, muro norte arriba de la ventana del Living' },
-  { id: 'aire-hab-3', nombre: 'Aire Hab. 3', c: ['AC3'], lleva: 'TUE aire 3000 fg', va: 'Caja del aire, muro oeste de Hab. 3' },
-  { id: 'aire-hab-2-previsto', nombre: 'Aire Hab. 2', c: ['AC2'], lleva: 'TUE aire 3000 fg — cableado y con térmica, listo para enchufar el equipo cuando se compre', va: 'Caja del aire, muro norte de Hab. 2' },
-  { id: 'zona-social', nombre: 'Zona social', c: ['IUG1', 'TUG1'], lleva: 'IUG 1 (luces y tomas de entrada de Living-Comedor, Cocina y pasillo) + TUG 1 (tomas de Living-Comedor)', va: 'Living-Comedor, Cocina y pasillo' },
-  { id: 'zona-privada', nombre: 'Zona privada', c: ['IUG2', 'TUG2', 'IUG4'], lleva: 'IUG 2 (luces y tomas de entrada de las habitaciones) + TUG 2 (tomas de las habitaciones, el pasillo y el secador del Antebaño) + IUG 4 (luces y tomas de entrada de Baño, Antebaño y Lavadero)', va: 'Hab. 1, 2 y 3, Antebaño y Baño' },
-  { id: 'sector-humedo', nombre: 'Cocina y Lavadero', c: ['TUG3', 'LAV'], lleva: 'TUG 3 (tomas de la Cocina, con la heladera) + TUE Lavadero (termotanque y lavarropas). Deja la Cocina en una caja de paso y sigue por el entretecho hasta el Antebaño', va: 'Tomas de la Cocina; el tramo al Lavadero, con la galería', galeria: true },
-  { id: 'fondo-galeria', nombre: 'Fondo (galería)', c: ['IUG3', 'TUG4'], lleva: 'IUG 3 + TUG 4 (tomas del Lavadero y de la galería). Va por adentro hasta el Lavadero y sale por su muro: no va por fuera', va: 'Hoy hasta el muro sur del Antebaño; sigue con la galería', galeria: true },
+  { id: 'zona-social', nombre: 'Zona social', c: ['IUG1', 'TUG1', 'TUG3'], lleva: 'IUG 1 (luces y tomas de entrada de Living-Comedor y Cocina) + TUG 1 (tomas de Living-Comedor) + TUG 3 (tomas de la Cocina, con la heladera)', va: 'Living-Comedor y Cocina' },
+  { id: 'zona-privada', nombre: 'Zona privada', c: ['IUG2', 'TUG2', 'IUG4', 'AC3', 'AC2'], lleva: 'TUE aire 3000 fg de Hab. 3 y de Hab. 2 (cableado y con térmica; comparten la bajada de una toma de cada pared: ya están revocadas) + IUG 2 (luces y tomas de entrada del pasillo y las habitaciones) + TUG 2 (tomas de las habitaciones, el pasillo y el secador del Antebaño) + IUG 4 (luces y tomas de entrada de Baño, Antebaño y Lavadero)', va: 'Hab. 1, 2 y 3, Antebaño y Baño' },
+  { id: 'fondo-galeria', nombre: 'Fondo (galería)', c: ['IUG3', 'TUG4', 'LAV'], lleva: 'IUG 3 + TUG 4 (tomas del Lavadero y de la galería) + TUE Lavadero (termotanque y lavarropas). Va por adentro hasta el Lavadero y sale por su muro: no va por fuera', va: 'Hoy hasta el muro sur del Antebaño; sigue con la galería', galeria: true },
   { id: 'tapia-este', nombre: 'Tapia este', c: ['IUG3'], sube: false, lleva: 'IUG 3 (4 focos bidireccionales). Sale de la caja hacia el este, enterrado o por la tapia', va: 'Tapia este, por afuera (enterrado o por la tapia)' },
   { id: 'reserva', nombre: 'Reserva', c: [], lleva: 'Vacío, con guía', va: 'Hasta el entretecho, con guía' },
 ];
@@ -95,10 +93,11 @@ function puntosDePared() {
 }
 // Agrupa en bajadas: cajas de la misma zona a menos de JUNTAS comparten el caño que baja del entretecho.
 function bajadas(puntos) {
+  // la caja del aire baja sola, salvo las de Hab. 2 y 3: con las paredes revocadas comparte la bajada de la toma que tiene al lado
+  const solo = (q) => q.t === 'aire' && !/^habitacion-[23]$/.test(q.amb);
   const grupos = [];
   for (const p of puntos) {
-    // la caja del aire baja sola: su circuito va en un caño propio desde el tablero
-    const g = p.t === 'aire' ? null : grupos.find((g) => g.zona === p.zona && g.puntos.every((o) => o.t !== 'aire') && g.puntos.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < JUNTAS));
+    const g = solo(p) ? null : grupos.find((g) => g.zona === p.zona && g.puntos.every((o) => !solo(o)) && g.puntos.some((o) => Math.hypot(o.x - p.x, o.y - p.y) < JUNTAS));
     if (g) g.puntos.push(p); else grupos.push({ zona: p.zona, amb: p.amb, puntos: [p] });
   }
   for (const g of grupos) {
@@ -134,6 +133,12 @@ function tablaTablero() {
   }
   return h + '</table></div>';
 }
+// Versión corta para la página: qué caño, a dónde va y de qué diámetro.
+function tablaTableroCorta() {
+  let h = '<div class="tablewrap"><table>\n<tr><th>Caño</th><th>Va a</th><th>Ø</th></tr>\n';
+  for (const k of canos) h += `<tr><td><b>${k.nombre}</b>${k.hecho ? ' <span class="tag ok">ya está</span>' : ''}</td><td>${k.va}</td><td class="c">${k.c.length || !k.hecho ? k.d + ' mm' : '—'}</td></tr>\n`;
+  return h + '</table></div>';
+}
 // La tabla de la hoja del electricista: mismas casillas de siempre, con el diámetro sumado.
 function tablaElectricidad() {
   let h = '<div class="tablewrap"><table class="compacta">\n<tr><th></th><th>Caño (dejarlo antes del fino)</th><th>Lleva</th><th>Ø</th></tr>\n';
@@ -158,19 +163,8 @@ function tablaBajadas(c) {
   }
   return h + '</table></div>';
 }
-function listaGaleria(c) {
-  const pts = c.grupos.filter((g) => g.galeria).flatMap((g) => g.puntos);
-  const porZona = {};
-  for (const p of pts) (porZona[p.zona] = porZona[p.zona] || []).push(p.que);
-  return '<ul>' + Object.entries(porZona).map(([z, l]) => `<li><b>${z}:</b> ${l.length} cajas — ${l.join(' · ')}</li>`).join('') + '</ul>';
-}
-// Una fila de material: k = qué es (para el precio en Cómputo), cant + unidad, o txt cuando no se puede contar.
+// Una fila de material para Cómputo: k = qué es (para el precio), cant + unidad, o txt cuando no se puede contar.
 const fila = (k, nombre, cant, unidad, nota, txt) => ({ k, nombre, cant, unidad, nota: nota || '', txt });
-function tablaMateriales(filas) {
-  let h = '<div class="tablewrap"><table>\n<tr><th>Material</th><th>Cantidad</th><th>Cómo sale</th></tr>\n';
-  for (const f of filas) h += `<tr><td>${f.nombre}</td><td class="c"><b>${f.txt || f.cant + (f.unidad ? ' ' + f.unidad : '')}</b></td><td>${f.nota}</td></tr>\n`;
-  return h + '</table></div>';
-}
 function filasEtapa1(c) {
   const conRep = (n) => Math.ceil(n * 1.1);
   const mBaj = c.metrosBajada * (1 + DESPERDICIO);
@@ -186,18 +180,37 @@ function filasEtapa1(c) {
     filas.push(fila('cano' + d, `Caño de ${d} mm para los caños del tablero`, Math.ceil((n * SUBIDA_TABLERO) / 3), 'barras de 3 m', `${n} caños × ≈ ${coma(SUBIDA_TABLERO, 1)} m, desde el tablero hasta el entretecho. Después siguen por el techo`));
     filas.push(fila('conector' + d, `Conector caño-caja de ${d} mm (en el tablero)`, n, ''));
   }
+  const bt = BT.modelo();
+  const bt25 = bt.tramos.filter((t) => t.d === 25).reduce((x, t) => x + t.n * t.pared, 0);
+  const bt20 = bt.tramos.filter((t) => t.d === 20).reduce((x, t) => x + t.pared, 0);
+  const btCaja = (k) => [bt.nodo, ...bt.puntos].filter((p) => p.caja === k && !p.galeria).length;
+  filas.push(fila('cano25', 'Baja tensión: caño de 25 mm, bajada del router al techo', Math.ceil((bt25 * (1 + DESPERDICIO)) / 3), 'barras de 3 m', `≈ ${coma(bt25, 1)} m. Separados de los caños de 220 V`));
+  filas.push(fila('cano20', 'Baja tensión: caño de 20 mm en las paredes', Math.ceil((bt20 * (1 + DESPERDICIO)) / 3), 'barras de 3 m', `≈ ${coma(bt20, 1)} m: bajadas a cada punto, pase del portero y punta a la visera`));
+  filas.push(fila('caja10', 'Baja tensión: caja de 10×10 (router y entrada del proveedor)', btCaja('caja10'), ''));
+  filas.push(fila('cajaRect', 'Baja tensión: caja de 5×10 (red de las TV y portero)', btCaja('cajaRect'), ''));
+  filas.push(fila('guia', 'Alambre guía', 1, 'rollo', 'Para dejar en todos los caños de baja tensión'));
   filas.push(fila('adhesivo', 'Adhesivo para PVC 125 cc', 1, '', 'Para las uniones de las bajadas y del tablero'));
   filas.push(fila(null, 'Caño para la tapia este', null, '', 'Sale del tablero hacia el este, enterrado o por la tapia', 'medir en obra'));
   filas.push(fila(null, 'Frente norte: caja exterior del aplique + caño embutido por afuera', null, '', 'Desde el caño que ya salió sobre el dintel. Ver más abajo', '1 caja + medir'));
   return filas;
 }
-const materiales = (c) => tablaMateriales(filasEtapa1(c));
 
 // ---------- techo ----------
 const COLOR = { social: '#1e88e5', privada: '#e8710a', cocina: '#00897b', fondo: '#8d6e63', aire: '#6a1b9a', tablero: '#546e7a' };
-const NOMBRE_RED = { social: 'Zona social', privada: 'Zona privada', cocina: 'Cocina y Lavadero', fondo: 'Fondo (galería)', aire: 'Aires', tablero: 'Directo del tablero' };
+const NOMBRE_RED = { social: 'Zona social', privada: 'Zona privada', fondo: 'Fondo (galería)', aire: 'Aires', tablero: 'Directo del tablero' };
 const lleva = (cs) => cs.map((c) => CIRC[c][0]).join(' + ');
 // Ambientes de la casa leídos del plano general (32 px por metro; rincón sureste del Comedor en x 236, y 517,6).
+// Muros y aberturas de la casa, del mismo modelo que usa el recorrido 3D (generado desde plano-general.html).
+// Ese modelo usa metros del lote: el muro este de la casa está en x 4,5 y el muro sur en z 13,3.
+function planta() {
+  const ctx = { window: {} };
+  require('vm').runInNewContext(fs.readFileSync(path.join(root, 'recorrido-3d-datos.js'), 'utf8'), ctx);
+  const P = ctx.window.PLANO3D, X0 = 4.5, Z0 = 13.3;
+  const muros = P.muros.filter((m) => m.casa).map((m) => ({ x0: m.x0 - X0, y0: m.z0 - Z0, x1: m.x1 - X0, y1: m.z1 - Z0, galeria: m.etapa === 'galeria' }));
+  const aberturas = P.aberturas.filter((a) => a.cx - X0 > -0.5 && a.cx - X0 < 10.5 && a.cz - Z0 > -2.5 && a.cz - Z0 < 8)
+    .map((a) => ({ ...a, x: a.cx - X0, y: a.cz - Z0, hoja: a.hoja && { hx: a.hoja.hx - X0, hy: a.hoja.hz - Z0, ex: a.hoja.ex - X0, ey: a.hoja.ez - Z0 } }));
+  return { muros, aberturas };
+}
 function ambientes() {
   const html = fs.readFileSync(path.join(root, 'plano-general.html'), 'utf8');
   const m = (v, o) => (+v - o) / 32;
@@ -214,11 +227,24 @@ function planoTecho(c) {
   const linea = (pts) => pts.map((p) => X(p[0]) + ',' + Y(p[1])).join(' ');
   const { rects, nombres } = ambientes();
   let g = '';
-  for (const r of rects) g += `<rect x="${X(r.x)}" y="${Y(r.y)}" width="${+(r.w * S).toFixed(1)}" height="${+(r.h * S).toFixed(1)}" class="${r.pas ? 'ct-pas' : 'ct-amb'}"${r.y < 0 ? ' stroke-dasharray="6 4"' : ''}/>`;
+  for (const r of rects) g += `<rect x="${X(r.x)}" y="${Y(r.y)}" width="${+(r.w * S).toFixed(1)}" height="${+(r.h * S).toFixed(1)}" class="${r.pas ? 'ct-pas' : 'ct-amb'}"/>`;
+  // muros reales (con su espesor) y aberturas: puertas con su hoja, ventanas en azul
+  const pl = planta();
+  for (const m of pl.muros) g += `<rect x="${X(Math.min(m.x0, m.x1))}" y="${Y(Math.min(m.y0, m.y1))}" width="${+(Math.abs(m.x1 - m.x0) * S).toFixed(1)}" height="${+(Math.abs(m.y1 - m.y0) * S).toFixed(1)}" class="ct-muro${m.galeria ? ' ct-muro-gal' : ''}"/>`;
+  for (const a of pl.aberturas) {
+    const h = a.ancho / 2, gal = a.etapa === 'galeria' ? ' ct-muro-gal' : '';
+    const [x1, y1, x2, y2] = a.eje === 'x' ? [a.x - h, a.y, a.x + h, a.y] : [a.x, a.y - h, a.x, a.y + h];
+    if (a.tipo === 'ventana' || a.tipo === 'corrediza') g += `<line x1="${X(x1)}" y1="${Y(y1)}" x2="${X(x2)}" y2="${Y(y2)}" class="ct-vent${gal}"><title>${a.etiqueta}</title></line>`;
+    else if (a.hoja) {
+      const r = Math.hypot(a.hoja.ex - a.hoja.hx, a.hoja.ey - a.hoja.hy) * S;
+      const [ox, oy] = a.eje === 'x' ? [2 * a.x - a.hoja.hx, a.y] : [a.x, 2 * a.y - a.hoja.hy];
+      g += `<path d="M ${X(a.hoja.hx)} ${Y(a.hoja.hy)} L ${X(a.hoja.ex)} ${Y(a.hoja.ey)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${((a.hoja.ex - a.hoja.hx) * (oy - a.hoja.hy) - (a.hoja.ey - a.hoja.hy) * (ox - a.hoja.hx)) > 0 ? 1 : 0} ${X(ox)} ${Y(oy)}" class="ct-puerta${gal}"><title>${a.etiqueta}</title></path>`;
+    }
+  }
   for (const t of nombres) {
     // el nombre va en el rincón suroeste del ambiente, para no tapar las cajas del centro ni las de paso
     const r = rects.find((r) => t.x > r.x && t.x < r.x + r.w && t.y > r.y && t.y < r.y + r.h);
-    if (r) g += `<text x="${X(r.x + r.w) - 5}" y="${Y(r.y) + 13}" class="ct-nom">${t.n}</text>`;
+    if (r) g += `<text x="${X(r.x + r.w) - 9}" y="${Y(r.y) + 20}" class="ct-nom">${t.n}</text>`;
   }
   g += `<text x="${X(8.75)}" y="${Y(-1) + 14}" class="ct-nota">se hace con la galería</text>`;
   for (const a of T.alimentaciones) g += `<polyline points="${linea(a.pts)}" class="ct-al" style="stroke:${COLOR[a.red]}"/>`;
@@ -229,13 +255,19 @@ function planoTecho(c) {
     const x = X(k.x), y = Y(k.y), tip = `<title>${k.id} — ${k.nombre}: ${lleva([...k.circ]) || 'solo paso'}</title>`;
     if (k.t === 'paso') g += `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" class="ct-paso">${tip}</rect>`;
     else g += `<circle cx="${x}" cy="${y}" r="${k.t === 'vent' ? 9 : 6.5}" class="ct-oct${k.t === 'vent' ? ' ct-vent' : ''}">${tip}</circle>`;
-    g += `<text x="${x + 10}" y="${y - 8}" class="ct-id">${k.id}</text>`;
+    if (k.corto) g += `<text x="${x + 10}" y="${y - 8}" class="ct-id">${k.corto}</text>`;
+  }
+  { // baja tensión
+    const bt = BT.modelo();
+    for (const t of bt.tramos) if (t.pts.length) g += `<polyline points="${linea(t.pts)}" class="ct-bt"><title>Baja tensión: ${t.lleva}</title></polyline>`;
+    for (const p of [bt.nodo, ...bt.puntos]) g += `<rect x="${X(p.x) - 3.5}" y="${Y(p.y) - 3.5}" width="7" height="7" class="ct-btp" transform="rotate(45 ${X(p.x)} ${Y(p.y)})"><title>${p.id} — ${p.nombre}</title></rect>`;
+    g += `<rect x="${X(bt.paso.x) - 7}" y="${Y(bt.paso.y) - 7}" width="14" height="14" class="ct-paso ct-btpaso"><title>${bt.paso.nombre}</title></rect><text x="${X(bt.paso.x) - 9}" y="${Y(bt.paso.y) - 9}" class="ct-id" text-anchor="end">Paso baja tensión</text><text x="${X(bt.nodo.x) + 8}" y="${Y(bt.nodo.y) + 4}" class="ct-id">Router</text>`;
   }
   g += `<rect x="${X(0.05)}" y="${Y(7.35)}" width="${0.4 * S}" height="${0.3 * S}" class="ct-tab"><title>Tablero general</title></rect><text x="${X(0.05)}" y="${Y(7.95)}" class="ct-id">Tablero</text>`;
   const w = X(10.4), h = Y(8.05);
   const ley = Object.entries(NOMBRE_RED).map(([r, n]) => `<span><i style="background:${COLOR[r]}"></i>${n}</span>`).join('');
   return `<div class="ct-wrap"><svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Caños del techo sobre la planta">${g}</svg></div>
-<div class="ct-ley">${ley}<span><i class="g"></i>Troncal (grueso), ramal (fino), hasta la bajada (punteado)</span><span><b class="o"></b>Caja octogonal · doble: ventilador</span><span><b class="p"></b>Caja de paso</span></div>`;
+<div class="ct-ley">${ley}<span><i class="g"></i>Troncal (grueso), ramal (fino), hasta la bajada (punteado)</span><span><b class="o"></b>Caja octogonal · doble: ventilador</span><span><b class="p"></b>Caja de paso</span><span><i class="bt"></i>Baja tensión (punteado oscuro)</span></div>`;
 }
 function tramos(c) {
   const T = c.techo;
@@ -258,9 +290,9 @@ function tablaTramos(c) {
   return h + '</table></div>';
 }
 function tablaCajas(c) {
-  const TIPO_CAJA = { luz: 'Octogonal', vent: 'Octogonal + gancho para ventilador', paso: 'Caja de paso con tapa de registro' };
+  const TIPO_CAJA = { luz: 'Octogonal', vent: 'Octogonal + gancho para ventilador (solo recibe su caño)', paso: 'Caja de paso con tapa de registro' };
   let h = '<div class="tablewrap"><table>\n<tr><th>Caja</th><th>Qué es</th><th>Tipo</th><th>Posición</th><th>Pasan</th></tr>\n';
-  for (const k of c.techo.cajas) h += `<tr><td class="num">${k.id}</td><td>${k.nombre}</td><td>${TIPO_CAJA[k.t]}</td><td class="c">${coma(k.x)} · ${coma(k.y)}</td><td>${lleva([...k.circ]) || '<span class="mut">— (sigue con la galería)</span>'}</td></tr>\n`;
+  for (const k of c.techo.cajas) h += `<tr><td class="num">${k.id}</td><td>${k.nombre}</td><td>${k.chica ? 'Octogonal con tapa ciega, a la vista' : TIPO_CAJA[k.t]}</td><td class="c">${coma(k.x)} · ${coma(k.y)}</td><td>${lleva([...k.circ]) || '<span class="mut">— (sigue con la galería)</span>'}</td></tr>\n`;
   return h + '</table></div>';
 }
 function filasTecho(c) {
@@ -275,7 +307,8 @@ function filasTecho(c) {
   const conectores = {};
   for (const f of fs_) conectores[f.d] = (conectores[f.d] || 0) + f.conectores;
   for (const a of al) conectores[a.d] = (conectores[a.d] || 0) + 1;
-  const n = (t) => T.cajas.filter((k) => k.t === t).length;
+  const n = (t) => T.cajas.filter((k) => k.t === t && !k.chica).length;
+  const chicas = T.cajas.filter((k) => k.chica).length; // cajas de paso chicas: octogonales con tapa ciega
   // cable: troncales (con la subida del tablero), ramales, tramos a las bajadas y bajadas
   const cable = { 1.5: 0, 2.5: 0 };
   const sumar = (cs, m) => cs.forEach((x) => { cable[CIRC[x][1]] += 3 * m; });
@@ -309,10 +342,20 @@ function filasTecho(c) {
   filas.push(fila('curva20', 'Curva de 90°', curvas, '', 'Una por cada cambio de dirección; casi todas de 20 mm'));
   filas.push(fila('union', 'Unión (cupla)', uniones, '', `Entre barras, al empalmar con cada bajada, y ${dil} de dilatación (una cada ≈ 6 m, sin pegar)`));
   for (const d of Object.keys(conectores).sort()) filas.push(fila('conector' + d, `Conector caño-caja de ${d} mm`, conectores[d], ''));
+  {
+    const bt = BT.modelo();
+    const techo = { 20: 0, 25: 0 };
+    for (const t of bt.tramos) techo[t.d] += t.n * t.techo;
+    const curvasBt = bt.tramos.reduce((x, t) => x + t.n * (1 + Math.max(0, t.pts.length - 2)), 0);
+    filas.push(fila('cano20', 'Baja tensión: caño de 20 mm por el techo', Math.ceil(((techo[20] + techo[25]) * (1 + DESPERDICIO)) / 3), 'barras de 3 m', `≈ ${Math.round(techo[20] + techo[25])} m, desde la caja de paso a cada punto`));
+    filas.push(fila('curva20', 'Baja tensión: curvas de 90° (abiertas)', curvasBt, '', 'Como máximo 2 entre caja y caja, para que pase el cable de red'));
+    filas.push(fila('conector20', 'Baja tensión: conectores caño-caja', 2 * bt.tramos.filter((t) => t.techo > 0).length, ''));
+    filas.push(fila('paso', 'Baja tensión: caja de paso del techo, con tapa de registro', 1, '', 'Sobre el mueble de TV del Living'));
+  }
   filas.push(fila('adhesivo', 'Adhesivo para PVC 125 cc', 2, ''));
-  filas.push(fila('octogonal', 'Caja octogonal', n('luz') + n('vent') + 1, '', `${n('luz') + n('vent')} + 1 de repuesto`));
+  filas.push(fila('octogonal', 'Caja octogonal', n('luz') + n('vent') + chicas + 1, '', `${n('luz') + n('vent')} de luces y ventiladores + ${chicas} de paso con tapa ciega + 1 de repuesto`));
   filas.push(fila('gancho', 'Gancho o soporte de ventilador a la estructura del techo', n('vent'), '', 'Comedor, Living y Hab. 3. El peso no va a la caja ni al Durlock'));
-  filas.push(fila('paso', 'Caja de paso con tapa, para dejar registro en el cielorraso', n('paso'), '', 'La del pasillo grande (≈ 20×20); las 2 del Antebaño estancas (siguen con la galería)'));
+  filas.push(fila('paso', 'Caja de paso con tapa, para dejar registro en el cielorraso', n('paso'), '', 'Las de la zona privada (Hab. 2 y pasillo, ≈ 20×20), la de la Cocina y las 2 del Antebaño, estancas (siguen con la galería)'));
   filas.push(fila('fijacion', 'Fijación de cada caja a la estructura del Durlock (travesaño de perfil)', T.cajas.length, '', 'No colgarlas con varillas de largo fijo: el techo es inclinado'));
   filas.push(fila('corrugado', 'Corrugado de 20 mm para los spots y la tira LED de la Cocina', 6, 'm', 'Desde K1 hasta cada spot y la tira', '≈ 6 m'));
   filas.push(fila('abrazadera', 'Abrazadera para caño de 20/25 mm', Math.ceil(total), '', 'Una cada ≈ 1 m, con un poco de juego para la dilatación'));
@@ -323,7 +366,30 @@ function filasTecho(c) {
   }
   return filas;
 }
-const materialesTecho = (c) => tablaMateriales(filasTecho(c));
+
+// ---------- baja tensión: tablas ----------
+function tablaBTPuntos() {
+  const bt = BT.modelo();
+  let h = '<div class="tablewrap"><table>\n<tr><th>Punto</th><th>Dónde</th><th>Altura</th><th>Caja</th></tr>\n';
+  const caja = { caja10: '10×10', cajaRect: '5×10' };
+  for (const p of [bt.nodo, ...bt.puntos]) h += `<tr><td>${p.nombre}</td><td>${p.donde}</td><td class="c">${p.h === 2.7 ? 'entretecho' : coma(p.h) + ' m'}</td><td class="c">${caja[p.caja] || 'punta de caño'}${p.ext ? ' (exterior)' : ''}</td></tr>\n`;
+  if (bt.portero) h += `<tr><td>${bt.portero.nombre}</td><td>${bt.portero.donde}</td><td class="c">enterrado</td><td class="c">medir en obra</td></tr>\n`;
+  h += '</table></div>\n';
+  return h;
+}
+function tablaBTCanos() {
+  const bt = BT.modelo();
+  let h = '<div class="tablewrap"><table>\n<tr><th>Caño</th><th>Lleva</th><th>Ø</th><th>Pared</th><th>Techo</th></tr>\n';
+  for (const t of bt.tramos) h += `<tr><td>${t.de} → ${t.a}${t.n > 1 ? ' (' + t.n + ' caños)' : ''}</td><td>${t.lleva}</td><td class="c">${t.d} mm</td><td class="c">${coma(t.n * t.pared, 1)} m</td><td class="c">${t.techo ? coma(t.n * t.techo, 1) + ' m' : '—'}</td></tr>\n`;
+  return h + '</table></div>';
+}
+// la sección para marcar en obra de la hoja del electricista
+function tablaBTHoja() {
+  const bt = BT.modelo();
+  let h = '<div class="tablewrap"><table>\n<tr><th></th><th>Qué</th><th>Cant.</th><th>Dónde</th><th>Altura</th><th>Circuito</th></tr>\n';
+  for (const p of [bt.nodo, ...bt.puntos, bt.portero].filter(Boolean)) h += `<tr><td class="ck" data-id="bt-${p.id.toLowerCase()}"></td><td>${p.nombre}</td><td class="num">1</td><td>${p.donde}</td><td class="c">${p.h == null ? '—' : p.h === 2.7 ? 'entretecho' : coma(p.h)}</td><td>Baja tensión</td></tr>\n`;
+  return h + '</table></div>';
+}
 
 // ---------- precios para Cómputo ----------
 // Precio unitario de referencia (pesos, consultado en diciembre de 2026). 0 = sin precio confiable: no suma al total.
@@ -331,10 +397,12 @@ const materialesTecho = (c) => tablaMateriales(filasTecho(c));
 const PRECIOS = {
   cano20: ['Caño PVC 20 mm (3/4″) × 3 m', 'barras', 2400, 'Easy: tubo semipesado Genrod'],
   cano25: ['Caño PVC 25 mm (1″) × 3 m', 'barras', 4000, 'Easy: tubo semipesado Genrod'],
+  cano32: ['Caño PVC 32 mm (1 1/4″) × 3 m', 'barras', 0, 'a confirmar: precio no relevado'],
   curva20: ['Curva PVC de 90°', 'un.', 850, 'Easy, según la lista del electricista'],
   union: ['Unión (cupla) PVC', 'un.', 400, 'estimado del electricista'],
   conector20: ['Conector caño-caja 20 mm', 'un.', 400, 'Easy: $2.000 el pack de 5, según la lista del electricista'],
   conector25: ['Conector caño-caja 25 mm', 'un.', 0, 'sin precio'],
+  conector32: ['Conector caño-caja 32 mm', 'un.', 0, 'sin precio'],
   adhesivo: ['Adhesivo para PVC 125 cc', 'latas', 10150, 'Easy (Amanco), según la lista del electricista'],
   cajaRect: ['Caja rectangular de embutir 5×10', 'un.', 500, 'Easy: Genrod 10×5×5'],
   caja10: ['Caja cuadrada de embutir 10×10', 'un.', 0, 'sin precio'],
@@ -345,6 +413,7 @@ const PRECIOS = {
   corrugado: ['Corrugado 20 mm', 'm', 0, 'sin precio'],
   abrazadera: ['Abrazadera para caño', 'un.', 350, 'estimado del electricista'],
   tornillo: ['Tornillo autoperforante', 'un.', 50, 'estimado del electricista'],
+  guia: ['Alambre guía (rollo)', 'rollos', 4000, 'estimado del electricista'],
   cable15: ['Cable unipolar 1,5 mm², rollo de 100 m', 'rollos', 74995, 'Easy: Prysmian Pirastic'],
   cable25: ['Cable unipolar 2,5 mm², rollo de 100 m', 'rollos', 118995, 'Easy: Prysmian Pirastic'],
 };
@@ -402,19 +471,18 @@ function reemplazar(html, marca, contenido) {
 }
 function construirPagina(html) {
   const c = cuentas();
-  let out = reemplazar(html, 'GEN:tablero', tablaTablero());
-  out = reemplazar(out, 'GEN:bajadas', tablaBajadas(c));
-  out = reemplazar(out, 'GEN:materiales', materiales(c));
-  out = reemplazar(out, 'GEN:galeria', listaGaleria(c));
-  out = reemplazar(out, 'GEN:techo-plano', planoTecho(c));
+  let out = reemplazar(html, 'GEN:techo-plano', planoTecho(c));
+  out = reemplazar(out, 'GEN:tablero', tablaTableroCorta());
+  out = reemplazar(out, 'GEN:bt', tablaBTPuntos());
+  out = reemplazar(out, 'GEN:detalle-tablero', tablaTablero());
   out = reemplazar(out, 'GEN:techo-tramos', tablaTramos(c));
   out = reemplazar(out, 'GEN:techo-cajas', tablaCajas(c));
-  out = reemplazar(out, 'GEN:techo-materiales', materialesTecho(c));
-  out = reemplazar(out, 'GEN:resumen', `<b>${c.cajas} cajas</b> en las paredes, <b>${c.ahora.length} bajadas</b> (≈ ${Math.round(c.metrosBajada)} m de caño) y <b>${c.faltan.length} caños</b> que faltan subir desde el tablero.`);
+  out = reemplazar(out, 'GEN:bajadas', tablaBajadas(c));
+  out = reemplazar(out, 'GEN:bt-canos', tablaBTCanos());
   return out;
 }
 function construirElectricidad(html) {
-  return reemplazar(html, 'GEN:canos', tablaElectricidad());
+  return reemplazar(reemplazar(html, 'GEN:canos', tablaElectricidad()), 'GEN:bt-hoja', tablaBTHoja());
 }
 
 // Luces y ventiladores de las fichas que no tienen caja en el techo a menos de 30 cm (los spots de la mesada y la tira

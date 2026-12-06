@@ -149,6 +149,12 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOrigin
   can.lucesSinCaja().forEach((l) => fail('scripts/canalizacion-techo.js', 'luz sin caja en el techo → ' + l));
 }
 
+// ---------- unifilar de Circuitos ----------
+{
+  const circ = read('circuitos.html');
+  if (require('./unifilar').construir(circ) !== circ) fail('circuitos.html', 'el esquema unifilar quedó desactualizado: correr node scripts/unifilar.js');
+}
+
 // ---------- 3D ----------
 {
   // el recorrido 3D se arma desde la planta: si cambió plano-general.html hay que regenerar los datos

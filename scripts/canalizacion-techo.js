@@ -2,6 +2,8 @@
 // (x desde el muro este, y desde el muro sur; norte hacia abajo y este a la izquierda, como el plano general).
 // Lo usa scripts/canalizacion.js. Base: el plano de techos del electricista, corregido con el plano general.
 // Qué circuitos lleva cada ramal no se escribe a mano: sale de lo que cuelga de él (luces de las cajas y bajadas a las paredes).
+// Reglas: los troncales terminan en cajas de paso, no en luces; los ventiladores reciben un solo caño (su gancho y el
+// florón no dejan lugar para empalmes); cada bajada toma corriente de la caja más cercana de su circuito.
 
 const TABLERO = [0.25, 7.6];
 
@@ -10,19 +12,22 @@ const TABLERO = [0.25, 7.6];
 // c: circuito de la luz de la caja. via: puntos intermedios del ramal desde el padre (si no, va en L: primero en x, después en y).
 const CAJAS = [
   // zona social (IUG 1 + TUG 1 + heladera)
-  { id: 'L3', nombre: 'Ventilador del Living', t: 'vent', red: 'social', x: 1.75, y: 5.55, c: 'IUG1' },
-  { id: 'L2', nombre: 'Luz del medio (Living-Comedor)', t: 'luz', red: 'social', x: 1.75, y: 3.55, c: 'IUG1', padre: 'L3' },
+  { id: 'CS', corto: 'Paso Living', nombre: 'Caja de paso de la zona social (octogonal con tapa ciega)', t: 'paso', chica: true, red: 'social', x: 1.0, y: 6.3 },
+  { id: 'L3', nombre: 'Ventilador del Living', t: 'vent', red: 'social', x: 1.75, y: 5.55, c: 'IUG1', padre: 'CS' },
+  { id: 'L2', nombre: 'Luz del medio (Living-Comedor)', t: 'luz', red: 'social', x: 1.75, y: 3.55, c: 'IUG1', padre: 'CS', via: [[1.75, 6.3]] },
   { id: 'L1', nombre: 'Ventilador del Comedor', t: 'vent', red: 'social', x: 1.75, y: 1.5, c: 'IUG1', padre: 'L2' },
-  { id: 'P1', nombre: 'Luz del pasillo (este)', t: 'luz', red: 'social', x: 4.75, y: 3.6, c: 'IUG1', padre: 'L2' },
-  { id: 'K1', nombre: 'Luz central de la Cocina (de acá salen los spots y la tira LED)', t: 'luz', red: 'social', x: 4.5, y: 1.5, c: 'IUG1', padre: 'P1', via: [[4.75, 1.5]] },
-  { id: 'P2', nombre: 'Luz del pasillo (oeste)', t: 'luz', red: 'social', x: 7.25, y: 3.6, c: 'IUG1', padre: 'P1' },
-  { id: 'P3', nombre: 'Luz del recodo', t: 'luz', red: 'social', x: 8.0, y: 2.2, c: 'IUG1', padre: 'P2', via: [[8.0, 3.6]] },
+  { id: 'P1', nombre: 'Luz del pasillo (este)', t: 'luz', red: 'privada', x: 4.75, y: 3.6, c: 'IUG2', padre: 'G' },
+  { id: 'K1', nombre: 'Luz central de la Cocina (de acá salen los spots y la tira LED)', t: 'luz', red: 'social', x: 4.5, y: 1.5, c: 'IUG1', padre: 'L2', via: [[4.5, 3.55]] },
+  { id: 'P2', nombre: 'Luz del pasillo (oeste)', t: 'luz', red: 'privada', x: 7.25, y: 3.6, c: 'IUG2', padre: 'G' },
+  { id: 'P3', nombre: 'Luz del recodo', t: 'luz', red: 'privada', x: 8.0, y: 2.2, c: 'IUG2', padre: 'P2', via: [[8.0, 3.6]] },
   // zona privada (IUG 2 + TUG 2)
-  { id: 'G', nombre: 'Caja de paso grande del pasillo', t: 'paso', red: 'privada', x: 6.0, y: 3.75 },
+  { id: 'GH', corto: 'Paso Hab. 2', nombre: 'Caja de paso de la zona privada (techo de Hab. 2)', t: 'paso', red: 'privada', x: 5.0, y: 6.4 },
+  { id: 'G', corto: 'Paso pasillo', nombre: 'Caja de paso del pasillo', t: 'paso', red: 'privada', x: 6.0, y: 3.75, padre: 'GH', via: [[5.0, 3.75]] },
   { id: 'H1', nombre: 'Spot Hab. 1 (norte)', t: 'luz', red: 'privada', x: 6.5, y: 2.25, c: 'IUG2', padre: 'G', via: [[6.5, 3.75]] },
   { id: 'H1b', nombre: 'Spot Hab. 1 (sur)', t: 'luz', red: 'privada', x: 6.5, y: 0.75, c: 'IUG2', padre: 'H1' },
-  { id: 'H2', nombre: 'Luz de Hab. 2', t: 'luz', red: 'privada', x: 5.0, y: 6.1, c: 'IUG2', padre: 'G', via: [[6.0, 4.6], [5.0, 4.6]] },
-  { id: 'H3', nombre: 'Ventilador de Hab. 3', t: 'vent', red: 'privada', x: 8.25, y: 6.2, c: 'IUG2', padre: 'G', via: [[6.0, 4.6], [8.25, 4.6]] },
+  { id: 'H2', nombre: 'Luz de Hab. 2', t: 'luz', red: 'privada', x: 5.0, y: 6.1, c: 'IUG2', padre: 'GH' },
+  { id: 'PH3', corto: 'Paso Hab. 3', nombre: 'Caja de paso junto al ventilador de Hab. 3 (octogonal con tapa ciega)', t: 'paso', chica: true, red: 'privada', x: 8.25, y: 5.7, padre: 'GH', via: [[8.25, 6.4]] },
+  { id: 'H3', nombre: 'Ventilador de Hab. 3', t: 'vent', red: 'privada', x: 8.25, y: 6.2, c: 'IUG2', padre: 'PH3' },
   { id: 'B1', nombre: 'Luz del Baño, zona inodoro (IP44)', t: 'luz', red: 'privada', x: 9.25, y: 2.72, c: 'IUG4', padre: 'G', via: [[8.3, 3.75], [8.3, 2.72]] },
   { id: 'B2', nombre: 'Luz del Baño, ducha (IP65)', t: 'luz', red: 'privada', x: 9.25, y: 3.8, c: 'IUG4', padre: 'B1' },
   { id: 'B3', nombre: 'Luz del Baño, espejo', t: 'luz', red: 'privada', x: 9.8, y: 1.76, c: 'IUG4', padre: 'B1', via: [[9.25, 1.76]] },
@@ -30,28 +35,25 @@ const CAJAS = [
   { id: 'A2', nombre: 'Luz del espejo del Antebaño', t: 'luz', red: 'privada', x: 9.72, y: 0.72, c: 'IUG4', padre: 'A1' },
   // Cocina y Lavadero: reparte las tomas de la Cocina en C y sigue al muro sur del Antebaño. Fondo: llega al Antebaño.
   // sigue: circuitos que pasan por la caja hacia la etapa de la galería (todavía sin bocas).
-  { id: 'C', nombre: 'Caja de paso de las tomas de la Cocina', t: 'paso', red: 'cocina', x: 5.3, y: 2.6 },
-  { id: 'S1', nombre: 'Caja de paso del Lavadero (muro sur del Antebaño)', t: 'paso', red: 'cocina', x: 7.8, y: 0.15, padre: 'C', via: [[7.8, 2.6]], sigue: ['LAV'] },
-  { id: 'S2', nombre: 'Caja de paso del fondo (muro sur del Antebaño)', t: 'paso', red: 'fondo', x: 8.2, y: 0.15, sigue: ['IUG3', 'TUG4'] },
+  { id: 'C', corto: 'Paso Cocina', nombre: 'Caja de paso de las tomas de la Cocina (a 0,45 m del muro oeste, fuera de la alacena)', t: 'paso', red: 'social', x: 5.05, y: 1.3, padre: 'K1' },
+  { id: 'S2', nombre: 'Caja de paso del fondo (muro sur del Antebaño)', t: 'paso', red: 'fondo', x: 8.2, y: 0.15, sigue: ['IUG3', 'TUG4', 'LAV'] },
 ];
 
 // Troncales: del tablero a la primera caja de cada red (o a la caja del aire, que está en la pared).
 // El tramo que sube desde el tablero hasta el entretecho está en la etapa 1; acá va lo horizontal.
 const TRONCALES = [
-  { cano: 'zona-social', red: 'social', a: 'L3', pts: [TABLERO, [0.4, 7.6], [0.4, 5.55], [1.75, 5.55]] },
-  { cano: 'zona-privada', red: 'privada', a: 'G', pts: [TABLERO, [0.5, 7.6], [0.5, 3.75], [6.0, 3.75]] },
-  { cano: 'sector-humedo', red: 'cocina', a: 'C', pts: [TABLERO, [0.6, 7.6], [0.6, 3.9], [5.3, 3.9], [5.3, 2.6]] },
+  { cano: 'zona-social', red: 'social', a: 'CS', pts: [TABLERO, [0.4, 7.6], [0.4, 6.3], [1.0, 6.3]] },
+  { cano: 'zona-privada', red: 'privada', a: 'GH', pts: [TABLERO, [0.5, 7.6], [0.5, 6.4], [5.0, 6.4]] },
   { cano: 'fondo-galeria', red: 'fondo', a: 'S2', pts: [TABLERO, [0.7, 7.6], [0.7, 4.0], [8.2, 4.0], [8.2, 0.15]] },
   { cano: 'aire-living-comedor', red: 'aire', a: 'aire Living', pts: [TABLERO, [0.25, 7.5], [1.25, 7.5], [1.25, 7.6]] },
-  { cano: 'aire-hab-2-previsto', red: 'aire', a: 'aire Hab. 2', pts: [TABLERO, [0.3, 7.45], [5.0, 7.45], [5.0, 7.6]] },
-  { cano: 'aire-hab-3', red: 'aire', a: 'aire Hab. 3', pts: [TABLERO, [0.35, 7.4], [9.71, 7.4], [9.71, 5.7]] },
 ];
 
 // A qué red va cada circuito de una caja de pared. IUG 3 (botón de la tapia y el frente) sale directo del tablero.
-const RED = { IUG1: 'social', TUG1: 'social', IUG2: 'privada', IUG4: 'privada', TUG2: 'privada', TUG3: 'cocina', TUG4: 'fondo', IUG3: 'tablero' };
+const RED = { IUG1: 'social', TUG1: 'social', IUG2: 'privada', IUG4: 'privada', TUG2: 'privada', TUG3: 'social', AC3: 'privada', AC2: 'privada', TUG4: 'fondo', IUG3: 'tablero' };
 function circuitosDe(p) {
   const out = [];
   for (const m of p.circ.matchAll(/(IUG|TUG) (\d)/g)) out.push(m[1] + m[2]);
+  if (p.t === 'aire' && /^habitacion-[23]$/.test(p.amb)) out.push(p.amb === 'habitacion-3' ? 'AC3' : 'AC2');
   return out;
 }
 
@@ -84,7 +86,10 @@ function modelo(grupos) {
     for (const [red, cs] of Object.entries(porRed)) {
       let desde;
       if (red === 'tablero') desde = { id: 'Tablero', x: TABLERO[0], y: TABLERO[1] };
-      else desde = cajas.filter((k) => k.red === red).sort((a, b) => Math.hypot(a.x - top[0], a.y - top[1]) - Math.hypot(b.x - top[0], b.y - top[1]))[0];
+      else {
+        const iug = [...cs].find((x) => /^IUG/.test(x));
+        desde = cajas.filter((k) => k.red === red && k.t !== 'vent' && (!iug || k.c === iug || k.t === 'paso')).sort((a, b) => Math.hypot(a.x - top[0], a.y - top[1]) - Math.hypot(b.x - top[0], b.y - top[1]))[0];
+      }
       const pts = enL([desde.x, desde.y], top);
       const al = { grupo: g, desde: desde.id, red, circ: [...cs], pts, m: largo(pts) };
       alimentaciones.push(al);

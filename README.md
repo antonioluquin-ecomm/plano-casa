@@ -26,7 +26,7 @@ Cada decisión se escribe en un solo lugar y las otras hojas la enlazan o la rep
 
 - Alturas, niveles, muros y techo: `instructivo-obra-gruesa.html`
 - Aberturas: tabla del `plano-general.html`
-- Electricidad: criterios en `instructivo-electrica.html`, posiciones en `electricidad.html`, esquema en `circuitos.html`, caños, cajas y bajadas en `canalizacion.html` (se arma con `node scripts/canalizacion.js`)
+- Electricidad: criterios en `instructivo-electrica.html`, posiciones en `electricidad.html`, esquema en `circuitos.html` (el unifilar se arma con `node scripts/unifilar.js`), caños, cajas y bajadas en `canalizacion.html` (se arma con `node scripts/canalizacion.js`)
 - Agua y desagües: `plomeria.html`
 - Aire acondicionado: `instructivo-aire.html`
 - Frente: `instructivo-fachada-norte.html`
