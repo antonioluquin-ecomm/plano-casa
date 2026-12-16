@@ -17,7 +17,7 @@ const CAJAS = [
   { id: 'L2', nombre: 'Luz del medio (Living-Comedor)', t: 'luz', red: 'social', x: 1.75, y: 3.55, c: 'IUG1', padre: 'CS', via: [[1.75, 6.3]] },
   { id: 'L1', nombre: 'Ventilador del Comedor', t: 'vent', red: 'social', x: 1.75, y: 1.5, c: 'IUG1', padre: 'L2' },
   { id: 'P1', nombre: 'Luz del pasillo (este)', t: 'luz', red: 'privada', x: 4.75, y: 3.6, c: 'IUG2', padre: 'G' },
-  { id: 'K1', nombre: 'Luz central de la Cocina (de acá salen los spots y la tira LED)', t: 'luz', red: 'social', x: 4.5, y: 1.5, c: 'IUG1', padre: 'L2', via: [[4.5, 3.55]] },
+  { id: 'K1', nombre: 'Luz central de la Cocina (de acá salen las luces de la barra y la tira LED)', t: 'luz', red: 'social', x: 4.5, y: 1.5, c: 'IUG1', padre: 'L2', via: [[4.5, 3.55]] },
   { id: 'P2', nombre: 'Luz del pasillo (oeste)', t: 'luz', red: 'privada', x: 7.25, y: 3.6, c: 'IUG2', padre: 'G' },
   { id: 'P3', nombre: 'Luz del recodo', t: 'luz', red: 'privada', x: 8.0, y: 2.2, c: 'IUG2', padre: 'P2', via: [[8.0, 3.6]] },
   // zona privada (IUG 2 + TUG 2)

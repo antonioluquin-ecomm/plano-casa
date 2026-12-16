@@ -357,7 +357,7 @@ function filasTecho(c) {
   filas.push(fila('gancho', 'Gancho o soporte de ventilador a la estructura del techo', n('vent'), '', 'Comedor, Living y Hab. 3. El peso no va a la caja ni al Durlock'));
   filas.push(fila('paso', 'Caja de paso con tapa, para dejar registro en el cielorraso', n('paso'), '', 'Las de la zona privada (Hab. 2 y pasillo, ≈ 20×20), la de la Cocina y las 2 del Antebaño, estancas (siguen con la galería)'));
   filas.push(fila('fijacion', 'Fijación de cada caja a la estructura del Durlock (travesaño de perfil)', T.cajas.length, '', 'No colgarlas con varillas de largo fijo: el techo es inclinado'));
-  filas.push(fila('corrugado', 'Corrugado de 20 mm para los spots y la tira LED de la Cocina', 6, 'm', 'Desde K1 hasta cada spot y la tira', '≈ 6 m'));
+  filas.push(fila('corrugado', 'Corrugado de 20 mm para las luces de la barra y la tira LED de la Cocina', 6, 'm', 'Desde K1 hasta cada luz de la barra y la tira', '≈ 6 m'));
   filas.push(fila('abrazadera', 'Abrazadera para caño de 20/25 mm', Math.ceil(total), '', 'Una cada ≈ 1 m, con un poco de juego para la dilatación'));
   filas.push(fila('tornillo', 'Tornillo autoperforante para las abrazaderas', 2 * Math.ceil(total), '', '2 por abrazadera'));
   for (const [sec, k, nota] of [[1.5, 'cable15', 'Fase, neutro y tierra de IUG 3 (luces exteriores) hasta donde llega hoy, + 10 %'], [2.5, 'cable25', `Fase, neutro y tierra de los circuitos de luces con tomas (IUG 1, 2 y 4) y de los TUG y TUE hasta el Antebaño, más ≈ ${Math.round(retornos)} m de retornos de llaves y ≈ ${VIAJEROS} m de viajeros de combinación (estimados), + 10 %. Repartir por colores`]]) {
@@ -485,7 +485,7 @@ function construirElectricidad(html) {
   return reemplazar(reemplazar(html, 'GEN:canos', tablaElectricidad()), 'GEN:bt-hoja', tablaBTHoja());
 }
 
-// Luces y ventiladores de las fichas que no tienen caja en el techo a menos de 30 cm (los spots de la mesada y la tira
+// Luces y ventiladores de las fichas que no tienen caja en el techo a menos de 30 cm (las luces de la barra y la tira
 // cuelgan de la caja de la Cocina; el Lavadero y la galería son de otra etapa).
 function lucesSinCaja() {
   const { CAJAS } = require('./canalizacion-techo');

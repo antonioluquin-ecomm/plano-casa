@@ -155,6 +155,25 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOrigin
   if (require('./unifilar').construir(circ) !== circ) fail('circuitos.html', 'el esquema unifilar quedó desactualizado: correr node scripts/unifilar.js');
 }
 
+// ---------- plano de Circuitos: cada cable llega a una boca de su circuito ----------
+{
+  const viva = read('circuitos.html').replace(/<!--version-original-->[\s\S]*?<!--\/version-original-->/g, '');
+  const a = viva.indexOf('<svg id="planoC"'), s = viva.slice(a, viva.indexOf('</svg>', a));
+  const bocas = [];
+  for (const m of s.matchAll(/<(circle|rect|g) class="bk" data-c="(\w+)"([^>]*)>([\s\S]*?)<\/\1>/g)) {
+    const at = m[3] + m[4], x = +(at.match(/\bc?x="([\d.]+)"/) || [])[1], y = +(at.match(/\bc?y="([\d.]+)"/) || [])[1];
+    const w = +(at.match(/width="([\d.]+)"/) || [])[1] || 0;
+    bocas.push({ c: m[2], x: x + w / 2, y: y + w / 2 });
+  }
+  for (const m of s.matchAll(/<line class="bk" data-c="(\w+)" x1="([\d.]+)" y1="([\d.]+)" x2="([\d.]+)" y2="([\d.]+)"/g)) bocas.push({ c: m[1], x: +m[2], y: +m[3] }, { c: m[1], x: +m[4], y: +m[5] }); // la tira LED
+  // los cables punteados (tapia, frente norte) son previstos: no llegan a una boca dibujada
+  for (const m of s.matchAll(/<path class="cab" data-c="(\w+)" d="([^"]*)" stroke="#\w+"\/>/g)) {
+    const fin = m[2].trim().split(' ').slice(-2).map(Number);
+    const cerca = bocas.some((k) => (k.c === m[1] || (k.c === 'ACL' && m[1] === 'ACL')) && Math.hypot(k.x - fin[0], k.y - fin[1]) < 12);
+    if (!cerca) fail('circuitos.html', `el plano de Circuitos tiene un cable de ${m[1]} que termina en ${fin.join(', ')} sin ninguna boca del circuito`);
+  }
+}
+
 // ---------- 3D ----------
 {
   // el recorrido 3D se arma desde la planta: si cambió plano-general.html hay que regenerar los datos
