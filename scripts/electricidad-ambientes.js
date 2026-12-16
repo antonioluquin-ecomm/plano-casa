@@ -68,7 +68,7 @@ const AMBIENTES = {
     { t: 'luz', px: [64, 89], c: 'IUG1', tip: 'Luz central — IUG 1' },
     { t: 'luz', px: [14, 34], c: 'IUG1', q: true, tip: 'Luz sobre la mesada-barra, spot o colgante a definir (lado sur) — IUG 1' },
     { t: 'luz', px: [14, 69], c: 'IUG1', q: true, tip: 'Luz sobre la mesada-barra, spot o colgante a definir (lado norte) — IUG 1' },
-    { t: 'tira', px: [[105, 47, 105, 73], [105, 105.5, 105, 130.5]], pin: [101, 80], c: 'IUG1', tip: 'Tira LED bajo la alacena, cortada sobre el anafe — IUG 1' },
+    { t: 'tira', px: [[105, 17, 105, 73], [105, 105.5, 105, 130.5]], pin: [101, 80], c: 'IUG1', tip: 'Tira LED bajo la alacena, desde la pared sur hasta la heladera, cortada sobre el anafe — IUG 1' },
     { t: 'toma', px: [29, 19], c: 'TUG3', tip: 'Toma sobre mesada (1,10 m), junto a la barra, en la misma caja que la llave C — TUG 3' },
     { t: 'toma', px: [111, 61], c: 'TUG3', tip: 'Toma sobre mesada (1,10 m), antes del anafe, en la misma caja que la llave B — TUG 3' },
     { t: 'toma', px: [111, 129], c: 'TUG3', tip: 'Toma del microondas (~1,80 m), en el nicho del mueble, arriba del aparato y corrida hacia la punta norte del tramo oeste — TUG 3' },
