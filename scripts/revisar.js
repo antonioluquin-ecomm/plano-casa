@@ -149,6 +149,36 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOrigin
   can.lucesSinCaja().forEach((l) => fail('scripts/canalizacion-techo.js', 'luz sin caja en el techo → ' + l));
 }
 
+// ---------- tomas: fichas, hoja del electricista y compra ----------
+{
+  // las cantidades salen de las fichas (scripts/compra/conteo.js); si se agrega o se saca una toma, esto avisa qué quedó viejo
+  const cnt = require('./compra/conteo');
+  const elec = read('electricidad.html');
+  const FILA = { 'living-comedor': 'Living-Comedor', cocina: 'Cocina', 'habitacion-1': 'Habitación 1', 'habitacion-2': 'Habitación 2', 'habitacion-3': 'Habitación 3', pasillo: 'Pasillo', lavadero: 'Lavadero', antebano: 'Antebaño', bano: 'Baño', galeria: 'Galería' };
+  for (const [k, nombre] of Object.entries(FILA)) {
+    const m = elec.match(new RegExp(`<tr><td>${nombre}</td><td class="c">[^<]*</td><td class="c">[^<]*</td><td class="c">(\\d+)</td>`));
+    const fichas = cnt.porAmbiente[k] || 0;
+    if (!m) fail('electricidad.html', `"Cantidades por ambiente" no tiene la fila de ${nombre}`);
+    else if (+m[1] !== fichas) fail('electricidad.html', `"Cantidades por ambiente" dice ${m[1]} tomas en ${nombre} y las fichas tienen ${fichas}`);
+  }
+  const emb = (elec.match(/<span class="cn">Tomas embutidos<\/span><span class="cq">×(\d+)<\/span>/) || [])[1];
+  if (+emb !== cnt.embutidosSinIP44) fail('electricidad.html', `el cómputo de la hoja dice ×${emb} tomas embutidos y las fichas tienen ${cnt.embutidosSinIP44} (sin las IP44)`);
+  // la compra (página, PDF y computo.html) se regenera con node scripts/compra/generar.js
+  const esperado = { tdoble: cnt.compra.tdoble, tsimple: cnt.compra.tsimple, ll1pt: cnt.compra.ll1pt, mtoma: cnt.compra['modulo-triple'] + cnt.compra['modulo-intermedia'], tip44: cnt.compra.ip44 };
+  const data = JSON.parse(read('scripts/compra/pagina/data.json'));
+  const filas = data.sk.flatMap((s) => s.rows).concat(data.ml);
+  const comp = read('computo.html');
+  for (const [k, q] of Object.entries(esperado)) {
+    const r = filas.find((x) => x.k === k);
+    if (!r || r.q !== q) {
+      fail('scripts/compra/pagina/data.json', `la compra tiene ${r ? r.q : 0} de "${k}" y las fichas piden ${q}: correr node scripts/compra/generar.js`);
+      continue;
+    }
+    const c = (comp.match(new RegExp(`cpCant_${k}" value="(\\d+)"`)) || [])[1];
+    if (c !== undefined && +c !== q) fail('computo.html', `la compra eléctrica tiene ${c} de "${k}" y las fichas piden ${q}: correr node scripts/compra/generar.js`);
+  }
+}
+
 // ---------- unifilar de Circuitos ----------
 {
   const circ = read('circuitos.html');

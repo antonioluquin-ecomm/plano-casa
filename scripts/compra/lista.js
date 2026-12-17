@@ -1,5 +1,6 @@
 // Lista de compra eléctrica: cantidad, producto y nota de cada ítem, por comercio.
 // Después de cambiarla: node scripts/compra/generar.js
+const C=require('./conteo.js').compra; // cantidades de tomas contadas desde las fichas
 const fs=require('fs');const {execSync}=require('child_process');
 const path=require('path');const CAT=path.join(__dirname,'catalogo'),PAG=path.join(__dirname,'pagina');
 const f=require(CAT+'/found.json');const all=require(CAT+'/all.json');
@@ -33,22 +34,22 @@ const SK=[
   ['c10',5,'Cable unipolar 10 mm² verde/amarillo (m)','De la jabalina a la bornera de tierra del tablero. Medir el recorrido',PAT('1x10mm² verde/amarillo')],
  ]],
  ['Llaves y tomas Sica Life',[
-  ['tdoble',16,'Toma doble 10A completo','Eran 18: 2 de la mesada de la Cocina pasan a la llave + toma, se saca 1 de la pared sur de la Cocina, se suman 2 donde iban los USB, 1 en el Antebaño (secador), 1 alta para la TV colgada del Living y 1 al lado de la TV de la Hab. 3, la de la heladera pasa a simple y las 3 del Lavadero se compran con la galería',g('tdoble')],
+  ['tdoble',C.tdoble,'Toma doble 10A completo','Eran 18: 2 de la mesada de la Cocina pasan a la llave + toma, se saca 1 de la pared sur de la Cocina, se suman 2 donde iban los USB, 1 en el Antebaño (secador), 1 alta para la TV colgada del Living y 1 al lado de la TV de la Hab. 3, la de la heladera pasa a simple y las 3 del Lavadero se compran con la galería',g('tdoble')],
   ['t20a',3,'Toma 20A completo','Para los aires',g('t20a')],
-  ['tsimple',3,'Toma simple 10A completo','Microondas, campana y heladera',g('tsimple')],
-  ['ll1pt',6,'Llave 1 interruptor + toma 10A completa','Cocina A, B y C, Hab. 1, Hab. 2 y Hab. 3: llave y toma en la misma caja',all.find(c=>/^Llave 1 Interruptor y Tomacorriente 10A Sica Life/i.test(c.name))],
+  ['tsimple',C.tsimple,'Toma simple 10A completo','Microondas, campana y heladera',g('tsimple')],
+  ['ll1pt',C.ll1pt,'Llave 1 interruptor + toma 10A completa','Cocina A, B y C, Hab. 1, Hab. 2 y Hab. 3: llave y toma en la misma caja',all.find(c=>/^Llave 1 Interruptor y Tomacorriente 10A Sica Life/i.test(c.name))],
   ['l2p',2,'Llave 2 puntos completa','Antebaño (luz central · espejo) y Baño (luces · extractor)',g('l2p')],
   ['lcomb',1,'Llave 1 combinación completa','Antebaño: luz del pasillo desde el recodo',g('lcomb')],
   ['m1p',2,'Módulo interruptor','Living: un botón simple en cada llave triple',g('m1p')],
   ['mcomb',5,'Módulo combinación','4 para las llaves triples del Living + 1 para la entrada del pasillo',g('mcomb')],
   ['mint',2,'Módulo intermedio (llave de cruce) Sica Life','No está en la web: pedirlo en el local. Pasillo: uno en la entrada (luz del medio) y otro en la caja de la toma (luz del pasillo)',{price:'0'}],
-  ['mtoma',3,'Módulo tomacorriente binorma 10A','2 para las cajas de las llaves triples del Living + 1 para la caja de la toma del pasillo',PAT('Módulo Tomacorriente binorma 10A Sica Life')||all.find(c=>/Módulo Tomacorriente binorma 10A Sica Life/i.test(c.name))],
+  ['mtoma',C['modulo-triple']+C['modulo-intermedia'],'Módulo tomacorriente binorma 10A','2 para las cajas de las llaves triples del Living + 1 para la caja de la toma del pasillo',PAT('Módulo Tomacorriente binorma 10A Sica Life')||all.find(c=>/Módulo Tomacorriente binorma 10A Sica Life/i.test(c.name))],
   ['b1010',2,'Bastidor 10x10 (6 módulos) Sica Life','No está en la web: pedirlo en el local. Living: llave triple + toma',{price:'0'}],
   ['t1010',2,'Tapa 10x10 (6 módulos) Sica Life blanca','No está en la web: pedirla en el local',{price:'0'}],
   ['bast',2,'Bastidor 3 módulos','Pasillo: entrada (combinación + intermedio) y caja de la toma (toma + intermedio)',g('bast')],
   ['tapa3',2,'Tapa 3 módulos blanca','Las dos cajas del pasillo',g('tapa3')],
   ['tapon',6,'Tapón ciego','Tapan los huecos libres: 1 en cada caja del pasillo y 2 en cada caja de 10x10 del Living',tapon],
-  ['tip44',1,'Toma IP44 con tapa','No está en la web: pedirla en el local. Baño, al lado de la llave B',{price:'0'}],
+  ['tip44',C.ip44,'Toma IP44 con tapa','No está en la web: pedirla en el local. Baño, al lado de la llave B',{price:'0'}],
   ]],
 ];
 const ML=[
