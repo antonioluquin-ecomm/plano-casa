@@ -28,7 +28,7 @@ const CAJAS = [
   { id: 'PH3', corto: 'Paso Hab. 3', nombre: 'Caja de paso junto al ventilador de Hab. 3 (octogonal con tapa ciega)', t: 'paso', chica: true, red: 'privada', x: 8.25, y: 5.7, padre: 'GH', via: [[8.25, 6.4]] },
   { id: 'H3', nombre: 'Ventilador de Hab. 3', t: 'vent', red: 'privada', x: 8.25, y: 6.2, c: 'IUG2', padre: 'PH3' },
   { id: 'B1', nombre: 'Luz del Baño, zona inodoro (IP44)', t: 'luz', red: 'privada', x: 9.25, y: 2.72, c: 'IUG4', padre: 'G', via: [[8.3, 3.75], [8.3, 2.72]] },
-  { id: 'B2', nombre: 'Luz del Baño, ducha (IP65)', t: 'luz', red: 'privada', x: 9.25, y: 3.8, c: 'IUG4', padre: 'B1' },
+  { id: 'B2', nombre: 'Luz del Baño, ducha (IP65; de acá sale la fuente de la tira LED del nicho)', t: 'luz', red: 'privada', x: 9.25, y: 3.8, c: 'IUG4', padre: 'B1' },
   { id: 'B3', nombre: 'Luz del Baño, espejo', t: 'luz', red: 'privada', x: 9.8, y: 1.76, c: 'IUG4', padre: 'B1', via: [[9.25, 1.76]] },
   { id: 'A1', nombre: 'Luz central del Antebaño', t: 'luz', red: 'privada', x: 8.75, y: 0.7, c: 'IUG4', padre: 'B1', via: [[8.75, 2.72]] },
   { id: 'A2', nombre: 'Luz del espejo del Antebaño', t: 'luz', red: 'privada', x: 9.72, y: 0.72, c: 'IUG4', padre: 'A1' },

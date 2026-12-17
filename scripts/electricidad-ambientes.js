@@ -22,7 +22,7 @@ const CIRC = {
   TUG3: ['#00897b', 'TUG 3 · tomas de la Cocina (con la heladera)'],
 };
 const D = 0.09; // separación de la pared para los puntos de pared
-// t: luz | toma | llave | aire ; c: circuito ; d: true = toma doble ; n: botones de la llave ; q: true = a definir / propuesto ; tip: texto al pasar el mouse
+// t: luz | toma | llave | aire ; c: circuito ; fut: true = etapa galería (se hace después) ; d: true = toma doble ; n: botones de la llave ; q: true = a definir / propuesto ; tip: texto al pasar el mouse
 const AMBIENTES = {
   'habitacion-1': { items: [
     { t: 'luz', xe: 1, ys: 1.5, c: 'IUG2', tip: 'Luz central, con caja con gancho para ventilador de techo, por si a futuro se cambia la luz por un ventilador con luz — IUG 2' },
@@ -80,32 +80,32 @@ const AMBIENTES = {
     { t: 'toma', px: [53, 161], c: 'IUG1', tip: 'Toma en la misma caja que la llave A (1,10 m), en el circuito de luces — IUG 1' },
   ] },
   'bano-lavadero': { items: [
-    { t: 'luz', px: [48, 90], c: 'IUG4', tip: 'Lavadero: luz — IUG 4' },
-    { t: 'luz', px: [112, 90], c: 'IUG4', tip: 'Lavadero: luz — IUG 4' },
-    { t: 'llave', px: [20, 60], n: 1, tip: 'Llave L (1,10 m), junto a la puerta a la galería — IUG 4' },
-    { t: 'toma', px: [45, 79], c: 'TUG4', d: true, tip: 'Toma doble general para la plancha (0,30 m) — TUG 4' },
-    { t: 'toma', px: [71, 53], c: 'TUE', d: true, tip: 'Toma doble del lavarropas (~1,10 m), junto a la pileta — TUE Lavadero (con el termotanque)' },
-    { t: 'toma', px: [103, 83], c: 'TUE', d: true, tip: 'Toma doble del termotanque, a la altura del equipo — TUE Lavadero (con el lavarropas)' },
+    { t: 'luz', px: [48, 90], c: 'IUG4', fut: true, tip: 'Etapa galería — Lavadero: luz — IUG 4' },
+    { t: 'luz', px: [112, 90], c: 'IUG4', fut: true, tip: 'Etapa galería — Lavadero: luz — IUG 4' },
+    { t: 'llave', px: [20, 60], n: 1, fut: true, tip: 'Etapa galería — Llave L (1,10 m), junto a la puerta a la galería — IUG 4' },
+    { t: 'toma', px: [45, 79], c: 'TUG4', d: true, fut: true, tip: 'Etapa galería — Toma doble general para la plancha (0,30 m) — TUG 4' },
+    { t: 'toma', px: [71, 53], c: 'TUE', d: true, fut: true, tip: 'Etapa galería — Toma doble del lavarropas (~1,10 m), junto a la pileta — TUE Lavadero (con el termotanque)' },
+    { t: 'toma', px: [103, 83], c: 'TUE', d: true, fut: true, tip: 'Etapa galería — Toma doble del termotanque (por ahora no hay termotanque), a la altura del equipo — TUE Lavadero (con el lavarropas)' },
     { t: 'luz', px: [76.5, 149], c: 'IUG4', tip: 'Antebaño: luz central — IUG 4' },
     { t: 'luz', px: [125, 150], c: 'IUG4', tip: 'Antebaño: luz junto al espejo, adelantada — IUG 4' },
-    { t: 'llave', px: [18, 180], n: 1, tip: 'Llave A (1,10 m), junto al paso al pasillo — IUG 4' },
+    { t: 'llave', px: [108.8, 176], n: 2, tip: 'Llave A doble (1,10 m), pared del Baño, al lado de la puerta del Baño: 1 luz central del Antebaño · 2 luz del espejo — IUG 4' },
+    { t: 'toma', px: [101.5, 176], c: 'TUG2', d: true, tip: 'Toma doble para artefactos (secador, etc.), en caja propia pegada a la de la llave A (1,10 m) — TUG 2' },
     { t: 'llave', px: [84, 119], n: 1, tip: 'Llave de combinación (1,10 m), pared sur frente a la puerta del Baño: luz del pasillo, desde el otro extremo del recodo — IUG 2' },
-    { t: 'toma', px: [131, 163], c: 'TUG2', tip: 'Toma del secador (IP44, ~1,10 m), junto al espejo — TUG 2' },
     { t: 'luz', px: [101.5, 250], c: 'IUG4', tip: 'Baño: luz zona inodoro/bidet (IP44) — IUG 4' },
     { t: 'luz', px: [101.5, 304], c: 'IUG4', tip: 'Baño: luz arriba de la ducha (IP65) — IUG 4' },
     { t: 'luz', px: [129, 202], c: 'IUG4', tip: 'Baño: luz sobre el espejo, adelantada — IUG 4' },
-    { t: 'llave', px: [110, 190], pin: [93, 196], n: 1, tip: 'Llave B (1,10 m): luz y extractor — IUG 4' },
+    { t: 'llave', px: [110, 190], pin: [93, 196], n: 2, tip: 'Llave B doble (1,10 m): 1 las 3 luces del Baño y la tira LED del nicho · 2 extractor — IUG 4' },
     { t: 'toma', px: [115, 189], c: 'IUG4', tip: 'Toma del baño (IP44, 1,10 m), en caja propia al lado de la llave B (la llave no queda detrás de la tapa), lejos de la ducha, en el circuito de luces — IUG 4' },
     { t: 'ext', px: [136, 317], c: 'IUG4', tip: 'Extractor, muro oeste arriba sobre la ducha (sale directo afuera) — IUG 4' },
-    { t: 'toma', px: [20, 72], c: 'IUG4', tip: 'Toma IP44 con tapa (1,10 m), en caja propia al lado de la llave L, en el circuito de luces — IUG 4' },
-    { t: 'toma', px: [18, 170], c: 'IUG4', tip: 'Toma IP44 con tapa (1,10 m), en caja propia al lado de la llave A, en el circuito de luces — IUG 4' },
+    { t: 'toma', px: [20, 72], c: 'IUG4', fut: true, tip: 'Etapa galería — Toma IP44 con tapa (1,10 m), en caja propia al lado de la llave L, en el circuito de luces — IUG 4' },
+    { t: 'tira', px: [[75, 309.5, 99.5, 309.5]], pin: [70, 309.5], c: 'IUG4', tip: 'Tira LED del nicho de la ducha (IP65 o más, 12 V, con la fuente fuera de la zona de la ducha, en el cielorraso): se prende con las luces del Baño, botón 1 de la llave B — IUG 4' },
   ] },
   'pasillo': { items: [
     { t: 'luz', xe: 1.25, ys: 2.2, c: 'IUG2', tip: 'Luz del pasillo ancho — IUG 2' },
     { t: 'luz', xe: 3.75, ys: 2.2, c: 'IUG2', tip: 'Luz del pasillo ancho — IUG 2' },
     { t: 'luz', xe: 4.5, ys: 0.8, c: 'IUG2', tip: 'Luz del recodo, centrada — IUG 2' },
     { t: 'llave', xe: 0.3, ys: 1.6 + D, n: 2, tip: 'Llave doble (1,10 m), pared sur, al entrar desde la zona social: 1 luz del pasillo (combinación) · 2 luz del medio del Living — IUG 2 (pasillo) + IUG 1 (Living)' },
-    { t: 'toma', xe: 3.5, ys: 1.6 + D, c: 'TUG2', tip: 'Toma a mitad del tramo largo, para la aspiradora (0,30 m) — TUG 2' },
+    { t: 'toma', xe: 3.228, ys: 1.6 + D, c: 'TUG2', tip: 'Toma a mitad del tramo largo, para la aspiradora (1,10 m), en la caja de la llave intermedia — TUG 2' },
     { t: 'llave', xe: 3.1, ys: 1.6 + D, n: 1, tip: 'Llave intermedia (1,10 m), en la misma caja que la toma: luz del pasillo, para prenderla al salir de una habitación — IUG 2' },
   ] },
   'galeria': { items: [
@@ -126,7 +126,7 @@ function dibujar(it) {
   }
   const [x, y] = (it.px || [14 + 50 * it.xe, 14 + 50 * it.ys]).map(f1);
   const col = it.c ? CIRC[it.c][0] : '#5c5346';
-  const dash = it.q ? ' stroke-dasharray="2 1.4"' : '';
+  const dash = it.q || it.fut ? ' stroke-dasharray="2 1.4"' : '';
   const tip = `<title>${it.tip}</title>`;
   if (it.t === 'luz') return `<circle class="elec-luz" cx="${x}" cy="${y}" r="3" style="stroke:${col};stroke-width:1.4"${dash}>${tip}</circle>` + (it.lbl ? `<text x="${f1(x - 5)}" y="${f1(y + 1.6)}" text-anchor="end" style="font-size:4.6px;font-style:italic;fill:#6a6a63">${it.lbl}</text>` : '');
   if (it.t === 'toma') return `<rect class="elec-toma" x="${f1(x - 3)}" y="${f1(y - 3)}" width="6" height="6" style="stroke:${col}"${dash}>${tip}</rect>` + (it.d ? `<text class="elec-sw-t" x="${x}" y="${f1(y + 1.7)}" style="font-size:4.6px;fill:${col}">2</text>` : '');
@@ -142,9 +142,9 @@ const FILAS = {
   'habitacion-3': [1, 2, 3, 4, 4, 5, 6],
   'living-comedor': [1, 3, 4, 2, 6, 7, 7, 8, 5, 9, 9, 10, 10],
   'galeria': [2, 3, 5, 5, 6, 7],
-  'pasillo': [1, 1, 2, 3, 4, 4],
+  'pasillo': [1, 1, 2, 3, 4, 0], // la llave intermedia va en la caja de la toma: un solo número
   'cocina': [1, 2, 2, 3, 4, 5, 6, 7, 5, 8, 9, 10, 11, 9],
-  'bano-lavadero': [1, 1, 2, 3, 4, 5, 6, 6, 7, 8, 9, 10, 10, 10, 11, 12, 13, 2, 7],
+  'bano-lavadero': [1, 1, 2, 3, 4, 5, 6, 6, 7, 0, 8, 9, 9, 9, 11, 12, 13, 2, 10],
 };
 function pin(it, r) {
   if (!r) return '';
@@ -167,6 +167,7 @@ function leyenda(a) {
   if (a.items.some((i) => i.t === 'vent')) sp.push('<span><i style="background:#fff;border:2px solid #c99700;border-radius:50%;width:11px;height:11px"></i>Ventilador de techo con luz</span>');
   if (a.items.some((i) => i.d)) sp.push('<span><i style="background:#fff;border:2px solid #5c5346;width:9px;height:9px;font-style:normal;font-size:8px;line-height:9px;text-align:center;font-weight:700;color:#5c5346">2</i>Toma doble (2 enchufes); sin número, toma simple</span>');
   sp.push('<span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span>');
+  if (a.items.some((i) => i.fut)) sp.push('<span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: etapa galería (Lavadero), no se hace ahora</span>');
   if (a.items.some((i) => i.q)) sp.push('<span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span>');
   return `<div class="room-leg" data-layer="electricidad" style="display:none">${sp.join('')}</div>`;
 }
