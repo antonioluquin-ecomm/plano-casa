@@ -132,7 +132,7 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOrigin
       for (const it of a.items) if (it.t === 'toma' && /^(IUG|TUG)\d$/.test(it.c) && !/heladera/i.test(it.tip)) fichas[it.c] = (fichas[it.c] || 0) + 1;
     }
     const vivo = circ.replace(/<!--version-original-->[\s\S]*?<!--\/version-original-->/g, '');
-    for (const m of vivo.matchAll(/class="bk" data-c="((?:IUG|TUG)\d)"[^>]*><title>Toma/g)) plano[m[1]] = (plano[m[1]] || 0) + 1;
+    for (const m of vivo.matchAll(/class="bk" data-c="((?:IUG|TUG)\d)"[^>]*><title>(Toma[^<]*)/g)) if (!/heladera/i.test(m[2])) plano[m[1]] = (plano[m[1]] || 0) + 1;
     for (const c of new Set([...Object.keys(fichas), ...Object.keys(plano)])) {
       if ((fichas[c] || 0) !== (plano[c] || 0)) fail('circuitos.html', `el plano tiene ${plano[c] || 0} tomas en ${c} y las fichas ${fichas[c] || 0}`);
     }

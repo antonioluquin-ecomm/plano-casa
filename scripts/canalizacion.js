@@ -249,8 +249,10 @@ function planoTecho(c) {
   g += `<text x="${X(8.75)}" y="${Y(-1) + 14}" class="ct-nota">se hace con la galería</text>`;
   for (const a of T.alimentaciones) g += `<polyline points="${linea(a.pts)}" class="ct-al" style="stroke:${COLOR[a.red]}"/>`;
   for (const r of T.ramales) g += `<polyline points="${linea(r.pts)}" class="ct-ra" style="stroke:${COLOR[r.red]}"/>`;
-  for (const t of T.troncales) g += `<polyline points="${linea(t.pts)}" class="ct-tr" style="stroke:${COLOR[t.red]}"><title>${CANOS.find((k) => k.id === t.cano).nombre}</title></polyline>`;
-  for (const a of T.alimentaciones) { const p = a.pts[a.pts.length - 1]; g += `<rect x="${X(p[0]) - 3}" y="${Y(p[1]) - 3}" width="6" height="6" class="ct-baj"/>`; }
+  for (const t of T.troncales) g += `<polyline points="${linea(t.pts)}" class="ct-tr" style="stroke:${COLOR[t.red]}"><title>Caño del tablero: ${CANOS.find((k) => k.id === t.cano).nombre}</title></polyline>`;
+  const corto = (q) => (/^Toma en la misma caja/.test(q) ? 'su toma (misma caja)' : q.replace(/\s*[(,:].*$/, '').trim());
+  const circT = (cs) => cs.map((c) => c.replace(/^(IUG|TUG)(\d)$/, '$1 $2').replace(/^AC\d$/, 'TUE aire')).filter((c, i, l) => l.indexOf(c) === i).join(' + ');
+  for (const a of T.alimentaciones) { const p = a.pts[a.pts.length - 1]; const que = [...new Set(a.grupo.puntos.map((q) => corto(q.que)))].join(' + '); g += `<rect x="${X(p[0]) - 3}" y="${Y(p[1]) - 3}" width="6" height="6" class="ct-baj"><title>Bajada por la pared: ${esc(que)}. Viene ${a.desde === 'Tablero' ? 'del tablero' : 'de la caja ' + a.desde}: ${circT(a.circ)}</title></rect>`; }
   for (const k of T.cajas) {
     const x = X(k.x), y = Y(k.y), tip = `<title>${k.id} — ${k.nombre}: ${lleva([...k.circ]) || 'solo paso'}</title>`;
     if (k.t === 'paso') g += `<rect x="${x - 8}" y="${y - 8}" width="16" height="16" class="ct-paso">${tip}</rect>`;
