@@ -32,6 +32,7 @@ Cada decisión se escribe en un solo lugar y las otras hojas la enlazan o la rep
 - Frente: `instructivo-fachada-norte.html`
 - Estado de obra: `obra.html`
 - Gastos reales: `gastos.html`; estimado: `computo.html`
+- Compra eléctrica (cantidades, precios y notas): `scripts/compra/lista.js`. Después de tocarla se corre `node scripts/compra/generar.js`, que rehace los 3 PDF de la compra, la sección de compra de `computo.html` y la página "Compra eléctrica" (`scripts/compra/pagina/`). Lo que cambia respecto del pedido anterior (NUEVO / CAMBIA) se marca en `scripts/compra/pdf-lista.js` y `scripts/compra/pdf-pedido.js`. Los precios salen de una copia del catálogo de Santiago Kohn en `scripts/compra/catalogo/`; para actualizarlos se corren ahí `find.js`, `find2.js` y `pat.js`
 
 ## Chequeo del sitio
 
