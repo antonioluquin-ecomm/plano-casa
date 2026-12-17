@@ -86,7 +86,7 @@ function puntosDePared() {
       const [x, y] = metros(it);
       const [que, circ] = partes(it);
       const o = ORIGEN[amb]; // posición en la casa: metros desde el muro este (ax) y desde el muro sur (ay)
-      out.push({ amb, zona: zona(amb, y), x, y, ax: o ? o[0] + x : null, ay: o ? o[1] + y : null, t: it.t, n: it.n || 0, que, circ, h: altura(it), q: !!it.q, mismaCaja: /misma caja/.test(it.tip), caja: it.t !== 'ext', caja10: !!it.caja10 });
+      out.push({ amb, zona: zona(amb, y), x, y, ax: o ? o[0] + x : null, ay: o ? o[1] + y : null, t: it.t, n: it.n || 0, que, circ, h: altura(it), q: !!it.q, mismaCaja: /misma caja/.test(it.tip), caja: it.t !== 'ext', caja10: !!it.caja10, var: !!it.var });
     }
   }
   return out;
@@ -113,7 +113,7 @@ function cuentas() {
   const ahora = grupos.filter((g) => !g.galeria);
   const ptsAhora = ahora.flatMap((g) => g.puntos);
   const cajas = ptsAhora.filter((p) => p.caja && !p.mismaCaja).length;
-  const cajas10 = ptsAhora.filter((p) => p.caja10).length; // llave triple + toma: no entra en 5×10
+  const cajas10 = ptsAhora.filter((p) => p.caja10).length; // llave triple + variador: no entra en 5×10
   const metrosBajada = ahora.reduce((t, g) => t + g.largo, 0);
   const faltan = canos.filter((k) => !k.hecho && k.sube !== false);
   const porDiam = {};
@@ -170,7 +170,7 @@ function filasEtapa1(c) {
   const mBaj = c.metrosBajada * (1 + DESPERDICIO);
   const filas = [
     fila('cajaRect', 'Caja rectangular de embutir 5×10 (llaves, tomas y aires)', conRep(c.cajas - c.cajas10), '', `${c.cajas - c.cajas10} en las paredes + 10 % de repuesto`),
-    fila('caja10', 'Caja cuadrada de embutir 10×10 (llaves triples del Living con su toma: 4 módulos)', c.cajas10, '', 'En una de 5×10 entran 3 módulos'),
+    fila('caja10', 'Caja cuadrada de embutir 10×10 (llaves triples del Living con su variador de ventilador: 4 módulos)', c.cajas10, '', 'En una de 5×10 entran 3 módulos'),
     fila('cano20', 'Caño de 20 mm para las bajadas', Math.ceil(mBaj / 3), 'barras de 3 m', `${c.ahora.length} bajadas, ≈ ${coma(c.metrosBajada, 1)} m + ${DESPERDICIO * 100} % de desperdicio = ${Math.ceil(mBaj)} m. Rígido o corrugado: lo decide el electricista`),
     fila('curva20', 'Curva de 90° de 20 mm (salida de cada bajada al entretecho)', c.ahora.length, '', 'Solo si las bajadas van en caño rígido; el corrugado se dobla'),
     fila('conector20', 'Conector caño-caja de 20 mm', c.cajas, '', 'Uno por caja'),
@@ -325,7 +325,7 @@ function filasTecho(c) {
   }
   // Retornos: cada botón de una llave lleva un cable desde la llave hasta su luz (bajada + tramo hasta la caja del techo),
   // de la sección del circuito de luces. Viajeros: 2 cables entre las llaves de cada combinación (estimado: ventilador del
-  // Living ≈ 9 m, luz del medio ≈ 9 + 6 m, luz del pasillo ≈ 6 + 6 m).
+  // las dos combinaciones entre las triples del Living (luz del Comedor + medio, y luz del Living) ≈ 9 m cada una, luz del pasillo ≈ 6 + 6 m). El variador suma un retorno: el motor del ventilador.
   let retornos = 0;
   for (const g of c.ahora) {
     for (const p of g.puntos) {
@@ -333,11 +333,11 @@ function filasTecho(c) {
       const iug = (p.circ.match(/IUG (d)/) || [])[1];
       if (!iug) continue;
       const al = (g.desde || []).find((a) => a.circ.includes('IUG' + iug));
-      const m = p.n * (g.largo + (al ? al.m : 2));
+      const m = (p.n + (p.var ? 1 : 0)) * (g.largo + (al ? al.m : 2));
       cable[CIRC['IUG' + iug][1]] += m; retornos += m;
     }
   }
-  const VIAJEROS = 2 * (9 + 15 + 12);
+  const VIAJEROS = 2 * (9 + 9 + 12);
   cable[CIRC.IUG1[1]] += VIAJEROS;
   const filas = [];
   for (const d of Object.keys(porD).sort()) filas.push(fila('cano' + d, `Caño PVC rígido de ${d} mm (IRAM 62386, no propagante de llama)`, Math.ceil((porD[d] * (1 + DESPERDICIO)) / 3), 'barras de 3 m', `≈ ${Math.round(porD[d])} m + ${DESPERDICIO * 100} %`));

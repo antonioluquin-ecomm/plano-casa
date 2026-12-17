@@ -164,7 +164,7 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOrigin
   const emb = (elec.match(/<span class="cn">Tomas embutidos<\/span><span class="cq">×(\d+)<\/span>/) || [])[1];
   if (+emb !== cnt.embutidosSinIP44) fail('electricidad.html', `el cómputo de la hoja dice ×${emb} tomas embutidos y las fichas tienen ${cnt.embutidosSinIP44} (sin las IP44)`);
   // la compra (página, PDF y computo.html) se regenera con node scripts/compra/generar.js
-  const esperado = { tdoble: cnt.compra.tdoble, tsimple: cnt.compra.tsimple, ll1pt: cnt.compra.ll1pt, mtoma: cnt.compra['modulo-triple'] + cnt.compra['modulo-intermedia'], tip44: cnt.compra.ip44 };
+  const esperado = { tdoble: cnt.compra.tdoble, tsimple: cnt.compra.tsimple, ll1pt: cnt.compra.ll1pt, mtoma: (cnt.compra['modulo-triple'] || 0) + (cnt.compra['modulo-intermedia'] || 0), tip44: cnt.compra.ip44 || 0 };
   const data = JSON.parse(read('scripts/compra/pagina/data.json'));
   const filas = data.sk.flatMap((s) => s.rows).concat(data.ml);
   const comp = read('computo.html');

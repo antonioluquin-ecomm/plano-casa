@@ -50,9 +50,9 @@ const AMBIENTES = {
     { t: 'aire', xe: 3.5 - D - 0.2, ys: 1.5, c: 'AC3', tip: 'Caja del aire 3000 fg (~2,20 m), alineada con la toma de la mesa de luz sur, al lado del equipo (que va entre las dos mesas de luz) — TUE' },
   ] },
   'living-comedor': { items: [
-    { t: 'vent', xe: 1.75, ys: 1.5, c: 'IUG1', tip: 'Ventilador de techo con luz, Comedor (reemplaza al colgante) — IUG 1' },
-    { t: 'luz', xe: 1.75, ys: 3.55, c: 'IUG1', tip: 'Luz del medio, entre Living y Comedor — IUG 1' },
-    { t: 'vent', xe: 1.75, ys: 5.55, c: 'IUG1', tip: 'Ventilador de techo con luz, Living — IUG 1' },
+    { t: 'vent', xe: 1.75, ys: 1.5, c: 'IUG1', tip: 'Ventilador de techo con luz, Comedor (reemplaza al colgante), sin control remoto: la luz prende junto con la luz del medio, en combinación (botón 2 de la llave sur y botón 2 de la norte); la velocidad con la perilla de la llave sur — IUG 1' },
+    { t: 'luz', xe: 1.75, ys: 3.55, c: 'IUG1', tip: 'Luz del medio, entre Living y Comedor: prende junto con la luz del ventilador del Comedor, en combinación (botón 2 de la llave sur y botón 2 de la norte) — IUG 1' },
+    { t: 'vent', xe: 1.75, ys: 5.55, c: 'IUG1', tip: 'Ventilador de techo con luz, Living, sin control remoto: la luz en combinación (botón 3 de la llave sur y botón 1 de la norte); la velocidad con la perilla de la llave norte — IUG 1' },
     { t: 'toma', xe: D, ys: 0.75, c: 'TUG1', d: true, tip: 'Toma doble del aparador (0,30 m), al lado de la ventana, hacia el muro sur — TUG 1' },
     { t: 'toma', xe: 3.5 - D, ys: 5.45, c: 'TUG1', d: true, tip: 'Toma doble del mueble de TV (0,30 m), la de la izquierda de las dos de abajo: TV y audio — TUG 1' },
     { t: 'toma', xe: D, ys: 4.3, c: 'TUG1', d: true, tip: 'Toma doble del sillón (0,30 m) — TUG 1' },
@@ -60,10 +60,8 @@ const AMBIENTES = {
     { t: 'toma', xe: 3.5 - D, ys: 5.62, c: 'TUG1', d: true, tip: 'Toma doble del mueble de TV (0,30 m), la de la derecha de las dos de abajo: wifi, cámaras o lo que haga falta — TUG 1' },
     { t: 'toma', xe: 3.5 - D - 0.17, ys: 5.45, c: 'TUG1', d: true, tip: 'Toma doble alta (1,20 m), arriba de las dos del mueble, para la TV colgada en la pared — TUG 1' },
     { t: 'aire', xe: 0.45, ys: 7.7 - 0.1, c: 'AC6', tip: 'Caja del aire 6000 fg (~2,40 m), arriba de la punta este de la ventana, corrida hacia el tablero. Ya está puesta — TUE' },
-    { t: 'llave', xe: 3.1, ys: D, n: 3, caja10: true, tip: 'Llave triple de entrada (1,10 m), caja de 10×10 (con la toma), del lado oeste de la corrediza, hacia la Cocina: 1 ventilador del Comedor · 2 luz del medio (combinación) · 3 ventilador del Living (combinación) — IUG 1' },
-    { t: 'toma', xe: 3.25, ys: D, c: 'IUG1', tip: 'Toma en la misma caja que la llave triple de entrada (1,10 m) — IUG 1' },
-    { t: 'llave', xe: 2.25, ys: 7.7 - D, n: 3, caja10: true, tip: 'Llave triple, puerta norte (1,10 m), caja de 10×10 (con la toma): ventilador del Living (combinación) · luz del medio (combinación) · tapia y frente — IUG 1 + IUG 3' },
-    { t: 'toma', xe: 2.4, ys: 7.7 - D, c: 'IUG1', tip: 'Toma en la misma caja que la llave triple de la puerta norte (1,10 m) — IUG 1' },
+    { t: 'llave', xe: 3.1, ys: D, n: 3, var: true, tip: 'Llave triple + variador de ventilador (1,10 m), caja común de 5×10 (3 botones finitos y la perilla en una sola tapa), sin toma, del lado oeste de la corrediza, hacia la Cocina: 1 luces de la galería · 2 luz del Comedor y luz del medio (combinación) · 3 luz del Living (combinación) · perilla: velocidad del ventilador del Comedor — IUG 1 + IUG 3' },
+    { t: 'llave', xe: 2.25, ys: 7.7 - D, n: 3, var: true, tip: 'Llave triple + variador de ventilador, puerta norte (1,10 m), caja común de 5×10 (3 botones finitos y la perilla en una sola tapa), sin toma: 1 luz del Living (combinación) · 2 luz del medio y luz del Comedor (combinación) · 3 tapia y frente · perilla: velocidad del ventilador del Living — IUG 1 + IUG 3' },
   ] },
   'cocina': { items: [
     { t: 'luz', px: [64, 89], c: 'IUG1', tip: 'Luz central de la Cocina — IUG 1' },
@@ -106,7 +104,7 @@ const AMBIENTES = {
     { t: 'luz', xe: 1.25, ys: 2.2, c: 'IUG2', tip: 'Luz del pasillo ancho — IUG 2' },
     { t: 'luz', xe: 3.75, ys: 2.2, c: 'IUG2', tip: 'Luz del pasillo ancho — IUG 2' },
     { t: 'luz', xe: 4.5, ys: 0.8, c: 'IUG2', tip: 'Luz del recodo, centrada — IUG 2' },
-    { t: 'llave', xe: 0.3, ys: 1.6 + D, n: 2, tip: 'Llave doble (1,10 m), pared sur, al entrar desde la zona social: 1 luz del pasillo (combinación) · 2 luz del medio del Living (combinación o intermedia, a definir) — IUG 2 (pasillo) + IUG 1 (Living)' },
+    { t: 'llave', xe: 0.3, ys: 1.6 + D, n: 1, tip: 'Llave de combinación (1,10 m), pared sur, al entrar desde la zona social: luz del pasillo — IUG 2' },
     { t: 'toma', xe: 3.228, ys: 1.6 + D, c: 'TUG2', tip: 'Toma a mitad del tramo largo, para la aspiradora (1,10 m), en la caja de la llave intermedia — TUG 2' },
     { t: 'llave', xe: 3.1, ys: 1.6 + D, n: 1, tip: 'Llave intermedia (1,10 m), en la misma caja que la toma: luz del pasillo, para prenderla al salir de una habitación — IUG 2' },
   ] },
@@ -116,7 +114,7 @@ const AMBIENTES = {
     { t: 'toma', px: [498, 150], c: 'TUG4', tip: 'Toma del asador (1,10 m, IP44) — TUG 4' },
     { t: 'toma', px: [510, 150], c: 'TUG4', tip: 'Toma del asador (1,10 m, IP44) — TUG 4' },
     { t: 'toma', px: [161.5, 189], c: 'TUG4', tip: 'Toma zona mesa (0,30 m, IP44), junto a la corrediza — TUG 4' },
-    { t: 'llave', px: [34, 189], n: 2, q: true, tip: 'Llave doble junto a la corrediza (1,10 m): galería · tapia — IUG 3' },
+    { t: 'llave', px: [34, 189], n: 1, q: true, tip: 'Llave simple junto a la corrediza (1,10 m), opcional: focos de la tapia, en combinación con el botón 3 de la llave de la puerta norte. Las luces de la galería se prenden desde adentro (llave sur del Living) — IUG 3' },
   ] },
 };
 
@@ -142,7 +140,7 @@ const FILAS = {
   'habitacion-1': [1, 2, 4, 3],
   'habitacion-2': [1, 2, 3, 3, 4, 2, 5],
   'habitacion-3': [1, 2, 3, 4, 4, 5, 5, 6],
-  'living-comedor': [1, 3, 4, 2, 6, 7, 7, 6, 8, 5, 9, 9, 10, 10],
+  'living-comedor': [1, 3, 4, 2, 6, 7, 7, 6, 8, 5, 9, 10],
   'galeria': [2, 3, 5, 5, 6, 7],
   'pasillo': [1, 1, 2, 3, 4, 0], // la llave intermedia va en la caja de la toma: un solo número
   'cocina': [1, 2, 2, 3, 4, 5, 6, 7, 5, 8, 9, 10, 11, 9],

@@ -13,13 +13,14 @@ const G=[
  ['2 m','Cable unipolar 6 mm² celeste','',''],
  ['50','Puntera hueca pre-aislada 6 mm²','',''],
  ['100','Puntera hueca pre-aislada 2,5 mm²','',''],
+ ['3','Cinta aisladora 10 m','1 roja, 1 azul y 1 verde','n'],
 ]],
 ['Cables (normalizados IRAM NM 247-3)',[
- ['50 m','Cable unipolar 1,5 mm² verde/amarillo','',''],
- ['50 m','Cable unipolar 1,5 mm² rojo','',''],
- ['50 m','Cable unipolar 1,5 mm² celeste','',''],
- ['50 m','Cable unipolar 2,5 mm² marrón','',''],
- ['50 m','Cable unipolar 2,5 mm² celeste','',''],
+ ['100 m','Cable unipolar 1,5 mm² verde/amarillo','','c','50 m'],
+ ['100 m','Cable unipolar 1,5 mm² rojo','','c','50 m'],
+ ['100 m','Cable unipolar 1,5 mm² celeste','','c','50 m'],
+ ['100 m','Cable unipolar 2,5 mm² marrón','','c','50 m'],
+ ['100 m','Cable unipolar 2,5 mm² celeste','','c','50 m'],
 ]],
 ['Puesta a tierra',[
  ['1','Jabalina barra lisa 5/8" (JL-16) 1,5 m, acero cobreado','con sello IRAM 2309','n'],
@@ -32,10 +33,9 @@ const G=[
  ['3','Toma 20 A','',''],
  [String(C.tsimple),'Toma simple 10 A','','c','1'],
  [String(C.ll1pt),'Llave armada: 1 punto + toma 10 A','en la misma caja','n'],
- ['2','Llave armada en caja 10x10: 1 punto + 2 combinaciones + toma 10 A','antes iba sin toma, en caja de 5x10','c','2 sin toma'],
+ ['2','Llave armada en caja de 5x10: 1 punto + 2 combinaciones + variador de ventilador','3 botones de medio módulo y la perilla en una sola tapa, sin toma','c','2 de 1 punto + 2 combinaciones'],
  ['2','Llave armada: 2 puntos','','c','1'],
- ['1','Llave armada: 1 combinación','',''],
- ['1','Llave armada: 1 combinación + 1 intermedio (cruce)','','n'],
+ ['2','Llave armada: 1 combinación','','c','1'],
  ['1','Armado: toma 10 A + 1 intermedio (cruce)','','n'],
  [String(C.ip44),'Toma exterior IP44 con tapa','para el baño','n'],
 ]],
@@ -48,7 +48,7 @@ for(const [t,it] of G){rows+=`<tr class="g"><td colspan="4">${t}</td></tr>`;
 const doc=`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Pedido de presupuesto — electricidad (actualizado)</title><style>
 @page{size:A4;margin:10mm}body{font-family:'Segoe UI',Arial,sans-serif;font-size:10.5px;color:#222;margin:0}
 h1{font-size:17px;margin:0}.sub{color:#555;margin:3px 0 8px;line-height:1.5}table{border-collapse:collapse;width:100%}
-th,td{border:1px solid #bbb;padding:2.6px 6px;vertical-align:top;text-align:left}th{background:#eee}
+th,td{border:1px solid #bbb;padding:1.5px 6px;vertical-align:top;text-align:left}th{background:#eee}
 td.n{text-align:right;white-space:nowrap;width:62px}td.p{width:90px}tr.g td{background:#f2efe6;font-weight:700}
 small{color:#555}tr{page-break-inside:avoid}.nota{margin-top:10px;border:1px solid #bbb;padding:7px 9px;line-height:1.55}
 .nv{background:#e8590c;color:#fff;font-size:9px;padding:0 4px;border-radius:3px;font-weight:700}.cb{background:#f0b400;color:#222;font-size:9px;padding:0 4px;border-radius:3px;font-weight:700}
