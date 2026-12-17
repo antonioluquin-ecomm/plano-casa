@@ -56,7 +56,7 @@ const AMBIENTES = {
     { t: 'toma', xe: 3.5 - D, ys: 5.55, c: 'TUG1', d: true, tip: 'Toma doble TV / audio (0,30 m) — TUG 1' },
     { t: 'toma', xe: D, ys: 4.3, c: 'TUG1', d: true, tip: 'Toma doble del sillón (0,30 m) — TUG 1' },
     { t: 'toma', xe: D, ys: 6.75, c: 'TUG1', d: true, tip: 'Toma doble del sillón (0,30 m) — TUG 1' },
-    { t: 'toma', xe: 3.5 - D, ys: 6.42, c: 'TUG1', d: true, tip: 'Toma doble de reserva (0,30 m), entre el mueble de TV y la puerta norte — TUG 1' },
+    { t: 'toma', xe: 3.5 - D, ys: 4.8, c: 'TUG1', d: true, tip: 'Toma doble de reserva (0,30 m), del otro lado del mueble de TV (lado sur, hacia el pasillo) — TUG 1' },
     { t: 'aire', xe: 1.25, ys: 7.7 - 0.1, c: 'AC6', tip: 'Caja del aire 6000 fg, arriba de la ventana — TUE' },
     { t: 'llave', xe: 3.1, ys: D, n: 3, caja10: true, tip: 'Llave triple de entrada (1,10 m), caja de 10×10 (con la toma), del lado oeste de la corrediza, hacia la Cocina: 1 ventilador del Comedor · 2 luz del medio (combinación) · 3 ventilador del Living (combinación) — IUG 1' },
     { t: 'toma', xe: 3.25, ys: D, c: 'IUG1', tip: 'Toma en la misma caja que la llave triple de entrada (1,10 m), en el circuito de luces — IUG 1' },
@@ -73,7 +73,7 @@ const AMBIENTES = {
     { t: 'toma', px: [111, 129], c: 'TUG3', tip: 'Toma del microondas (~1,80 m), en el nicho del mueble, arriba del aparato y corrida hacia la punta norte del tramo oeste — TUG 3' },
     { t: 'toma', px: [111, 80], c: 'TUG3', tip: 'Toma de la campana (~1,90 m), dentro del módulo de alacena de arriba de la campana, corrida 15–20 cm al costado del caño — TUG 3' },
     { t: 'toma', px: [111, 121], c: 'TUG3', d: true, tip: 'Toma doble sobre mesada (~1,10 m), después del anafe — TUG 3' },
-    { t: 'toma', px: [111, 140], c: 'TUG3', d: true, tip: 'Toma doble de la heladera (0,30 m), con las tomas de la Cocina — TUG 3' },
+    { t: 'toma', px: [111, 140], c: 'TUG3', tip: 'Toma simple de la heladera (0,30 m): la heladera va sola, sin alargue ni zapatilla. Con las tomas de la Cocina — TUG 3' },
     { t: 'llave', px: [46.6, 161], n: 1, tip: 'Llave A simple (1,10 m): luz central — IUG 1' },
     { t: 'llave', px: [111, 54.6], n: 1, tip: 'Llave B simple (1,10 m), junto a la mesada oeste: tira LED de la alacena — IUG 1' },
     { t: 'llave', px: [35.4, 19], n: 1, tip: 'Llave C simple (1,10 m), muro sur junto a la barra, en la misma caja que la toma: luces de la barra — IUG 1' },
@@ -129,7 +129,7 @@ function dibujar(it) {
   const dash = it.q || it.fut ? ' stroke-dasharray="2 1.4"' : '';
   const tip = `<title>${it.tip}</title>`;
   if (it.t === 'luz') return `<circle class="elec-luz" cx="${x}" cy="${y}" r="3" style="stroke:${col};stroke-width:1.4"${dash}>${tip}</circle>` + (it.lbl ? `<text x="${f1(x - 5)}" y="${f1(y + 1.6)}" text-anchor="end" style="font-size:4.6px;font-style:italic;fill:#6a6a63">${it.lbl}</text>` : '');
-  if (it.t === 'toma') return `<rect class="elec-toma" x="${f1(x - 3)}" y="${f1(y - 3)}" width="6" height="6" style="stroke:${col}"${dash}>${tip}</rect>` + (it.d ? `<text class="elec-sw-t" x="${x}" y="${f1(y + 1.7)}" style="font-size:4.6px;fill:${col}">2</text>` : '');
+  if (it.t === 'toma') return `<rect class="elec-toma" x="${f1(x - 3)}" y="${f1(y - 3)}" width="6" height="6" style="stroke:${col}"${dash}>${tip}</rect>` + `<text class="elec-sw-t" x="${x}" y="${f1(y + 1.7)}" style="font-size:4.6px;fill:${col}">${it.d ? 2 : 1}</text>`;
   if (it.t === 'vent') return `<circle class="elec-ext" cx="${x}" cy="${y}" r="7" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</circle><path d="M ${f1(x - 4.6)} ${f1(y - 4.6)} L ${f1(x + 4.6)} ${f1(y + 4.6)} M ${f1(x + 4.6)} ${f1(y - 4.6)} L ${f1(x - 4.6)} ${f1(y - 4.6 + 9.2)}" stroke="${col}" stroke-width="1.3" fill="none"/><circle cx="${x}" cy="${y}" r="1.6" fill="${col}"/>`;
   if (it.t === 'ext') return `<rect class="elec-ext" x="${f1(x - 3.5)}" y="${f1(y - 3.5)}" width="7" height="7" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</rect><text class="elec-sw-t" x="${x}" y="${f1(y + 1.8)}" style="fill:${col}">E</text>`;
   if (it.t === 'aire') return `<rect class="elec-ext" x="${f1(x - 4.5)}" y="${f1(y - 3)}" width="9" height="6" rx="1" style="stroke:${col};stroke-width:1.5"${dash}>${tip}</rect><text class="elec-sw-t" x="${x}" y="${f1(y + 1.5)}" style="font-size:4px">A/C</text>`;
@@ -165,7 +165,7 @@ function leyenda(a) {
   if (a.items.some((i) => i.t === 'tira')) sp.push('<span><i style="background:#f2c744;border-radius:2px;height:3px;width:14px"></i>Tira LED</span>');
   if (a.items.some((i) => i.t === 'ext')) sp.push('<span><i style="background:#fff;border:2px solid #e8710a;width:9px;height:9px"></i>Extractor (E)</span>');
   if (a.items.some((i) => i.t === 'vent')) sp.push('<span><i style="background:#fff;border:2px solid #c99700;border-radius:50%;width:11px;height:11px"></i>Ventilador de techo con luz</span>');
-  if (a.items.some((i) => i.d)) sp.push('<span><i style="background:#fff;border:2px solid #5c5346;width:9px;height:9px;font-style:normal;font-size:8px;line-height:9px;text-align:center;font-weight:700;color:#5c5346">2</i>Toma doble (2 enchufes); sin número, toma simple</span>');
+  if (a.items.some((i) => i.t === 'toma')) sp.push('<span><i style="background:#fff;border:2px solid #5c5346;width:9px;height:9px;font-style:normal;font-size:8px;line-height:9px;text-align:center;font-weight:700;color:#5c5346">2</i>Toma (el número son los enchufes: 1 simple, 2 doble)</span>');
   sp.push('<span><i style="background:#fff;border:1.4px solid #5c5346;border-radius:50%;width:9px;height:9px"></i>Llave (el número son los botones)</span>');
   if (a.items.some((i) => i.fut)) sp.push('<span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: etapa galería (Lavadero), no se hace ahora</span>');
   if (a.items.some((i) => i.q)) sp.push('<span><i style="background:#fff;border:1.4px dashed #5c5346;width:9px;height:9px"></i>Punteado: a definir o propuesta</span>');
