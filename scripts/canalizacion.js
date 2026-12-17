@@ -354,7 +354,7 @@ function filasTecho(c) {
   }
   filas.push(fila('adhesivo', 'Adhesivo para PVC 125 cc', 2, ''));
   filas.push(fila('octogonal', 'Caja octogonal', n('luz') + n('vent') + chicas + 1, '', `${n('luz') + n('vent')} de luces y ventiladores + ${chicas} de paso con tapa ciega + 1 de repuesto`));
-  filas.push(fila('gancho', 'Gancho o soporte de ventilador a la estructura del techo', n('vent'), '', 'Comedor, Living y Hab. 3. El peso no va a la caja ni al Durlock'));
+  filas.push(fila('gancho', 'Gancho o soporte de ventilador a la estructura del techo', n('vent'), '', 'Comedor, Living y Hab. 3, y en Hab. 1 y Hab. 2 por si a futuro se pone ventilador. El peso no va a la caja ni al Durlock'));
   filas.push(fila('paso', 'Caja de paso con tapa, para dejar registro en el cielorraso', n('paso'), '', 'Las de la zona privada (Hab. 2 y pasillo, ≈ 20×20), la de la Cocina y las 2 del Antebaño, estancas (siguen con la galería)'));
   filas.push(fila('fijacion', 'Fijación de cada caja a la estructura del Durlock (travesaño de perfil)', T.cajas.length, '', 'No colgarlas con varillas de largo fijo: el techo es inclinado'));
   filas.push(fila('corrugado', 'Corrugado de 20 mm para las luces de la barra y la tira LED de la Cocina', 6, 'm', 'Desde K1 hasta cada luz de la barra y la tira', '≈ 6 m'));

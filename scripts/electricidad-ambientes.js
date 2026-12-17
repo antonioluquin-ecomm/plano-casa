@@ -25,14 +25,13 @@ const D = 0.09; // separación de la pared para los puntos de pared
 // t: luz | toma | llave | aire ; c: circuito ; d: true = toma doble ; n: botones de la llave ; q: true = a definir / propuesto ; tip: texto al pasar el mouse
 const AMBIENTES = {
   'habitacion-1': { items: [
-    { t: 'luz', xe: 1, ys: 0.75, c: 'IUG2', tip: 'Spot — IUG 2' },
-    { t: 'luz', xe: 1, ys: 2.25, c: 'IUG2', tip: 'Spot — IUG 2' },
+    { t: 'luz', xe: 1, ys: 1.5, c: 'IUG2', tip: 'Luz central, con caja con gancho para ventilador de techo, por si a futuro se cambia la luz por un ventilador con luz — IUG 2' },
     { t: 'llave', xe: 1.05, ys: 3 - D, n: 1, tip: 'Llave simple (1,10 m) — IUG 2' },
     { t: 'toma', xe: 1.2, ys: 3 - D, c: 'IUG2', tip: 'Toma general, en la misma caja que la llave (1,10 m), en el circuito de luces — IUG 2' },
     { t: 'toma', xe: 0.25, ys: D, c: 'TUG2', d: true, tip: 'Toma doble de la mesa de luz (0,30 m) — TUG 2' },
   ] },
   'habitacion-2': { items: [
-    { t: 'luz', xe: 1.5, ys: 1.9, c: 'IUG2', tip: 'Luz central — IUG 2' },
+    { t: 'luz', xe: 1.5, ys: 1.9, c: 'IUG2', tip: 'Luz central, con caja con gancho para ventilador de techo, por si a futuro se cambia la luz por un ventilador con luz — IUG 2' },
     { t: 'llave', xe: 1.73, ys: D, n: 1, tip: 'Llave simple (1,10 m), pared sur, entre el ropero y el marco de la puerta — IUG 2' },
     { t: 'toma', xe: D, ys: 1.55, c: 'TUG2', d: true, tip: 'Toma doble de cabecera (0,30 m) — TUG 2' },
     { t: 'toma', xe: D, ys: 3.3, c: 'TUG2', d: true, tip: 'Toma doble de cabecera (0,30 m) — TUG 2' },
@@ -138,7 +137,7 @@ function dibujar(it) {
 }
 // Número de fila de la tabla de electricidad.html (sin contar encabezados ni subtítulos de grupo) para cada punto, en el orden de items.
 const FILAS = {
-  'habitacion-1': [1, 1, 2, 4, 3],
+  'habitacion-1': [1, 2, 4, 3],
   'habitacion-2': [1, 2, 3, 3, 4, 2, 5],
   'habitacion-3': [1, 2, 3, 4, 4, 5, 6],
   'living-comedor': [1, 3, 4, 2, 6, 7, 7, 8, 5, 9, 9, 10, 10],

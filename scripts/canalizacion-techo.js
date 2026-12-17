@@ -23,9 +23,8 @@ const CAJAS = [
   // zona privada (IUG 2 + TUG 2)
   { id: 'GH', corto: 'Paso Hab. 2', nombre: 'Caja de paso de la zona privada (techo de Hab. 2)', t: 'paso', red: 'privada', x: 5.0, y: 6.4 },
   { id: 'G', corto: 'Paso pasillo', nombre: 'Caja de paso del pasillo', t: 'paso', red: 'privada', x: 6.0, y: 3.75, padre: 'GH', via: [[5.0, 3.75]] },
-  { id: 'H1', nombre: 'Spot Hab. 1 (norte)', t: 'luz', red: 'privada', x: 6.5, y: 2.25, c: 'IUG2', padre: 'G', via: [[6.5, 3.75]] },
-  { id: 'H1b', nombre: 'Spot Hab. 1 (sur)', t: 'luz', red: 'privada', x: 6.5, y: 0.75, c: 'IUG2', padre: 'H1' },
-  { id: 'H2', nombre: 'Luz de Hab. 2', t: 'luz', red: 'privada', x: 5.0, y: 6.1, c: 'IUG2', padre: 'GH' },
+  { id: 'H1', nombre: 'Luz de Hab. 1 (preparada para ventilador)', t: 'vent', red: 'privada', x: 6.5, y: 1.5, c: 'IUG2', padre: 'G', via: [[6.5, 3.75]] },
+  { id: 'H2', nombre: 'Luz de Hab. 2 (preparada para ventilador)', t: 'vent', red: 'privada', x: 5.0, y: 6.1, c: 'IUG2', padre: 'GH' },
   { id: 'PH3', corto: 'Paso Hab. 3', nombre: 'Caja de paso junto al ventilador de Hab. 3 (octogonal con tapa ciega)', t: 'paso', chica: true, red: 'privada', x: 8.25, y: 5.7, padre: 'GH', via: [[8.25, 6.4]] },
   { id: 'H3', nombre: 'Ventilador de Hab. 3', t: 'vent', red: 'privada', x: 8.25, y: 6.2, c: 'IUG2', padre: 'PH3' },
   { id: 'B1', nombre: 'Luz del Baño, zona inodoro (IP44)', t: 'luz', red: 'privada', x: 9.25, y: 2.72, c: 'IUG4', padre: 'G', via: [[8.3, 3.75], [8.3, 2.72]] },
