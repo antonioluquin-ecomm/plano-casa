@@ -170,6 +170,7 @@ for (const f of pages) for (const [re, msg] of prohibidos) if (re.test(sinOrigin
   const comp = read('computo.html');
   for (const [k, q] of Object.entries(esperado)) {
     const r = filas.find((x) => x.k === k);
+    if (!r && q === 0) continue; // no se compra: la fila puede no estar
     if (!r || r.q !== q) {
       fail('scripts/compra/pagina/data.json', `la compra tiene ${r ? r.q : 0} de "${k}" y las fichas piden ${q}: correr node scripts/compra/generar.js`);
       continue;

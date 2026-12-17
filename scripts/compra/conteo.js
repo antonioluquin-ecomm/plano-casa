@@ -7,7 +7,7 @@ const { AMBIENTES } = require('../electricidad-ambientes.js');
 function ambiente(nombre, it) {
   if (nombre !== 'bano-lavadero') return nombre;
   if (it.fut) return 'lavadero';
-  return /IP44/.test(it.tip) ? 'bano' : 'antebano';
+  return /Baño \(1,10 m\)|IP44/.test(it.tip) ? 'bano' : 'antebano';
 }
 
 // Qué se compra para cada toma (solo lo de ahora: sin la etapa galería ni la Galería)

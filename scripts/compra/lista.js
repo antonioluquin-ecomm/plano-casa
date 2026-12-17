@@ -10,7 +10,7 @@ const tapon=all.find(c=>/Tap[oó]n Ciego Sica Life/i.test(c.name));
 const SK=[
  ['Protecciones',[
   ['dif',1,'Disyuntor diferencial 2x40A 30 mA Sica','',g('dif')],
-  ['t20',6,'Térmica bipolar 2x20A 4,5 kA Sica','No está en la web: pedirla por código 0LLT02-102020. Eran 7: TUG 4 y Lavadero se compran con la galería',{price:'9.920',img:'https://http2.mlstatic.com/D_Q_NP_2X_772138-MLA120019458266_112026-E.webp'}],
+  ['t20',7,'Térmica bipolar 2x20A 4,5 kA Sica','No está en la web: pedirla por código 0LLT02-102020. Van las 7, también las de TUG 4 y el Lavadero',{price:'9.920',img:'https://http2.mlstatic.com/D_Q_NP_2X_772138-MLA120019458266_112026-E.webp'}],
   ['t10',3,'Térmica bipolar 2x10A 4,5 kA Sica','No está en la web: código 0LLT02-102010',{price:'9.920',img:'https://http2.mlstatic.com/D_Q_NP_2X_772138-MLA120019458266_112026-E.webp'}],
  ]],
  ['Tablero',[
@@ -40,8 +40,8 @@ const SK=[
   ['tdoble',C.tdoble,'Toma doble 10A completo','Eran 18: 2 de la mesada de la Cocina pasan a la llave + toma, se saca 1 de la pared sur de la Cocina, se suman 2 donde iban los USB, 1 en el Antebaño (secador), 1 alta para la TV colgada del Living y 1 al lado de la TV de la Hab. 3, la de la heladera pasa a simple y las 3 del Lavadero se compran con la galería',g('tdoble')],
   ['t20a',3,'Toma 20A completo','Para los aires',g('t20a')],
   ['tsimple',C.tsimple,'Toma simple 10A completo','Microondas, campana y heladera',g('tsimple')],
-  ['ll1pt',C.ll1pt,'Llave 1 interruptor + toma 10A completa','Cocina A, B y C, Hab. 1, Hab. 2 y Hab. 3: llave y toma en la misma caja',all.find(c=>/^Llave 1 Interruptor y Tomacorriente 10A Sica Life/i.test(c.name))],
-  ['l2p',2,'Llave 2 puntos completa','Antebaño (luz central · espejo) y Baño (luces · extractor)',g('l2p')],
+  ['ll1pt',C.ll1pt,'Llave 1 interruptor + toma 10A completa','Cocina A, B y C, Hab. 1, Hab. 2, Hab. 3 y Baño: llave y toma en la misma caja',all.find(c=>/^Llave 1 Interruptor y Tomacorriente 10A Sica Life/i.test(c.name))],
+  ['l2p',1,'Llave 2 puntos completa','Antebaño (luz central · espejo)',g('l2p')],
   ['lcomb',2,'Llave 1 combinación completa','Antebaño (luz del pasillo desde el recodo) y entrada del pasillo (luz del pasillo)',g('lcomb')],
   ['m1p',2,'Módulo interruptor de medio módulo (botón finito)','Llaves triples del Living (3 botones finitos + perilla en una tapa de 5x10): luces de la galería en la sur, tapia y frente en la norte. Confirmar en el local que la línea tiene botones de medio módulo (precio estimado)',g('m1p')],
   ['mcomb',4,'Módulo combinación de medio módulo (botón finito)','Dos en cada llave triple del Living: luz del Comedor + luz del medio, y luz del Living (precio estimado)',g('mcomb')],
@@ -51,7 +51,6 @@ const SK=[
   ['bast',3,'Bastidor 3 módulos','Pasillo: caja de la toma (toma + intermedio). Living: las dos llaves triples con variador',g('bast')],
   ['tapa3',3,'Tapa 3 módulos blanca','Caja de la toma del pasillo y las dos triples del Living',g('tapa3')],
   ['tapon',1,'Tapón ciego','Tapa el hueco libre de la caja de la toma del pasillo',tapon],
-  ['tip44',C.ip44,'Toma IP44 con tapa','No está en la web: pedirla en el local. Baño, al lado de la llave B',{price:'0'}],
   ]],
 ];
 const ML=[

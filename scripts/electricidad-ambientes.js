@@ -94,11 +94,10 @@ const AMBIENTES = {
     { t: 'luz', px: [101.5, 250], c: 'IUG4', tip: 'Baño: luz zona inodoro/bidet (IP44) — IUG 4' },
     { t: 'luz', px: [101.5, 304], c: 'IUG4', tip: 'Baño: luz arriba de la ducha (IP65) — IUG 4' },
     { t: 'luz', px: [129, 202], c: 'IUG4', tip: 'Baño: luz sobre el espejo, adelantada — IUG 4' },
-    { t: 'llave', px: [110, 190], pin: [93, 196], n: 2, tip: 'Llave B doble (1,10 m): 1 las 3 luces del Baño y la tira LED del nicho · 2 extractor — IUG 4' },
-    { t: 'toma', px: [115, 189], c: 'IUG4', tip: 'Toma IP44 con tapa (1,10 m), en caja propia al lado de la llave B, lejos de la ducha — IUG 4' },
-    { t: 'ext', px: [136, 317], c: 'IUG4', tip: 'Extractor, muro oeste arriba sobre la ducha (sale directo afuera) — IUG 4' },
+    { t: 'llave', px: [110, 190], pin: [93, 196], n: 1, tip: 'Llave B (1,10 m), con su toma en la misma caja, junto a la puerta: las 3 luces del Baño y la tira LED del nicho — IUG 4' },
+    { t: 'toma', px: [115, 189], c: 'IUG4', tip: 'Toma del Baño (1,10 m), en la misma caja que la llave B, junto a la puerta, lejos de la ducha y del bidet — IUG 4' },
     { t: 'toma', px: [20, 72], c: 'IUG4', fut: true, tip: 'Etapa galería — Toma IP44 con tapa (1,10 m), en caja propia al lado de la llave del Lavadero — IUG 4' },
-    { t: 'tira', px: [[75, 309.5, 99.5, 309.5]], pin: [70, 309.5], c: 'IUG4', tip: 'Tira LED del nicho de la ducha (IP65, 12 V; la fuente va en el cielorraso, fuera de la ducha): se prende con las luces del Baño, botón 1 de la llave B — IUG 4' },
+    { t: 'tira', px: [[75, 309.5, 99.5, 309.5]], pin: [70, 309.5], c: 'IUG4', tip: 'Tira LED del nicho de la ducha (IP65, 12 V; la fuente va en el cielorraso, fuera de la ducha): se prende con las luces del Baño, con la llave B — IUG 4' },
   ] },
   'pasillo': { items: [
     { t: 'luz', xe: 1.25, ys: 2.2, c: 'IUG2', tip: 'Luz del pasillo ancho — IUG 2' },
@@ -144,7 +143,7 @@ const FILAS = {
   'galeria': [2, 3, 5, 5, 6, 7],
   'pasillo': [1, 1, 2, 3, 4, 0], // la llave intermedia va en la caja de la toma: un solo número
   'cocina': [1, 2, 2, 3, 4, 5, 6, 7, 5, 8, 9, 10, 11, 9],
-  'bano-lavadero': [1, 1, 2, 3, 4, 5, 6, 6, 7, 0, 8, 9, 9, 9, 11, 12, 13, 2, 10],
+  'bano-lavadero': [1, 1, 2, 3, 4, 5, 6, 6, 7, 0, 8, 9, 9, 9, 11, 11, 2, 10],
 };
 function pin(it, r) {
   if (!r) return '';

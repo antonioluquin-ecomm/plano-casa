@@ -4,11 +4,11 @@ const C=require('./conteo.js').compra; // cantidades de tomas contadas desde las
 const G=[
 ['Protecciones (todas bipolares, curva C)',[
  ['1','Interruptor diferencial bipolar 40 A / 30 mA','',''],
- ['6','Interruptor termomagnético bipolar 20 A, curva C','','c','7'],
+ ['7','Interruptor termomagnético bipolar 20 A, curva C','',''],
  ['3','Interruptor termomagnético bipolar 10 A, curva C','',''],
 ]],
 ['Accesorios del tablero',[
- ['1','Bornera repartidora de tierra para riel DIN','para 11 cables',''],
+ ['1','Bornera repartidora de tierra para riel DIN, verde','para 11 cables',''],
  ['2 m','Cable unipolar 6 mm² marrón','',''],
  ['2 m','Cable unipolar 6 mm² celeste','',''],
  ['50','Puntera hueca pre-aislada 6 mm²','',''],
@@ -34,10 +34,9 @@ const G=[
  [String(C.tsimple),'Toma simple 10 A','','c','1'],
  [String(C.ll1pt),'Llave armada: 1 punto + toma 10 A','en la misma caja','n'],
  ['2','Llave armada en caja de 5x10: 1 punto + 2 combinaciones + variador de ventilador','3 botones de medio módulo y la perilla en una sola tapa, sin toma','c','2 de 1 punto + 2 combinaciones'],
- ['2','Llave armada: 2 puntos','','c','1'],
+ ['1','Llave armada: 2 puntos','',''],
  ['2','Llave armada: 1 combinación','','c','1'],
  ['1','Armado: toma 10 A + 1 intermedio (cruce)','','n'],
- [String(C.ip44),'Toma exterior IP44 con tapa','para el baño','n'],
 ]],
 ];
 const SALE=[['1','Peine de conexión bipolar','se compra aparte'],['7','Portalámpara de obra E27',''],['2','Llave armada: 1 punto',''],['2','Llave armada: 1 punto + variador de ventilador',''],['2','Módulo cargador USB (USB-A + USB-C)',''],['1','Llave armada: 1 combinación + 1 punto','']];
