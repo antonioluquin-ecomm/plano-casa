@@ -1,42 +1,32 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 520" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t">
-  <title id="t">Las dos llaves triples del Living: una sola tapa de 5×10 con 3 botones finitos y la perilla del variador de ventilador, sin toma</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 490" font-family="Segoe UI, Arial, sans-serif" role="img" aria-labelledby="t">
+  <title id="t">Las dos llaves triples del Living: caja común de 5×10 con 3 módulos en una tapa, sin toma y sin variador</title>
   <defs>
     <filter id="sombra" x="-20%" y="-10%" width="140%" height="125%"><feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity=".18"/></filter>
     <g id="boton">
-      <rect width="96" height="34" rx="4" fill="#f7f6f2" stroke="#c9c4b8"/>
-      <rect x="8" y="6" width="80" height="22" rx="3" fill="#fff" stroke="#bdb7aa"/>
-      <ellipse cx="74" cy="17" rx="4" ry="2.8" fill="none" stroke="#9d978a" stroke-width="1.2"/>
-    </g>
-    <g id="perilla">
-      <rect width="96" height="64" rx="4" fill="#f7f6f2" stroke="#c9c4b8"/>
-      <circle cx="48" cy="32" r="18" fill="#fff" stroke="#9d978a" stroke-width="1.4"/>
-      <line x1="48" y1="32" x2="48" y2="18" stroke="#6d675c" stroke-width="2.2" stroke-linecap="round"/>
-      <path d="M 24 50 A 27 27 0 0 1 24 14" fill="none" stroke="#c9c4b8" stroke-width="1.2" stroke-dasharray="2 2"/>
-      <path d="M 72 50 A 27 27 0 0 0 72 14" fill="none" stroke="#c9c4b8" stroke-width="1.2" stroke-dasharray="2 2"/>
+      <rect width="96" height="58" rx="4" fill="#f7f6f2" stroke="#c9c4b8"/>
+      <rect x="10" y="8" width="76" height="42" rx="4" fill="#fff" stroke="#bdb7aa"/>
+      <ellipse cx="72" cy="29" rx="4" ry="2.8" fill="none" stroke="#9d978a" stroke-width="1.2"/>
     </g>
     <g id="tapa">
       <rect width="130" height="230" rx="14" fill="#fff" stroke="#d6d1c6" filter="url(#sombra)"/>
-      <use href="#boton" x="17" y="22"/>
-      <use href="#boton" x="17" y="62"/>
-      <use href="#boton" x="17" y="102"/>
-      <use href="#perilla" x="17" y="144"/>
+      <use href="#boton" x="17" y="20"/>
+      <use href="#boton" x="17" y="88"/>
+      <use href="#boton" x="17" y="156"/>
     </g>
   </defs>
 
-  <rect width="720" height="520" fill="#fbfaf7"/>
-  <text x="360" y="30" font-size="17" font-weight="700" fill="#2b2822" text-anchor="middle">Llaves triples del Living: 3 botones finitos + perilla, en una sola tapa</text>
-  <text x="360" y="50" font-size="12" fill="#6d675c" text-anchor="middle">Caja común de 5×10, sin toma · a 1,10 m del piso · botones de medio módulo, como la Jeluz Verona de la foto</text>
+  <rect width="720" height="490" fill="#fbfaf7"/>
+  <text x="360" y="30" font-size="17" font-weight="700" fill="#2b2822" text-anchor="middle">Llaves triples del Living: 3 módulos en una tapa</text>
+  <text x="360" y="50" font-size="12" fill="#6d675c" text-anchor="middle">Caja común de 5×10, sin toma y sin variador · a 1,10 m del piso · Sica Life blanco</text>
 
-  <!-- LLAVE SUR -->
   <text x="180" y="84" font-size="14" font-weight="700" fill="#2b2822" text-anchor="middle">Llave sur — entrada</text>
   <text x="180" y="101" font-size="11" fill="#6d675c" text-anchor="middle">muro sur, lado oeste de la corrediza</text>
   <g transform="translate(115 115)">
     <use href="#tapa"/>
     <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
-      <circle cx="0" cy="39" r="10" fill="#8d6e63"/><text x="0" y="43">1</text>
-      <circle cx="0" cy="79" r="10" fill="#c99700"/><text x="0" y="83">2</text>
-      <circle cx="0" cy="119" r="10" fill="#c99700"/><text x="0" y="123">3</text>
-      <circle cx="0" cy="176" r="10" fill="#c99700"/><text x="0" y="180">P</text>
+      <circle cx="0" cy="49" r="10" fill="#8d6e63"/><text x="0" y="53">1</text>
+      <circle cx="0" cy="117" r="10" fill="#c99700"/><text x="0" y="121">2</text>
+      <circle cx="0" cy="185" r="10" fill="#c99700"/><text x="0" y="189">3</text>
     </g>
   </g>
   <g font-size="12.5" fill="#2b2822" transform="translate(40 380)">
@@ -46,21 +36,16 @@
     <text x="22" y="24"><tspan font-weight="700">Luz del Comedor + luz del medio</tspan> · combinación</text>
     <circle cx="8" cy="44" r="8" fill="#c99700"/><text x="8" y="48" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
     <text x="22" y="48"><tspan font-weight="700">Luz del Living</tspan> · combinación</text>
-    <circle cx="8" cy="68" r="8" fill="#c99700"/><text x="8" y="72" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">P</text>
-    <text x="22" y="72"><tspan font-weight="700">Perilla: velocidad del ventilador</tspan></text>
-    <text x="22" y="88">del Comedor (variador de ventilador)</text>
   </g>
 
-  <!-- LLAVE NORTE -->
   <text x="540" y="84" font-size="14" font-weight="700" fill="#2b2822" text-anchor="middle">Llave norte — puerta norte</text>
   <text x="540" y="101" font-size="11" fill="#6d675c" text-anchor="middle">muro norte, entre la ventana y la puerta</text>
   <g transform="translate(475 115)">
     <use href="#tapa"/>
     <g font-size="12" font-weight="700" fill="#fff" text-anchor="middle">
-      <circle cx="0" cy="39" r="10" fill="#c99700"/><text x="0" y="43">1</text>
-      <circle cx="0" cy="79" r="10" fill="#c99700"/><text x="0" y="83">2</text>
-      <circle cx="0" cy="119" r="10" fill="#8d6e63"/><text x="0" y="123">3</text>
-      <circle cx="0" cy="176" r="10" fill="#c99700"/><text x="0" y="180">P</text>
+      <circle cx="0" cy="49" r="10" fill="#c99700"/><text x="0" y="53">1</text>
+      <circle cx="0" cy="117" r="10" fill="#c99700"/><text x="0" y="121">2</text>
+      <circle cx="0" cy="185" r="10" fill="#8d6e63"/><text x="0" y="189">3</text>
     </g>
   </g>
   <g font-size="12.5" fill="#2b2822" transform="translate(400 380)">
@@ -70,11 +55,8 @@
     <text x="22" y="24"><tspan font-weight="700">Luz del medio + luz del Comedor</tspan> · combinación</text>
     <circle cx="8" cy="44" r="8" fill="#8d6e63"/><text x="8" y="48" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">3</text>
     <text x="22" y="48"><tspan font-weight="700">Tapia y frente</tspan> (IUG 3)</text>
-    <circle cx="8" cy="68" r="8" fill="#c99700"/><text x="8" y="72" font-size="10" font-weight="700" fill="#fff" text-anchor="middle">P</text>
-    <text x="22" y="72"><tspan font-weight="700">Perilla: velocidad del ventilador</tspan></text>
-    <text x="22" y="88">del Living (variador de ventilador)</text>
   </g>
 
-  <text x="360" y="496" font-size="11.5" fill="#6d675c" text-anchor="middle">La perilla es un <tspan font-weight="700" fill="#2b2822">variador de ventilador</tspan>, no un dimmer de luz. Ventiladores del Living y el Comedor: sin control remoto.</text>
-  <text x="360" y="512" font-size="11" fill="#8a847a" text-anchor="middle">Combinaciones: botón 2 sur ↔ botón 2 norte · botón 3 sur ↔ botón 1 norte · Amarillo: IUG 1 · Marrón: IUG 3 (afuera)</text>
+  <text x="360" y="456" font-size="11.5" fill="#6d675c" text-anchor="middle">La velocidad de los ventiladores del Living y el Comedor se maneja desde el ventilador (control remoto o cadena), no desde la pared.</text>
+  <text x="360" y="474" font-size="11" fill="#8a847a" text-anchor="middle">Combinaciones: botón 2 sur ↔ botón 2 norte · botón 3 sur ↔ botón 1 norte · Amarillo: IUG 1 · Marrón: IUG 3 (afuera)</text>
 </svg>

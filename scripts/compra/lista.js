@@ -43,12 +43,11 @@ const SK=[
   ['ll1pt',C.ll1pt,'Llave 1 interruptor + toma 10A completa','Cocina A, B y C, Hab. 1, Hab. 2, Hab. 3 y Baño: llave y toma en la misma caja',all.find(c=>/^Llave 1 Interruptor y Tomacorriente 10A Sica Life/i.test(c.name))],
   ['l2p',1,'Llave 2 puntos completa','Antebaño (luz central · espejo)',g('l2p')],
   ['lcomb',2,'Llave 1 combinación completa','Antebaño (luz del pasillo desde el recodo) y entrada del pasillo (luz del pasillo)',g('lcomb')],
-  ['m1p',2,'Módulo interruptor de medio módulo (botón finito)','Llaves triples del Living (3 botones finitos + perilla en una tapa de 5x10): luces de la galería en la sur, tapia y frente en la norte. Confirmar en el local que la línea tiene botones de medio módulo (precio estimado)',g('m1p')],
-  ['mcomb',4,'Módulo combinación de medio módulo (botón finito)','Dos en cada llave triple del Living: luz del Comedor + luz del medio, y luz del Living (precio estimado)',g('mcomb')],
+  ['m1p',2,'Módulo interruptor 1 punto Sica Life','Llaves triples del Living (3 módulos en una tapa de 5x10): luces de la galería en la sur, tapia y frente en la norte',g('m1p')],
+  ['mcomb',4,'Módulo combinación Sica Life','Dos en cada llave triple del Living: luz del Comedor + luz del medio, y luz del Living',g('mcomb')],
   ['mint',1,'Módulo intermedio (llave de cruce) Sica Life','No está en la web: pedirlo en el local. Pasillo: caja de la toma (luz del pasillo)',{price:'0'}],
-  ['mvar',2,'Módulo variador universal 400W Sica Life (para ventilador)','Velocidad de los ventiladores del Living y del Comedor, uno en cada llave triple. Es el ítem 23 de la cotización: confirmar en el local que sirve para ventilador de techo',all.find(c=>/^Módulo Dimmer Universal 400W Sica Life Blanco/i.test(c.name))],
   ['mtoma',(C['modulo-triple']||0)+(C['modulo-intermedia']||0),'Módulo tomacorriente binorma 10A','Para la caja de la toma del pasillo (toma + intermedio)',PAT('Módulo Tomacorriente binorma 10A Sica Life')||all.find(c=>/Módulo Tomacorriente binorma 10A Sica Life/i.test(c.name))],
-  ['bast',3,'Bastidor 3 módulos','Pasillo: caja de la toma (toma + intermedio). Living: las dos llaves triples con variador',g('bast')],
+  ['bast',3,'Bastidor 3 módulos','Pasillo: caja de la toma (toma + intermedio). Living: las dos llaves triples',g('bast')],
   ['tapa3',3,'Tapa 3 módulos blanca','Caja de la toma del pasillo y las dos triples del Living',g('tapa3')],
   ['tapon',1,'Tapón ciego','Tapa el hueco libre de la caja de la toma del pasillo',tapon],
   ]],
@@ -59,11 +58,18 @@ const ML=[
 ML.push(['tapapeine',1,'Tapa de extremo para peine bipolar Brinna, pack x10','Tapan los extremos cortados de los peines',{price:'4.313',href:'https://www.mercadolibre.com.ar/tapa-extremo-para-puente-peine-bipolar-2p-brinna-pack-x10/up/MLAU3193991802',img:'https://http2.mlstatic.com/D_Q_NP_2X_788832-MLA90003934665_082025-E.webp'}]);
 ML.push(['conpeine',4,'Conector de ingreso superior para peine Brinna 63 A, blanco 16 mm','2 por peine (fase y neutro): por ahí entra la alimentación desde el diferencial',{price:'3.850',href:'https://www.mercadolibre.com.ar/conector-para-peine-brinna-ingreso-superior-63amp-blanco-16mm/p/MLA50307023',img:'https://http2.mlstatic.com/D_Q_NP_2X_896293-MLA99462364118_112025-E.webp'}]);
 ML.push(['protpeine',1,'Protector de polos Brinna para peine (amarillo)','Tapa los dientes del peine que quedan sin térmica',{price:'5.917',href:'https://www.mercadolibre.com.ar/protector-de-polos-brinna-p-peines-de-conexion-electrico/up/MLAU3183843677',img:'https://http2.mlstatic.com/D_Q_NP_2X_857902-MLA104534284075_012026-E.webp'}]);
+// Lo que ya se compró, según las boletas (Santiago Kohn 16 y 17/12/2026, NoaLed 17/12/2026).
+// [dónde, cuántos]: si falta la clave, todavía no se compró.
+const SK17='Santiago Kohn, 17/12',NOA='NoaLed, 17/12';
+const COMPRADO={};
+for(const k of ['dif','t20','t10','born','c6m','c6c','p6','p25','cintar','cintaa','cintav','c15v','c15r','c15c','jab','tomac','cajai','c10','tdoble','t20a','tsimple','ll1pt','l2p','lcomb','m1p','mcomb'])COMPRADO[k]=[SK17];
+COMPRADO.c25m=[NOA];COMPRADO.c25c=[NOA];
+COMPRADO.bast=[SK17,2];COMPRADO.tapa3=[SK17,2]; // las dos de las triples del Living; falta la de la caja de la toma del pasillo
 const num=s=>+String(s).replace(/\./g,'').replace(',','.');
 const imgs={};
 // Baja la foto de cada producto una sola vez (si ya está en pagina/img, no la vuelve a bajar)
 function dl(k,u){if(!u)return null;const fn='img/'+k+'.webp',dst=path.join(PAG,fn);const ok=()=>fs.existsSync(dst)&&fs.statSync(dst).size>=500;if(ok())return fn;try{execSync('curl -s -L -A "Mozilla/5.0" -o "'+dst+'" "'+u+'"');return ok()?fn:null;}catch(e){return null}}
-const row=([k,q,n,note,p])=>{const pu=num(p.price);return {k,q,n,note,pu,sub:q*pu,href:p.href||'',img:dl(k,p.img)};};
+const row=([k,q,n,note,p])=>{const pu=num(p.price);const c=COMPRADO[k];return {k,q,n,note,pu,sub:q*pu,href:p.href||'',img:dl(k,p.img),...(c?{b:c[0],bq:c[1]||q}:{})};};
 const data={sk:SK.map(([t,rs])=>({t,rows:rs.map(row)})),ml:ML.map(row)};
 fs.writeFileSync(path.join(PAG,'data.json'),JSON.stringify(data));
 const tot=data.sk.flatMap(s=>s.rows).reduce((a,r)=>a+r.sub,0),tml=data.ml.reduce((a,r)=>a+r.sub,0);

@@ -113,7 +113,7 @@ function cuentas() {
   const ahora = grupos.filter((g) => !g.galeria);
   const ptsAhora = ahora.flatMap((g) => g.puntos);
   const cajas = ptsAhora.filter((p) => p.caja && !p.mismaCaja).length;
-  const cajas10 = ptsAhora.filter((p) => p.caja10).length; // llave triple + variador: no entra en 5×10
+  const cajas10 = ptsAhora.filter((p) => p.caja10).length; // más de 3 módulos: no entra en 5×10
   const metrosBajada = ahora.reduce((t, g) => t + g.largo, 0);
   const faltan = canos.filter((k) => !k.hecho && k.sube !== false);
   const porDiam = {};
@@ -170,7 +170,7 @@ function filasEtapa1(c) {
   const mBaj = c.metrosBajada * (1 + DESPERDICIO);
   const filas = [
     fila('cajaRect', 'Caja rectangular de embutir 5×10 (llaves, tomas y aires)', conRep(c.cajas - c.cajas10), '', `${c.cajas - c.cajas10} en las paredes + 10 % de repuesto`),
-    fila('caja10', 'Caja cuadrada de embutir 10×10 (llaves triples del Living con su variador de ventilador: 4 módulos)', c.cajas10, '', 'En una de 5×10 entran 3 módulos'),
+    fila('caja10', 'Caja cuadrada de embutir 10×10 (para más de 3 módulos)', c.cajas10, '', 'Las llaves triples del Living entran en una de 5×10'),
     fila('cano20', 'Caño de 20 mm para las bajadas', Math.ceil(mBaj / 3), 'barras de 3 m', `${c.ahora.length} bajadas, ≈ ${coma(c.metrosBajada, 1)} m + ${DESPERDICIO * 100} % de desperdicio = ${Math.ceil(mBaj)} m. Rígido o corrugado: lo decide el electricista`),
     fila('curva20', 'Curva de 90° de 20 mm (salida de cada bajada al entretecho)', c.ahora.length, '', 'Solo si las bajadas van en caño rígido; el corrugado se dobla'),
     fila('conector20', 'Conector caño-caja de 20 mm', c.cajas, '', 'Uno por caja'),
@@ -325,7 +325,7 @@ function filasTecho(c) {
   }
   // Retornos: cada botón de una llave lleva un cable desde la llave hasta su luz (bajada + tramo hasta la caja del techo),
   // de la sección del circuito de luces. Viajeros: 2 cables entre las llaves de cada combinación (estimado: ventilador del
-  // las dos combinaciones entre las triples del Living (luz del Comedor + medio, y luz del Living) ≈ 9 m cada una, luz del pasillo ≈ 6 + 6 m). El variador suma un retorno: el motor del ventilador.
+  // las dos combinaciones entre las triples del Living (luz del Comedor + medio, y luz del Living) ≈ 9 m cada una, luz del pasillo ≈ 6 + 6 m).
   let retornos = 0;
   for (const g of c.ahora) {
     for (const p of g.puntos) {

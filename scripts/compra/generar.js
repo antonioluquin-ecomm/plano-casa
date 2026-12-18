@@ -18,8 +18,6 @@ console.log(node('lista.js').split('\n')[0]);
 // 2. Páginas para imprimir
 const pdfs = [
   ['lista-compra-electricidad.pdf', 'lista.html', 'pdf-lista.js', []],
-  ['pedido-presupuesto-electricidad.pdf', 'pedido.html', 'pdf-pedido.js', []],
-  ['pedido-presupuesto-electricidad-simple.pdf', 'pedido-simple.html', 'pdf-pedido.js', ['simple']],
 ];
 for (const [, html, script, extra] of pdfs) node(script, path.join(TMP, html), ...extra);
 
