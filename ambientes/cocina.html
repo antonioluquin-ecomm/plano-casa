@@ -79,8 +79,8 @@ p{font-size:13px;line-height:1.65}
 <line class="dim" x1="121" y1="14" x2="121" y2="164"/><line class="dimt" x1="118.5" y1="14" x2="123.5" y2="14"/><line class="dimt" x1="118.5" y1="164" x2="123.5" y2="164"/><text class="dt" x="126.5" y="89" transform="rotate(-90 126.5 89)">3.00</text><line class="dim" x1="14" y1="171" x2="114" y2="171"/><line class="dimt" x1="14" y1="168.5" x2="14" y2="173.5"/><line class="dimt" x1="114" y1="168.5" x2="114" y2="173.5"/><text class="dt" x="64" y="175.5">2.00</text>
 </g><g class="layer" data-layer="electricidad">
 <circle class="elec-luz" cx="64" cy="89" r="3" style="stroke:#c99700;stroke-width:1.4"><title>Luz central de la Cocina — IUG 1</title></circle>
-<circle class="elec-luz" cx="5.3" cy="39" r="3" style="stroke:#c99700;stroke-width:1.4" stroke-dasharray="2 1.4"><title>Luz sobre la mesada-barra, spot o colgante a definir (lado sur) — IUG 1</title></circle>
-<circle class="elec-luz" cx="5.3" cy="81.7" r="3" style="stroke:#c99700;stroke-width:1.4" stroke-dasharray="2 1.4"><title>Luz sobre la mesada-barra, spot o colgante a definir (lado norte) — IUG 1</title></circle>
+<circle class="elec-luz" cx="5.3" cy="39" r="3" style="stroke:#c99700;stroke-width:1.4" stroke-dasharray="2 1.4"><title>Luz de la mesada-barra (lado sur): boca dentro de la franja de madera del techo, alimenta los spots embutidos — IUG 1</title></circle>
+<circle class="elec-luz" cx="5.3" cy="81.7" r="3" style="stroke:#c99700;stroke-width:1.4" stroke-dasharray="2 1.4"><title>Luz de la mesada-barra (lado norte): boca dentro de la franja de madera del techo, alimenta los spots embutidos — IUG 1</title></circle>
 <line class="elec-tira" x1="105" y1="19" x2="105" y2="68.5" style="stroke:#c99700;stroke-width:2.6;stroke-linecap:round"><title>Tira LED bajo la alacena, desde la pared sur hasta el hueco de la heladera, cortada sobre el anafe — IUG 1</title></line><line class="elec-tira" x1="105" y1="99.5" x2="105" y2="124" style="stroke:#c99700;stroke-width:2.6;stroke-linecap:round"></line>
 <rect class="elec-toma" x="6.6" y="18" width="6" height="6" style="stroke:#00897b"><title>Toma sobre la barra (~1,20 m), muro sur, a 0,58 m de la ventana — ya embutida — en la misma caja que la llave C — TUG 3</title></rect><text class="elec-sw-t" x="9.6" y="22.7" style="font-size:4.6px;fill:#00897b">1</text>
 <rect class="elec-toma" x="108" y="32.3" width="6" height="6" style="stroke:#00897b"><title>Toma doble sobre mesada (~1,20 m), sobre el rincón, a 0,31–0,43 m del muro sur — ya embutida — TUG 3</title></rect><text class="elec-sw-t" x="111" y="37" style="font-size:4.6px;fill:#00897b">2</text>
@@ -124,8 +124,64 @@ p{font-size:13px;line-height:1.65}
 
 <div class="sheet">
 <h2>Cómo queda <span style="font-weight:400;color:#8a877e;font-size:12.5px">Piso porcelanato Striato Bianco pulido 57,7x57,7 · pared Calce 7,5x26</span></h2>
-<a href="../renders/ambientes/cocina.jpg" target="_blank"><img src="../renders/ambientes/cocina.jpg?v=2" alt="Cocina vista desde el Comedor" loading="lazy" style="width:100%;height:auto;display:block;border:1px solid #e3e0d7;border-radius:6px;margin-top:10px"></a>
-<p style="font-size:12px;color:#8a877e;margin:8px 0 0">Vista del Recorrido 3D desde el Comedor, con el amoblamiento revisado: barra, bacha bajo la ventana, cocina con la campana, nicho del microondas y heladera. Colores y materiales de referencia.</p>
+<style>
+.alt{position:relative;margin-top:10px}
+.alt-v{position:relative;border:1px solid #e3e0d7;border-radius:6px;overflow:hidden;background:#f4f2ec;touch-action:pan-y}
+.alt-v img{width:100%;height:auto;display:none}
+.alt-v img.on{display:block}
+.alt-b{position:absolute;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:50%;border:none;background:rgba(255,255,255,.88);box-shadow:0 1px 4px rgba(0,0,0,.25);font-size:22px;line-height:38px;color:#2e2e2b;cursor:pointer;padding:0}
+.alt-b:hover{background:#fff}
+.alt-b.p{left:10px}.alt-b.n{right:10px}
+.alt-c{position:absolute;right:10px;bottom:10px;background:rgba(46,46,43,.72);color:#fff;font-size:11.5px;padding:2px 8px;border-radius:10px}
+.alt-t{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.alt-t button{font:inherit;font-size:12.5px;border:1px solid #d8d4c8;background:#fff;color:#4a4a44;border-radius:14px;padding:4px 11px;cursor:pointer}
+.alt-t button.on{background:#2e2e2b;border-color:#2e2e2b;color:#fff}
+.alt-x p{display:none;font-size:12px;color:#8a877e;margin:8px 0 0}
+.alt-x p.on{display:block}
+</style>
+<div class="alt" id="alt" tabindex="0" aria-roledescription="carrusel" aria-label="Alternativas de la Cocina">
+<div class="alt-v">
+<img class="on" src="../renders/ambientes/cocina-final.webp" alt="Versión elegida: bajo mesada gris topo, alacena blanca, granito claro y pórtico de madera sobre la barra con 3 spots (imagen generada con IA)">
+<img src="../renders/ambientes/cocina-ia.webp" loading="lazy" alt="Alternativa 1: bajo mesada blanco, alacena de roble claro y granito gris mara (imagen generada con IA)">
+<img src="../renders/ambientes/cocina-ia-2.webp" loading="lazy" alt="Alternativa 2: bajo mesada verde salvia, alacena blanca y granito blanco Dallas, con las luces sobre la barra (imagen generada con IA)">
+<img src="../renders/ambientes/cocina-ia-3.webp" loading="lazy" alt="Alternativa 3: bajo mesada gris grafito, alacena blanca y granito negro Brasil, con colgantes negras (imagen generada con IA)">
+<img src="../renders/ambientes/cocina-ia-4.webp" loading="lazy" alt="Alternativa 4: bajo mesada de roble claro, alacena blanca y granito gris mara, con colgantes blancas (imagen generada con IA)">
+<img src="../renders/ambientes/cocina-ia-5.webp" loading="lazy" alt="Alternativa 5: bajo mesada gris topo, alacena blanca y granito claro, con colgantes negras (imagen generada con IA)">
+<img src="../renders/ambientes/cocina.jpg?v=2" loading="lazy" alt="Vista del Recorrido 3D de la Cocina desde el Comedor">
+<button class="alt-b p" type="button" aria-label="Anterior">&lsaquo;</button><button class="alt-b n" type="button" aria-label="Siguiente">&rsaquo;</button>
+<span class="alt-c">1 / 7</span>
+</div>
+<div class="alt-t"><button type="button" class="on">Elegida · Topo con pórtico</button><button type="button">1 · Roble y blanco</button><button type="button">2 · Salvia y blanco</button><button type="button">3 · Grafito y negro</button><button type="button">4 · Roble y gris</button><button type="button">5 · Topo y blanco</button><button type="button">Vista 3D</button></div>
+<div class="alt-x">
+<p class="on"><b>Versión elegida — topo con pórtico.</b> Bajo mesada gris topo, alacena blanca con cajón alto hasta el techo, granito claro, y un pórtico de roble sobre la barra (panel en la pared y franja en el techo) con 3 spots y un estante con LED. Del lado de la barra, el Comedor queda sin asientos por ahora.</p>
+<p><b>Alternativa 1 — roble y blanco.</b> Bajo mesada blanco, alacena de roble claro hasta el techo, granito gris mara y azulejo blanco tipo subte. No muestra las luces del techo.</p>
+<p><b>Alternativa 2 — salvia y blanco.</b> Bajo mesada verde salvia, alacena blanca hasta el techo (achica menos la cocina), granito blanco Dallas, y tiradores y grifería de bronce. Con las 2 colgantes sobre la barra, el plafón central y la tira LED cortada sobre la cocina.</p>
+<p><b>Alternativa 3 — grafito y negro.</b> Bajo mesada gris grafito, alacena blanca hasta el techo, granito negro Brasil (casi no muestra manchas), y tiradores, grifería y colgantes negro mate. La más moderna y con más contraste.</p>
+<p><b>Alternativa 4 — roble y gris.</b> Bajo mesada de roble claro, alacena blanca hasta el techo, granito gris mara, tiradores y grifería negro mate, y colgantes blancas. La más cálida y clásica.</p>
+<p><b>Alternativa 5 — topo y blanco.</b> Bajo mesada gris topo (gris cálido), alacena blanca hasta el techo, granito claro tipo blanco Dallas, grifería y colgantes negro mate. Suave y luminosa, a mitad de camino entre la 2 y la 3.</p>
+<p><b>Vista del Recorrido 3D</b> desde el Comedor, con las medidas revisadas: es la referencia de dónde va cada cosa. Colores de referencia.</p>
+</div>
+</div>
+<p style="font-size:12px;color:#8a877e;margin:8px 0 0">Todas menos la vista 3D son imágenes generadas con IA a partir del 3D, de referencia: el espacio se ve más amplio que en persona y las medidas no son exactas. A diferencia de lo previsto, muestran una bacha doble (va simple, centrada con la ventana); las alternativas 1 a 5 tienen además la alacena con puertas enteras hasta el techo.</p>
+<script>
+(function () {
+  var c = document.getElementById('alt'), im = c.querySelectorAll('.alt-v img'), tb = c.querySelectorAll('.alt-t button'),
+      tx = c.querySelectorAll('.alt-x p'), ct = c.querySelector('.alt-c'), i = 0, n = im.length;
+  function ir(k) {
+    i = (k + n) % n;
+    [im, tb, tx].forEach(function (l) { l.forEach(function (e, j) { e.classList.toggle('on', j === i); }); });
+    ct.textContent = (i + 1) + ' / ' + n;
+  }
+  c.querySelector('.p').onclick = function () { ir(i - 1); };
+  c.querySelector('.n').onclick = function () { ir(i + 1); };
+  tb.forEach(function (b, j) { b.onclick = function () { ir(j); }; });
+  c.addEventListener('keydown', function (e) { if (e.key === 'ArrowLeft') ir(i - 1); if (e.key === 'ArrowRight') ir(i + 1); });
+  var x0 = null, v = c.querySelector('.alt-v');
+  v.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  v.addEventListener('touchend', function (e) { if (x0 === null) return; var d = e.changedTouches[0].clientX - x0; if (Math.abs(d) > 40) ir(d < 0 ? i + 1 : i - 1); x0 = null; });
+  im.forEach(function (e) { e.style.cursor = 'zoom-in'; e.onclick = function () { window.open(e.getAttribute('src'), '_blank'); }; });
+})();
+</script>
 </div>
 
 <div class="sheet">
@@ -154,7 +210,7 @@ p{font-size:13px;line-height:1.65}
 <table>
 <tr><th>Punto</th><th>Circuito</th><th>Dónde</th><th>Estado</th></tr>
 <tr><td>Luz central</td><td>IUG 1</td><td>Techo, centro de la Cocina</td><td>—</td></tr>
-<tr><td>2 luces de la barra</td><td>IUG 1</td><td>Techo, sobre la barra: a 2,10 de la pared oeste, a 0,45 y 1,35 del muro sur</td><td>—</td></tr>
+<tr><td>Luces de la barra: 3 spots</td><td>IUG 1</td><td>2 bocas de techo sobre la barra (a 2,10 de la pared oeste, a 0,45 y 1,35 del muro sur), que quedan dentro de la franja del pórtico y alimentan 3 spots LED embutidos (a ~0,30, 0,90 y 1,50 del muro sur). Dejar los caños terminando dentro de la franja</td><td>—</td></tr>
 <tr><td>Tira LED bajo la alacena</td><td>IUG 1</td><td>Dentro de la alacena oeste, cortada sobre la cocina</td><td>—</td></tr>
 <tr><td>Llave A (luz central) + toma</td><td>IUG 1</td><td>Muro norte, al este de la heladera, a 1,10</td><td>—</td></tr>
 <tr><td>Llave B (tira LED) + toma</td><td>IUG 1 + TUG 3</td><td>Muro oeste, a 0,98–1,08 del muro norte (al lado de la cocina)</td><td><b>Embutida</b></td></tr>
@@ -191,7 +247,10 @@ p{font-size:13px;line-height:1.65}
 <tr><td>Nicho del microondas</td><td>En la alacena, entre la cocina y la heladera, a la misma altura. Abierto y reforzado</td><td class="n">0.56 x 0.40</td></tr>
 <tr><td>Módulo sobre la heladera</td><td>Arranca 5 cm sobre ella</td><td class="n">fondo 0.60–0.70</td></tr>
 <tr><td>Barra</td><td>De 1,80 a 2,40 de la pared oeste. Vuela 0,12 hacia el Comedor y deja <b>1,21 de paso</b> al norte</td><td class="n">0.60 x 1.80</td></tr>
-<tr><td>Mueble de la barra</td><td>2 cajoneras de 0,60 del lado Cocina + rincón ciego con puerta al Comedor</td><td class="n">0.48 x 1.80</td></tr>
+<tr><td>Mueble de la barra</td><td>2 cajoneras de 0,60 del lado Cocina. Del lado del Comedor, una sola puerta de 0,50 (rincón ciego, en la punta del muro sur, apertura push) y el resto panel liso</td><td class="n">0.48 x 1.80</td></tr>
+<tr><td>Pórtico de madera</td><td>Panel de roble sobre el muro sur, del ancho de la barra, de la mesada al techo; sigue por el cielorraso como una franja de Durlock revestida que baja 8–10 cm y termina a plomo con la punta de la barra. Deja 0,38 de pared blanca hasta la corrediza</td><td class="n">0.60 x 1.80</td></tr>
+<tr><td>Estante</td><td>En el panel del pórtico, de su mismo ancho, con tira LED cálida debajo. Por encima de la caja de la llave C</td><td class="n">0.60 x 0.20, a ~1.65</td></tr>
+<tr><td>Frentes</td><td>Bajo mesada con perfil gola (sin tiradores); cajones a los dos lados de la cocina. Alacena con perfil uñero en el canto de abajo. Especiero extraíble</td><td class="n">—</td></tr>
 </table>
 <p style="font-size:12.5px;color:#8a877e">Pasillo de trabajo entre la barra y el tramo oeste: <b>1,20 m</b> (entran dos personas cocinando).</p>
 <!--AMOB-->
@@ -212,6 +271,8 @@ p{font-size:13px;line-height:1.65}
 <ul style="margin:6px 0 0">
 <li><b>Nivel:</b> confirmar el alféizar (≈0,98) con la línea de nivel del albañil (±0,00 = piso terminado).</li>
 <li><b>Comedor:</b> las dos sillas del lado de la Cocina quedan justas contra la barra. Medir el Comedor sobre el muro sur, de la corrediza a la pared este.</li>
+<li><b>Caja de la llave C:</b> queda dentro del panel del pórtico: ponerle un suplemento de ~2 cm para que la tapa quede al ras de la madera.</li>
+<li><b>Ventilador del Comedor:</b> la punta de las paletas tiene que quedar a 0,50 m o más de la franja del pórtico.</li>
 <li><b>Altura de la mesada:</b> 0,90 sirve para alguien de 1,60 a 1,80. Más bajo, 0,87; más alto, 0,93.</li>
 </ul></div>
 <h2>Para la obra</h2>

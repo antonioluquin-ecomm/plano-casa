@@ -67,8 +67,8 @@ const AMBIENTES = {
     // Muro oeste: las cajas marcadas "ya embutida" están medidas en obra (18/12/2026, alturas desde el contrapiso: −4 cm al piso terminado).
     // El esquema de la ficha va a ~47,3 px/m en sentido sur-norte sobre ese muro, para que entren los 3,01 m reales.
     { t: 'luz', px: [64, 89], c: 'IUG1', tip: 'Luz central de la Cocina — IUG 1' },
-    { t: 'luz', px: [5.25, 39], c: 'IUG1', q: true, tip: 'Luz sobre la mesada-barra, spot o colgante a definir (lado sur) — IUG 1' },
-    { t: 'luz', px: [5.25, 81.7], c: 'IUG1', q: true, tip: 'Luz sobre la mesada-barra, spot o colgante a definir (lado norte) — IUG 1' },
+    { t: 'luz', px: [5.25, 39], c: 'IUG1', q: true, tip: 'Luz de la mesada-barra (lado sur): boca dentro de la franja de madera del techo, alimenta los spots embutidos — IUG 1' },
+    { t: 'luz', px: [5.25, 81.7], c: 'IUG1', q: true, tip: 'Luz de la mesada-barra (lado norte): boca dentro de la franja de madera del techo, alimenta los spots embutidos — IUG 1' },
     { t: 'tira', px: [[105, 19, 105, 68.5], [105, 99.5, 105, 124]], pin: [101, 80], c: 'IUG1', tip: 'Tira LED bajo la alacena, desde la pared sur hasta el hueco de la heladera, cortada sobre el anafe — IUG 1' },
     { t: 'toma', px: [9.6, 21], c: 'TUG3', tip: 'Toma sobre la barra (~1,20 m), muro sur, a 0,58 m de la ventana — ya embutida — en la misma caja que la llave C — TUG 3' },
     { t: 'toma', px: [111, 35.3], c: 'TUG3', d: true, tip: 'Toma doble sobre mesada (~1,20 m), sobre el rincón, a 0,31–0,43 m del muro sur — ya embutida — TUG 3' },
