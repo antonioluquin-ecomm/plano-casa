@@ -712,6 +712,29 @@ destino = grupoFinal;
       case 'heladera': b(m.x0, m.z0, m.x1, m.z1, y, y + 1.80, MM.inox); choca(m); break;
       case 'barra': b(m.x0 + 0.03, m.z0, m.x1 - 0.03, m.z1, y, y + 0.86, MM.melamina); b(m.x0, m.z0, m.x1, m.z1, y + 0.86, y + 0.90, MM.mesada); choca(m); break;
       case 'alacena': {
+        const an = D.muebles.find((q) => q.tipo === 'anafe' && q.ficha === m.ficha), he = D.muebles.find((q) => q.tipo === 'heladera' && q.ficha === m.ficha);
+        if (m.ficha === 'cocina' && an && he && (m.x1 - m.x0) < (m.z1 - m.z0)) {
+          // alacena de la Cocina contra el muro oeste (x1), por tramos: común de 1,50 al cielorraso; sobre la cocina, módulo
+          // más alto con la campana slim colgada abajo (~1,62); nicho abierto del microondas (0,40 de fondo, de 1,52 a 1,92);
+          // sobre la heladera, módulo de 0,60 de fondo desde 1,85
+          const X = m.x1;
+          const mod = (z0, z1, ya, fondo) => {
+            b(X - fondo, z0, X, z1, ya, H_CIELO, MM.alacena);
+            const n = Math.max(1, Math.round((z1 - z0) / 0.5));
+            for (let i = 0; i <= n; i++) { const zz = z0 + (z1 - z0) * i / n; b(X - fondo - 0.004, zz - 0.004, X - fondo, zz + 0.004, ya + 0.02, H_CIELO - 0.02, MM.maderaOsc); }
+          };
+          const zMic = he.z0 - 0.02;
+          mod(m.z0, an.z0, 1.50, 0.32);
+          mod(an.z0, an.z1, 1.70, 0.32);
+          b(X - 0.30, an.z0 + 0.02, X, an.z1 - 0.02, 1.62, 1.70, MM.inox);              // campana slim
+          mod(an.z1, zMic, 1.92, 0.40);
+          b(X - 0.40, an.z1, X, zMic, 1.50, 1.52, MM.alacena);                           // piso del nicho
+          const zc = (an.z1 + zMic) / 2;
+          b(X - 0.36, zc - 0.23, X - 0.03, zc + 0.23, 1.52, 1.80, MM.inox);              // microondas
+          b(X - 0.365, zc - 0.21, X - 0.36, zc + 0.12, 1.55, 1.77, MM.pantalla);
+          mod(zMic, m.z1, 1.85, 0.62);
+          break;
+        }
         const [y0, y1] = m.ficha === 'cocina' ? [1.50, H_CIELO] : [1.55, 2.25];
         b(m.x0, m.z0, m.x1, m.z1, y0, y1, MM.alacena);
         // juntas entre puertas, cada ~0,50 m, del lado del ambiente
