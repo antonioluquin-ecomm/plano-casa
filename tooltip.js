@@ -37,7 +37,10 @@
     var cod = p[i];
     var nombre = p.slice(i + 1).join(' — ');
     if (!nombre && !/\+/.test(cod)) nombre = CIRC[cod.replace(/\s*\(.*\)$/, '')] || '';
-    return '<b>' + esc(cuerpo) + '</b>' + linea('Circuito ' + cod + (nombre ? ' · ' + nombre : '')) + etapa;
+    // " | " separa renglones de medidas (dibujos del amoblamiento): el primero va en negrita
+    var reng = cuerpo.split(' | ');
+    var medidas = reng.slice(1).map(function (r) { return '<span class="tt-l">' + esc(r) + '</span>'; }).join('');
+    return '<b>' + esc(reng[0]) + '</b>' + medidas + linea('Circuito ' + cod + (nombre ? ' · ' + nombre : '')) + etapa;
   }
 
   function preparar() {
@@ -63,7 +66,7 @@
       '.tt-box{position:fixed;z-index:9999;max-width:min(330px,88vw);background:#23231f;color:#fff;' +
       'font:14px/1.4 "Segoe UI",system-ui,sans-serif;padding:8px 11px;border-radius:7px;' +
       'box-shadow:0 4px 14px rgba(0,0,0,.28);pointer-events:none;display:none}' +
-      '.tt-box b{font-weight:600}.tt-box .tt-c{display:block;margin-top:4px;font-size:12.5px;color:#f2c744}' +
+      '.tt-box b{font-weight:600}.tt-box .tt-l{display:block;margin-top:3px;font-size:12.5px;color:#e6e3da}.tt-box .tt-c{display:block;margin-top:4px;font-size:12.5px;color:#f2c744}' +
       '.tt-box .tt-e{display:inline-block;margin-top:5px;font-size:11.5px;background:#5a4a2a;color:#ffd98a;padding:1px 6px;border-radius:4px}' +
       '.tt-el{cursor:pointer}.tt-on{filter:drop-shadow(0 0 2.5px #e8590c) drop-shadow(0 0 1px #e8590c)}';
     document.head.appendChild(css);

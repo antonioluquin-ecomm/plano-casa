@@ -74,7 +74,7 @@ body{font-family:'Segoe UI',Arial,sans-serif;background:#f4f3ef;color:#23231f;ma
   <div class="panel" id="chips"><b>Ir a</b></div>
 </div>
 
-<script src="recorrido-3d-datos.js?v=06e6d58c56"></script>
+<script src="recorrido-3d-datos.js?v=327ce09a02"></script>
 <script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -586,8 +586,8 @@ destino = grupoFinal;
 }
 // ───────── amoblamiento (versión terminada) ─────────
 // Planta y medidas: la capa "amoblamiento" de cada ficha de ambiente (vía scripts/generar-3d.js). Las alturas no están
-// en los esquemas: son las habituales de cada mueble (mesa 0,75, mesada 0,85, ropero 2,20…), y las que sí define el
-// diseño se respetan (alacena de la Cocina de 1,35 al cielorraso, split entre el dintel y el cielorraso).
+// en los esquemas: son las habituales de cada mueble (mesa 0,75, mesada de la Cocina 0,90, ropero 2,20…), y las que sí define el
+// diseño se respetan (alacena de la Cocina de 1,50 al cielorraso, split entre el dintel y el cielorraso).
 {
   const MM = {
     madera: M(0xc4a57c, { roughness: 0.7 }), alacena: M(0xa9825a, { roughness: 0.6 }), maderaOsc: M(0x6f5038, { roughness: 0.7 }), melamina: M(0xefebe3, { roughness: 0.6 }),
@@ -700,19 +700,19 @@ destino = grupoFinal;
           g.rotateX(Math.PI / 2); g.translate(0, y1, 0);
           const k = new THREE.Mesh(g, mat); k.castShadow = true; k.receiveShadow = true; destino.add(k);
         };
-        ext(y, y + 0.82, MM.melamina); ext(y + 0.82, y + 0.86, MM.mesada);
+        ext(y, y + 0.86, MM.melamina); ext(y + 0.86, y + 0.90, MM.mesada);
         colisionesFinal.push([m.x0, m.z0, m.x1, m.poly.length > 4 ? (m.z0 + 0.6) : m.z1]);
         // tramo oeste de la L
         const xs = m.poly.map((p) => p[0]).sort((p, q) => p - q), xIn = xs[2];
         colisionesFinal.push([xIn, m.z0, m.x1, m.z1]);
         break;
       }
-      case 'bacha': b(m.x0 + 0.03, m.z0 + 0.03, m.x1 - 0.03, m.z1 - 0.03, y + 0.861, y + 0.866, MM.inox); break;
-      case 'anafe': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.86, MM.inox); b(m.x0 + 0.02, m.z0 + 0.02, m.x1 - 0.02, m.z1 - 0.02, y + 0.86, y + 0.875, MM.pantalla); choca(m); break;
-      case 'heladera': b(m.x0, m.z0, m.x1, m.z1, y, y + 1.75, MM.inox); choca(m); break;
+      case 'bacha': b(m.x0 + 0.03, m.z0 + 0.03, m.x1 - 0.03, m.z1 - 0.03, y + 0.901, y + 0.906, MM.inox); break;
+      case 'anafe': b(m.x0, m.z0, m.x1, m.z1, y, y + 0.90, MM.inox); b(m.x0 + 0.02, m.z0 + 0.02, m.x1 - 0.02, m.z1 - 0.02, y + 0.90, y + 0.915, MM.pantalla); choca(m); break;
+      case 'heladera': b(m.x0, m.z0, m.x1, m.z1, y, y + 1.80, MM.inox); choca(m); break;
       case 'barra': b(m.x0 + 0.03, m.z0, m.x1 - 0.03, m.z1, y, y + 0.86, MM.melamina); b(m.x0, m.z0, m.x1, m.z1, y + 0.86, y + 0.90, MM.mesada); choca(m); break;
       case 'alacena': {
-        const [y0, y1] = m.ficha === 'cocina' ? [1.35, H_CIELO] : [1.55, 2.25];
+        const [y0, y1] = m.ficha === 'cocina' ? [1.50, H_CIELO] : [1.55, 2.25];
         b(m.x0, m.z0, m.x1, m.z1, y0, y1, MM.alacena);
         // juntas entre puertas, cada ~0,50 m, del lado del ambiente
         const frente = { x0: 'x1', x1: 'x0', z0: 'z1', z1: 'z0' }[contraPared(m, 'largos')], fr = franja(m, frente, 0.004);
