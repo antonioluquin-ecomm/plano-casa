@@ -320,7 +320,7 @@ for H0, H1 in ((0, 0.10), (0.10, 0.90)):
 barra = b.svg('22 -4 450 179', 640, 'Vistas del mueble de la barra')
 
 html = '''<h2>Dibujo del amoblamiento <span style="font-weight:400;color:#8a877e;font-size:12.5px">con las medidas de obra</span></h2>
-<p style="font-size:12.5px;color:#8a877e">Medidas en metros, terminadas (con revoque fino y piso puesto). Planta con el norte hacia abajo y el este a la izquierda, igual que el esquema de arriba. Las cajas de luz y tomas con borde lleno ya están embutidas; las punteadas faltan hacer.</p>
+<p style="font-size:12.5px;color:#8a877e">Medidas en metros, terminadas. Cajas con borde lleno: ya embutidas; punteadas: a hacer. Pasá el mouse por una caja para ver sus medidas.</p>
 <h3 style="font-size:13.5px;margin:14px 0 6px">Planta</h3>
 ''' + plano + '''
 <h3 style="font-size:13.5px;margin:18px 0 6px">Muro oeste — parado en la Cocina, mirando hacia la Habitación 1</h3>
@@ -329,8 +329,8 @@ html = '''<h2>Dibujo del amoblamiento <span style="font-weight:400;color:#8a877e
 ''' + sur + '''
 <h3 style="font-size:13.5px;margin:18px 0 6px">Mueble de la barra — despensa de uso diario</h3>
 ''' + barra + '''
-<p style="font-size:12px;color:#8a877e;margin-top:6px">Del lado de la Cocina: 2 cajoneras de 0,60 con 3 cajones de extensión total cada una (0,56 libres por dentro) (uno bajo arriba, dos hondos abajo), para la mercadería de la semana. Los primeros 0,60 desde el muro sur quedan tapados por el especiero de la mesada sur: ese rincón ciego se abre desde el Comedor, con una puerta de 0,50 (bisagra del lado norte) debajo del vuelo de la tapa, para la reserva (packs, conservas). Interior útil ≈ 0,44 de fondo × 0,70 de alto.</p>
-<p style="font-size:12px;color:#8a877e;margin-top:8px">Alturas: zócalo 0,10 · mesada 0,90 · alacena de 1,50 a 2,25 y cajón alto hasta el cielorraso (2,60) · campana slim abajo a ~1,62 (0,70 sobre las hornallas) · nicho del microondas 0,56 de ancho, 0,40 de fondo, de 1,52 a 1,92 · módulo sobre la heladera de 1,85 a 2,25, de 0,60–0,70 de fondo.</p>
+<p style="font-size:12px;color:#8a877e;margin-top:6px">Cada cajonera: un cajón bajo arriba y dos hondos abajo, con correderas de extensión total. El rincón ciego se abre desde el Comedor, para la reserva (packs, conservas).</p>
+<p style="font-size:12px;color:#8a877e;margin-top:8px">Alturas: zócalo 0,10 · mesada 0,90 · alacena 1,50 a 2,25 · cajón alto hasta 2,60 · campana a ~1,62 · nicho del microondas 1,52 a 1,92.</p>
 '''
 import os, re
 f = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'ambientes', 'cocina.html')
